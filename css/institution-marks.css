@@ -4,7 +4,8 @@
 .institution-mention { white-space:nowrap; }
 .institution-term { display:inline-block; max-width:100%; vertical-align:baseline; }
 .institution-mark--zai { width:1.18em; height:1.18em; margin-inline:.25em .08em; vertical-align:-.18em; }
-.institution-mark--zai img { display:inline; vertical-align:baseline; }
+/* Inline marks must not split the sentence when selecting or copying text. */
+.institution-mark--zai img, .institution-mark--tsinghua-inline img { display:inline; vertical-align:baseline; }
 .institution-mark--tsinghua-inline { width:1.4em; height:1.4em; margin-inline:.12em .25em; vertical-align:-.32em; border-radius:50%; background:#fff; }
 .institution-mark--keg { width:1.4em; height:1.4em; margin-inline:.32em .03em; vertical-align:-.32em; border-radius:50%; background:#fff; }
 .education-department .institution-mention { display:inline-block; max-width:100%; white-space:normal; vertical-align:baseline; }

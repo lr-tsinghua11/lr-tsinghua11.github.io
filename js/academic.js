@@ -112,6 +112,24 @@
   window.addEventListener('resize', () => wechatCards.forEach(item => item.fit()));
 })();
 
+/* Select a complete statement without changing link or editor interactions. */
+(() => {
+  document.querySelectorAll('[data-select-paragraph]').forEach(paragraph => {
+    paragraph.addEventListener('dblclick', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.shiftKey || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (document.body.classList.contains('is-reviewing') || event.target.isContentEditable ||
+          event.target.closest('a,button,input,textarea,select,summary')) return;
+      const selection = window.getSelection();
+      if (!selection) return;
+      const range = document.createRange();
+      range.selectNodeContents(paragraph);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      event.preventDefault();
+    });
+  });
+})();
+
 (() => {
   'use strict';
   const initial = JSON.parse(document.getElementById('profile-layout')?.textContent || '{}');
