@@ -1,4 +1,4 @@
-/* Shape-preserving cubic interpolation shared by the static and responsive plots. */
+/* Shared citation data and chart geometry for static and responsive plots. */
 (function(root, factory) {
   const api=factory();
   if (typeof module === 'object' && module.exports) module.exports=api;
@@ -69,7 +69,7 @@
     let previous=-Infinity;
     for (;+cursor<=end;advance()) {
       const position=(+cursor-start)/span*width;
-      if (position-previous<(yearly ? 48 : 64)) continue;
+      if (position-previous<64) continue;
       ticks.push({time:+cursor,label:cursor.toISOString().slice(0,yearly ? 4 : 7)});
       previous=position;
     }
@@ -80,14 +80,33 @@
       : point.value.toLocaleString('en-US')+(en ? ' citations' : ' 次引用');
     return point.date+' · '+value;
   }
-  function description(point,metric,en=false,basis='scholar') {
+  function publicationSeries(ledger,mode=ledger.default_series || 'verified') {
+    const daily=ledger.series?.[mode]?.daily || ledger.daily || [];
+    return {
+      citations:daily.map(row=>({date:row.date,value:row.total,kind:'publication'})),
+      hindex:daily.map(row=>({date:row.date,value:row.h,kind:'publication'}))
+    };
+  }
+  function publicationSummary(ledger,mode,en=false) {
+    const coverage=ledger.coverage,format=value=>value.toLocaleString('en-US');
+    if (mode==='estimated') return en
+      ? `${format(coverage.dated_citations)} with verified dates · ${format(coverage.estimated_citations)} with estimates · ${format(coverage.unresolved_dates)} undated`
+      : `已核实 ${format(coverage.dated_citations)} 条 · 估算 ${format(coverage.estimated_citations)} 条 · 暂无日期 ${format(coverage.unresolved_dates)} 条`;
+    return en
+      ? `${format(coverage.dated_citations)} verified dates · ${format(coverage.listed_citations-coverage.dated_citations)} records excluded`
+      : `${format(coverage.dated_citations)} 条已核实日期 · ${format(coverage.listed_citations-coverage.dated_citations)} 条未计入`;
+  }
+  function description(point,metric,en=false,basis='scholar',mode='verified') {
     const value=readout(point,metric,en);
+    if (basis==='publication' && mode==='estimated') return en
+      ? value+'. Retrospective counts using verified publication dates, with resource modification dates where publication dates are unavailable. Modification dates are estimates, not publication or Scholar indexing dates. Use the arrow keys to inspect each day.'
+      : value+'。按已核实的发表日期回溯统计；尚无发表日期的记录可使用资源修改日期估算。修改日期不是发表日期，也不是 Scholar 收录日期。用左右方向键查看每天的数值。';
     if (basis==='publication') return en
-      ? value+'. Citations grouped by the citing papers’ first publication dates. This is a retrospective count of the verified citation list. Use the arrow keys to inspect each day.'
-      : value+'。按引用论文首次公开日期，回溯统计已核验的引用清单。用左右方向键查看每天的数值。';
+      ? value+'. Retrospective counts from saved citation records with verified publication dates. Use the arrow keys to inspect each day.'
+      : value+'。仅使用已核实的发表日期，回溯统计已保存的引用记录。用左右方向键查看每天的数值。';
     return en
       ? value+'. Saved Google Scholar observations. Dates without an observation have no recorded value. Use the arrow keys to inspect the saved records.'
       : value+'。Google Scholar 已保存的记录。没有采集的日期保留为空。用左右方向键查看各次记录。';
   }
-  return {segments,paths,steps,timeTicks,readout,description};
+  return {segments,paths,steps,timeTicks,readout,publicationSeries,publicationSummary,description};
 });
