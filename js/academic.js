@@ -643,7 +643,7 @@
         if (points[mid].x < position.x) low = mid + 1;
         else high = mid;
       }
-      show(hindex ? (low>0 && points[low].x>position.x ? low-1 : low)
+      show(hindex || basis==='publication' ? (low>0 && points[low].x>position.x ? low-1 : low)
         : low>0 && Math.abs(points[low-1].x-position.x)<Math.abs(points[low].x-position.x) ? low-1 : low);
     };
     surface.addEventListener('pointermove', inspect);
@@ -667,7 +667,7 @@
       max=Math.max(scaleStep,Math.ceil(Math.max(...data.map(point => point.value))/scaleStep)*scaleStep);
       latest=data.at(-1);
       surface.setAttribute('aria-valuemax',data.length-1);
-      svg.querySelector('desc').textContent=window.LRCitationCurve.description(latest,hindex ? 'hindex' : 'citations',en,basis);
+      svg.querySelector('desc').textContent=window.LRCitationCurve.description(latest,hindex ? 'hindex' : 'citations',en,basis,section.dataset.citationMode);
       reset();render(true);
     });
     if ('ResizeObserver' in window) {
@@ -695,5 +695,38 @@
       inView = readyToReveal = true;
       syncVisibility();
     }
+  });
+  document.querySelectorAll('[data-publication-series]').forEach(script => {
+    const section=script.closest('.citations-section');
+    const ledger=JSON.parse(script.textContent);
+    const controls=section.querySelector('[data-citation-mode-controls]');
+    const buttons=[...controls.querySelectorAll('[data-citation-mode-option]')];
+    const activate=mode => {
+      if (!ledger.series[mode]?.daily.length) return;
+      const series=window.LRCitationCurve.publicationSeries(ledger,mode);
+      const dates=ledger.series[mode].daily;
+      section.dataset.citationMode=mode;
+      section.dataset.citationStart=dates[0].date;
+      section.dataset.citationEnd=dates.at(-1).date;
+      buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.citationModeOption===mode)));
+      section.querySelector('[data-citation-mode-summary]').textContent=ledger.summaries[mode];
+      section.querySelector('[data-citation-daily-download]').href=ledger.series[mode].csv;
+      section.querySelectorAll('[data-citation-chart]').forEach(figure => {
+        figure.dispatchEvent(new CustomEvent('lr:citations-updated',{detail:series[figure.dataset.citationMetric]}));
+      });
+    };
+    buttons.forEach(button => {
+      button.addEventListener('click',()=>activate(button.dataset.citationModeOption));
+      button.addEventListener('keydown',event => {
+        if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+        event.preventDefault();
+        const index=buttons.indexOf(button);
+        const target=event.key==='Home' ? 0 : event.key==='End' ? buttons.length-1
+          : (index+(event.key==='ArrowRight' ? 1 : -1)+buttons.length)%buttons.length;
+        buttons[target].focus();
+        activate(buttons[target].dataset.citationModeOption);
+      });
+    });
+    controls.hidden=false;
   });
 })();

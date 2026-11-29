@@ -117,6 +117,16 @@
 .citation-caption output[hidden] { display: none; }
 .citation-shared-caption { flex-direction: row; justify-content: center; gap: 18px; }
 .citation-details-link { font-size: 12px; white-space: nowrap; }
+.citation-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-family: var(--ui-font, system-ui, sans-serif); font-size: 13px; }
+.citation-mode-switch { display: inline-flex; max-width: 100%; padding: 3px; gap: 3px; border: 1px solid var(--citation-line); border-radius: 9px; background: var(--citation-grid); }
+.citation-mode-switch[hidden] { display: none; }
+.citation-mode-switch button { min-width: 0; padding: 7px 12px; border: 0; border-radius: 6px; background: transparent; color: var(--citation-muted); font: inherit; font-size: 14px; line-height: 1.5; cursor: pointer; }
+.citation-mode-switch button[aria-pressed="true"] { background: var(--citation-paper); color: var(--citation-ink); box-shadow: 0 1px 4px #28344a18; }
+.citation-mode-switch button:focus-visible { outline: 2px solid var(--citation-blue); outline-offset: 2px; }
+.citation-mode-switch button:hover { color: var(--citation-ink); }
+.citation-mode-static { color: var(--citation-ink); }
+.citation-metadata > .citation-mode-summary { font-size: 13px; }
+.citation-method-downloads { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 
 .citation-records { --record-paper:#fff; --record-line:#e0e6f1; --citation-record-emphasis:#6e4a9f; max-width: 960px; margin: 0 auto; }
 .citation-records .directory-heading { margin-bottom: 24px; padding-top: 24px; }
