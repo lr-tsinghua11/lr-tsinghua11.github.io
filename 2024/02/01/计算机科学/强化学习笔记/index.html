@@ -85,7 +85,7 @@
 
 
   
-  <link  rel="stylesheet" href="/css/site.08a9349e9f4b.css" />
+  <link  rel="stylesheet" href="/css/site.0dedbc1ebcbd.css" />
   
 
 
@@ -119,7 +119,7 @@
     <a class="mobile-language d-lg-none" data-language-switch href="/en/notes/" lang="en" aria-label="Switch to English">EN</a>
     <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
             data-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="导航菜单">
       <div class="animated-icon"><span></span><span></span><span></span></div>
     </button>
 
@@ -144,7 +144,7 @@
           
           
             <li class="nav-item">
-              <a class="nav-link" href="/notes/">
+              <a class="nav-link" href="/notes/" aria-current="location">
                 
                 <span data-edit-field="interface:notes.zh">文章</span>
               </a>
@@ -166,7 +166,7 @@
         <li class="nav-item language-item"><a class="nav-link language-switch" data-language-switch href="/en/notes/" lang="en" hreflang="en" aria-label="Switch to English"><span class="language-mark" aria-hidden="true">文</span>EN</a></li>
         
           <li class="nav-item" id="search-btn">
-            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+            <a class="nav-link" target="_self" href="javascript:;" role="button" data-toggle="modal" data-target="#modalSearch" aria-label="搜索">
               &nbsp;<i class="iconfont icon-search"></i>&nbsp;
             </a>
           </li>
@@ -847,23 +847,28 @@ class="math inline">\(1-\epsilon\)</span> 截断，为语言模型主流算法�
     
 
     
-      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+      
+<div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="ModalLabel"
      aria-hidden="true">
   <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
     <div class="modal-content">
-      <div class="modal-header text-center">
-        <h4 id="ModalLabel" class="modal-title w-100 font-weight-bold">搜索</h4>
-        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+      <div class="modal-header">
+        <h2 id="ModalLabel" class="modal-title">搜索</h2>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="关闭搜索">
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body mx-3">
-        <div class="md-form mb-5">
-          <input type="text" id="local-search-input" class="form-control validate">
-          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
-        </div>
+      <div class="site-search-field">
+        <label class="sr-only" for="local-search-input">搜索论文和文章</label>
+        <input type="search" id="local-search-input" class="form-control" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200"
+          aria-controls="local-search-result" aria-describedby="local-search-status" placeholder="论文、文章、关键词">
+      </div>
+      <div class="modal-body site-search-body">
+        <p id="local-search-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        <button id="local-search-retry" type="button" hidden>重试</button>
         <div class="list-group" id="local-search-result"></div>
       </div>
+      <p class="site-search-help">↑ ↓ 选择 · Enter 打开 · Esc 关闭</p>
     </div>
   </div>
 </div>
@@ -927,7 +932,7 @@ class="math inline">\(1-\epsilon\)</span> 截断，为语言模型主流算法�
 
 <script  src="/lib/jquery/jquery.min.js" ></script>
 <script  src="/lib/bootstrap/js/bootstrap.min.js" ></script>
-<script  src="/js/events.js" ></script>
+<script  src="/js/events.js?v=8af92dde78f7" ></script>
 <script  src="/js/plugins.js" ></script>
 
 
@@ -1140,12 +1145,12 @@ class="math inline">\(1-\epsilon\)</span> 截断，为语言模型主流算法�
       </script>
     
 
-  <script  src="/js/local-search.js" ></script>
+  <script  src="/js/local-search.js?v=35940c49e979" ></script>
 
 
 
 
-  <script  src="/js/citation-curve.js?v=ae107c49dc33" ></script><script  src="/js/academic.js?v=246f81ea12ae" ></script><script  src="/js/live-data.js?v=4d7adf75ebd7" ></script><script  src="/js/figure-viewer.js" ></script><script  src="/js/institution-marks.js?v=e1e22540a237" ></script><script  src="/js/scroll-reveal.js" ></script>
+  <script  src="/js/citation-curve.js?v=ae107c49dc33" ></script><script  src="/js/academic.js?v=246f81ea12ae" ></script><script  src="/js/live-data.js?v=4d7adf75ebd7" ></script><script  src="/js/figure-viewer.js?v=714fa22616e5" ></script><script  src="/js/institution-marks.js?v=e1e22540a237" ></script><script  src="/js/scroll-reveal.js" ></script>
 
 
 <!-- 主题的启动项，将它保持在最底部 -->

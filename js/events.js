@@ -29,10 +29,41 @@ Fluid.events = {
         submenu.removeClass('navbar-dark');
       }
     });
-    jQuery('#navbar-toggler-btn').on('click', function() {
-      jQuery('.animated-icon').toggleClass('open');
-      jQuery('#navbar').toggleClass('navbar-col-show');
+    var menu = jQuery('#navbarSupportedContent');
+    var toggler = document.getElementById('navbar-toggler-btn');
+    var closeAfterOpening = false;
+    function menuState(open) {
+      navbar.find('.animated-icon').toggleClass('open', open);
+      navbar.toggleClass('navbar-col-show', open);
+    }
+    function closeMenu() {
+      if (!menu.hasClass('show') && !menu.hasClass('collapsing')) return;
+      // Bootstrap ignores hide() during its opening transition.
+      if (menu.hasClass('collapsing')) closeAfterOpening = true;
+      else menu.collapse('hide');
+    }
+    menu.on('show.bs.collapse', function() { menuState(true); });
+    menu.on('hide.bs.collapse', function() { menuState(false); });
+    menu.on('shown.bs.collapse', function() {
+      if (closeAfterOpening) { closeAfterOpening = false; menu.collapse('hide'); }
     });
+    menu.on('hidden.bs.collapse', function() { closeAfterOpening = false; });
+    menu.on('click', 'a:not(.dropdown-toggle)', closeMenu);
+    document.addEventListener('pointerdown', function(event) {
+      if (!navbar[0].contains(event.target)) closeMenu();
+    });
+    document.addEventListener('keydown', function(event) {
+      if (event.key !== 'Escape' || event.defaultPrevented ||
+          document.querySelector('.modal.show, dialog[open]') ||
+          (!menu.hasClass('show') && !menu.hasClass('collapsing'))) return;
+      event.preventDefault();
+      closeMenu();
+      if (toggler) toggler.focus({preventScroll: true});
+    });
+    var desktop = matchMedia('(min-width:992px)');
+    var onDesktop = function(event) { if (event.matches) closeMenu(); };
+    if (desktop.addEventListener) desktop.addEventListener('change', onDesktop);
+    else desktop.addListener(onDesktop);
   },
 
   registerParallaxEvent: function() {
