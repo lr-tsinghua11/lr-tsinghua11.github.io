@@ -36,7 +36,7 @@
       const editing=document.body.classList.contains('is-reviewing') || new URLSearchParams(location.search).get('edit')==='1';
       // Do not replace DOM under the caret; the editor saves the sentence as text.
       if (editing && field.contains(document.activeElement)) return;
-      const text=mentions.length ? field.textContent : field.innerText;
+      const text=mentions.length || !editing ? field.textContent : field.innerText;
       const matches=[...text.matchAll(pattern)];
       if (text===renderedText && mentions.length===matches.length &&
           mentions.every((mention,index) => mention.dataset.institutionName===matches[index][0])) return;

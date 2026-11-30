@@ -1086,3 +1086,9 @@ html[lang="en"] .education-description .education-detail { grid-column:2; line-h
 .notes-tool-link > span:last-child { margin-left:auto; }
 @media(max-width:600px) { .reading-next-grid { grid-template-columns:1fr; } .reading-next-card { padding:16px 18px; } }
 @media(prefers-reduced-motion:reduce) { .reading-next-card { transition:none; } .reading-next-card:hover,.reading-next-card:focus-visible { transform:none; } }
+
+/* Keep off-screen paper layouts out of the first frame; the browser renders them before scrolling into view. */
+.profile-sections .publication { content-visibility:auto; contain-intrinsic-size:auto 350px; }
+@media (max-width:760px) { .profile-sections .publication { contain-intrinsic-size:auto 500px; } }
+.is-reviewing .profile-sections .publication { content-visibility:visible; }
+@media print { .profile-sections .publication { content-visibility:visible; contain-intrinsic-size:none; } }
