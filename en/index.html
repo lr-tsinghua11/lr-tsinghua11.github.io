@@ -74,7 +74,7 @@
 
 
   
-  <link  rel="stylesheet" href="/css/site.6c8181e612cf.css" />
+  <link  rel="stylesheet" href="/css/site.066a25acc302.css" />
   
 
 
@@ -1295,18 +1295,33 @@ GLM-4.5-Air-Base: 49,143">
 </div>
 
   
-  <figure class="visitor-map" data-visitor-map data-map-domain="learningrate1.com" data-map-src="https://livetrafficfeed.com/static/pulse-maps/feed.png?d=learningrate1.com&amp;c=72f4403587e87416834460d57c019ee1&amp;w=500&amp;sea=fafbfe&amp;land=edf1f6&amp;mtc=627994&amp;hl=d5eafa&amp;hm=8ac3ed&amp;hh=5aafe7&amp;dn=73b6e6">
+  <figure class="visitor-map" data-visitor-map data-map-domain="learningrate1.com" data-map-endpoint="https://livetrafficfeed.com/static/pulse-maps/jquery.js" data-map-land-src="/img/visitors/world.svg?v=92d3a9102879#visitor-world">
     <a class="visitor-map-art" href="https://livetrafficfeed.com/live/learningrate1.com" target="_blank" rel="noopener noreferrer" aria-label="View visitor locations">
-      <img class="visitor-map-base" src="/img/visitors/world.svg" width="1080" height="450" loading="lazy" decoding="async" alt="" aria-hidden="true">
-      <img class="visitor-map-live" data-visitor-map-image width="500" height="268" decoding="async" fetchpriority="low" alt="World map of recent visitors, with pale blue areas showing where visits are concentrated" hidden>
+      <svg class="visitor-map-svg" viewBox="0 0 1080 450" role="img" aria-labelledby="visitor-map-title visitor-map-description">
+        <title id="visitor-map-title">Recent homepage visitors</title>
+        <desc id="visitor-map-description" data-visitor-map-description>World map of recent visitors, with pale blue areas showing where visits are concentrated</desc>
+        <defs>
+          <radialGradient id="visitor-heat-color">
+            <stop offset="0" stop-color="currentColor" stop-opacity=".65"/>
+            <stop offset=".4" stop-color="currentColor" stop-opacity=".28"/>
+            <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+          </radialGradient>
+          <clipPath id="visitor-land-clip"><use data-visitor-land /></clipPath>
+        </defs>
+        <use class="visitor-map-land" data-visitor-land />
+        <g class="visitor-map-heat" data-visitor-heat clip-path="url(#visitor-land-clip)"></g>
+        <use class="visitor-map-borders" data-visitor-land />
+        <g class="visitor-map-dots" data-visitor-dots></g>
+      </svg>
+      <noscript><img class="visitor-map-noscript" src="/img/visitors/world.svg" width="1080" height="450" loading="lazy" alt="World map of recent visitors, with pale blue areas showing where visits are concentrated"></noscript>
     </a>
     <figcaption>
-      <span data-visitor-map-caption role="status"><span data-edit-field="interface:visitor_map_loading.en">Loading visitor locations</span></span>
-      <span class="visitor-map-source" aria-hidden="true"> · </span><a class="visitor-map-source" href="https://livetrafficfeed.com/pulse-maps-img" target="_blank" rel="noopener noreferrer">PulseMaps</a>
+      <span data-visitor-map-caption role="status"><span data-edit-field="interface:visitor_map_caption.en">Recent homepage visitors</span></span>
+      <span class="visitor-map-source" aria-hidden="true"> · </span><a class="visitor-map-source" href="https://livetrafficfeed.com/pulse-maps" target="_blank" rel="noopener noreferrer">PulseMaps</a>
     </figcaption>
   </figure>
   
-<script defer src="/js/visitor-map.js?v=7e6c6956913e"></script>
+<script defer src="/js/visitor-map.js?v=1acdf3f7c764"></script>
 </section>
 
 

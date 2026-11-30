@@ -203,17 +203,21 @@ html[data-user-color-scheme="dark"] .honor-distinction { background: #302c40; bo
 .visitor-section .statistics { max-width:420px; margin-top:0; column-gap:48px; }
 .visitor-section .statistic-value { font-size:calc(34px * var(--type-scale,1)); }
 .visitor-section .statistic-label { margin-top:9px; font-size:calc(15px * var(--type-scale,1)); color:#627994; }
-.visitor-map { max-width:640px; margin:28px auto 0; }
+.visitor-map { --visitor-land:#edf2f7; --visitor-border:#cfdbe7; --visitor-dot:#479bd5; --visitor-dot-edge:#fff; --visitor-heat:#76b9e9; max-width:800px; margin:28px auto 0; }
 .visitor-map[hidden] { display:none; }
-.visitor-map-art { position:relative; display:block; aspect-ratio:125/67; width:100%; overflow:hidden; background:var(--profile-bg); }
-.visitor-map-base, .visitor-map-live { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:contain; }
+.visitor-map-art { position:relative; display:block; aspect-ratio:12/5; width:100%; overflow:hidden; background:var(--profile-bg); }
+.visitor-map-svg { display:block; width:100%; height:100%; }
+.visitor-map-land { fill:var(--visitor-land); stroke:none; }
+.visitor-map-borders { fill:none; stroke:var(--visitor-border); stroke-width:.65; }
+.visitor-map-svg radialGradient { color:var(--visitor-heat); }
+.visitor-map-dots circle { fill:var(--visitor-dot); stroke:var(--visitor-dot-edge); stroke-width:1; vector-effect:non-scaling-stroke; }
+.visitor-map-noscript { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
 .visitor-map [hidden] { display:none; }
 .visitor-map figcaption { margin-top:12px; color:var(--profile-muted); font-family:var(--ui-font); font-size:calc(13px * var(--type-scale,1)); line-height:1.65; }
 .visitor-map-source { color:var(--profile-muted); font-size:.92em; }
 .visitor-map-source[href] { text-decoration:underline; text-decoration-color:var(--profile-line); text-underline-offset:3px; }
 html[data-user-color-scheme="dark"] .visitor-section .statistic-label { color:#a5bad4; }
-html[data-user-color-scheme="dark"] .visitor-map-base { filter:invert(.8) hue-rotate(170deg); opacity:.65; }
-html[data-user-color-scheme="dark"] .visitor-map-live { filter:invert(.91) hue-rotate(180deg); mix-blend-mode:lighten; }
+html[data-user-color-scheme="dark"] .visitor-map { --visitor-land:#273448; --visitor-border:#46566d; --visitor-dot:#8dd0ff; --visitor-dot-edge:#223149; --visitor-heat:#73bdeb; }
 @media (max-width:575px) {
   .visitor-section { margin-top:44px; padding-top:28px; }
   .visitor-section .statistics { max-width:340px; column-gap:24px; }
