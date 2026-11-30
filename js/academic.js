@@ -179,7 +179,7 @@
   }
   const stats=document.querySelector('[data-site-statistics]');
   if(stats) {
-    const preview=['localhost','127.0.0.1','[::1]'].includes(location.hostname) || /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname);
+    const preview=document.getElementById('review-bootstrap') || ['localhost','127.0.0.1','[::1]'].includes(location.hostname) || /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname);
     if(preview) {
       stats.querySelector('[data-preview-statistics]').hidden=false;
       const views=document.querySelector('.reading-views');
@@ -187,7 +187,35 @@
     }
     else {
       const loadStatistics=()=>{
-        const script=document.createElement('script');script.src=stats.dataset.statisticsSrc.replace(/([^:])\/{2,}/g,'$1/');script.async=true;document.body.append(script);
+        if(document.querySelector('script[data-visit-counts]'))return;
+        const values=[...stats.querySelectorAll('[data-statistic-value]')];
+        const snapshot=stats.querySelector('[data-snapshot-statistics]');
+        const seen=new Set();
+        const showSnapshot=()=>{if(snapshot && seen.size<values.length)snapshot.hidden=false;};
+        const timeout=setTimeout(showSnapshot,8000);
+        const observer=new MutationObserver(()=>{
+          values.forEach(value=>{
+            const raw=value.textContent.trim();
+            if(!/^\d+$/.test(raw))return;
+            const count=Number(raw);
+            if(!Number.isSafeInteger(count))return;
+            seen.add(value);
+            const formatted=count.toLocaleString('en-US');
+            if(value.textContent!==formatted)value.textContent=formatted;
+          });
+          if(seen.size===values.length){
+            clearTimeout(timeout);
+            if(snapshot)snapshot.hidden=true;
+            stats.removeAttribute('title');
+            observer.disconnect();
+          }
+        });
+        values.forEach(value=>observer.observe(value,{childList:true,characterData:true,subtree:true}));
+        const script=document.createElement('script');
+        script.src=stats.dataset.statisticsSrc.replace(/([^:])\/{2,}/g,'$1/');
+        script.dataset.visitCounts='';script.async=true;
+        script.addEventListener('error',()=>{clearTimeout(timeout);showSnapshot();observer.disconnect();},{once:true});
+        document.body.append(script);
       };
       if(document.readyState==='complete')loadStatistics();
       else window.addEventListener('load',loadStatistics,{once:true});
