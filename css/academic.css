@@ -1134,6 +1134,7 @@ html[lang="en"] .education-description .education-detail { grid-column:2; line-h
 @media (prefers-reduced-motion:reduce) { #local-search-status.is-loading::before { animation:none; } }
 
 /* Course collections open as a short directory, with one assignment per page. */
+.reading-masthead .assignment-topic { margin:10px 0 18px; color:var(--profile-text); font-family:var(--reading-font); font-size:19px; line-height:1.6; }
 .assignment-post .markdown-body [id] { scroll-margin-top:96px; }
 .assignment-post .license-box { padding:8px 0; background:none; }
 .assignment-post .license-meta { flex-direction:row; align-items:center; gap:8px 20px; }
@@ -1160,7 +1161,13 @@ html[lang="en"] .education-description .education-detail { grid-column:2; line-h
 .assignment-navigation .assignment-directory-link { align-items:center; padding-inline:10px; }
 .assignment-navigation .assignment-next { align-items:flex-end; text-align:right; }
 @media (max-width:680px) {
+  .reading-masthead .assignment-topic { font-size:18px; }
   .markdown-body .assignment-index-list { grid-template-columns:minmax(0,1fr); margin-top:14px; }
   .markdown-body .assignment-index-list > li:nth-child(2) { border-top:0; }
   .markdown-body .assignment-index-link { padding-inline:4px; }
+}
+@media (max-width:380px) {
+  .assignment-navigation { gap:6px; }
+  .assignment-navigation .assignment-directory-link { padding-inline:2px; }
+  .assignment-navigation strong { white-space:nowrap; }
 }
