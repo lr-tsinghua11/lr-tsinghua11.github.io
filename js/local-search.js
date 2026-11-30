@@ -1,160 +1,225 @@
 /* global CONFIG, jQuery */
-
 (function() {
-  // Modify by [hexo-generator-search](https://github.com/wzpan/hexo-generator-search)
-  function localSearchFunc(path, searchSelector, resultSelector) {
-    'use strict';
-    // 0x00. environment initialization
-    var $input = jQuery(searchSelector);
-    var $result = jQuery(resultSelector);
+  'use strict';
+  const modal = jQuery('#modalSearch');
+  const input = document.getElementById('local-search-input');
+  const results = document.getElementById('local-search-result');
+  if (!modal.length || !input || !results) return;
+  const en = document.documentElement.lang === 'en';
+  const words = en ? {
+    title: 'Search', idle: 'Search papers and articles by keyword.', loading: 'Loading search…',
+    error: 'Search could not load. Please try again.', retry: 'Try again',
+    empty: 'No results. Try a different keyword.', paper: 'Paper', note: 'Article', page: 'Page',
+    count: n => n + (n === 1 ? ' result' : ' results')
+  } : {
+    title: '搜索', idle: '输入关键词，搜索论文和文章。', loading: '正在加载搜索…',
+    error: '搜索暂时无法加载，请重试。', retry: '重试',
+    empty: '没有找到相关内容，换个关键词试试。', paper: '论文', note: '文章', page: '页面',
+    count: n => '找到 ' + n + ' 条结果'
+  };
+  // Also support a cached page from before the status and retry controls were added.
+  const status = document.getElementById('local-search-status') || document.createElement('p');
+  if (!status.isConnected) {
+    status.id = 'local-search-status';
+    status.setAttribute('role', 'status');
+    results.before(status);
+  }
+  const retry = document.getElementById('local-search-retry') || document.createElement('button');
+  if (!retry.isConnected) {
+    retry.id = 'local-search-retry';
+    retry.type = 'button';
+    results.before(retry);
+  }
+  retry.textContent = words.retry;
+  retry.hidden = true;
+  let records = null, pending = null, timer = null, composing = false, returnFocus = null;
+  let opening = false, closeAfterOpen = false;
 
-    if ($input.length === 0) {
-      // eslint-disable-next-line no-console
-      throw Error('No element selected by the searchSelector');
-    }
-    if ($result.length === 0) {
-      // eslint-disable-next-line no-console
-      throw Error('No element selected by the resultSelector');
-    }
-
-    if ($result.attr('class').indexOf('list-group-item') === -1) {
-      $result.html('<div class="m-auto text-center"><div class="spinner-border" role="status"><span class="sr-only">Loading...</span></div><br/>Loading...</div>');
-    }
-
-    jQuery.ajax({
-      // 0x01. load xml file
-      url     : path,
-      dataType: 'xml',
-      success : function(xmlResponse) {
-        // 0x02. parse xml file
-        var dataList = jQuery('entry', xmlResponse).map(function() {
-          return {
-            title  : jQuery('title', this).text(),
-            content: jQuery('content', this).text(),
-            url    : jQuery('url', this).text()
-          };
-        }).get();
-
-        if ($result.html().indexOf('list-group-item') === -1) {
-          $result.html('');
-        }
-
-        $input.on('input', function() {
-          // 0x03. parse query to keywords list
-          var content = $input.val();
-          var resultHTML = '';
-          var keywords = content.trim().toLowerCase().split(/[\s-]+/);
-          $result.html('');
-          if (content.trim().length <= 0) {
-            return $input.removeClass('invalid').removeClass('valid');
-          }
-          // 0x04. perform local searching
-          dataList.forEach(function(data) {
-            var isMatch = true;
-            if (!data.title || data.title.trim() === '') {
-              data.title = 'Untitled';
-            }
-            var orig_data_title = data.title.trim();
-            var data_title = orig_data_title.toLowerCase();
-            var orig_data_content = data.content.trim().replace(/<[^>]+>/g, '');
-            var data_content = orig_data_content.toLowerCase();
-            var data_url = data.url;
-            var index_title = -1;
-            var index_content = -1;
-            var first_occur = -1;
-            // only match articles with not empty contents
-            if (data_content !== '') {
-              keywords.forEach(function(keyword, i) {
-                index_title = data_title.indexOf(keyword);
-                index_content = data_content.indexOf(keyword);
-
-                if (index_title < 0 && index_content < 0) {
-                  isMatch = false;
-                } else {
-                  if (index_content < 0) {
-                    index_content = 0;
-                  }
-                  if (i === 0) {
-                    first_occur = index_content;
-                  }
-                  //content_index.push({index_content:index_content, keyword_len:keyword_len});
-                }
-              });
-            } else {
-              isMatch = false;
-            }
-            // 0x05. show search results
-            if (isMatch) {
-              resultHTML += '<a href=\'' + data_url + '\' class=\'list-group-item list-group-item-action font-weight-bolder search-list-title\'>' + orig_data_title + '</a>';
-              var content = orig_data_content;
-              if (first_occur >= 0) {
-                // cut out 100 characters
-                var start = first_occur - 20;
-                var end = first_occur + 80;
-
-                if (start < 0) {
-                  start = 0;
-                }
-
-                if (start === 0) {
-                  end = 100;
-                }
-
-                if (end > content.length) {
-                  end = content.length;
-                }
-
-                var match_content = content.substring(start, end);
-
-                // highlight all keywords
-                keywords.forEach(function(keyword) {
-                  var regS = new RegExp(keyword, 'gi');
-                  match_content = match_content.replace(regS, '<span class="search-word">' + keyword + '</span>');
-                });
-
-                resultHTML += '<p class=\'search-list-content\'>' + match_content + '...</p>';
-              }
-            }
-          });
-          if (resultHTML.indexOf('list-group-item') === -1) {
-            return $input.addClass('invalid').removeClass('valid');
-          }
-          $input.addClass('valid').removeClass('invalid');
-          $result.html(resultHTML);
-        });
+  function feedback(text, loading, failed) {
+    status.textContent = text;
+    status.classList.toggle('is-loading', !!loading);
+    results.setAttribute('aria-busy', loading ? 'true' : 'false');
+    retry.hidden = !failed;
+  }
+  function readRecords(xml) {
+    return Array.from(xml.querySelectorAll('entry')).map(entry => {
+      const get = name => entry.querySelector(name)?.textContent.trim() || '';
+      const contentNode = entry.querySelector('content');
+      let content = get('content');
+      if (contentNode?.getAttribute('type') === 'html') {
+        const doc = new DOMParser().parseFromString(content, 'text/html');
+        doc.querySelectorAll('script, style, template').forEach(node => node.remove());
+        content = doc.body.textContent.replace(/\s+/g, ' ').trim();
       }
+      let url;
+      try { url = new URL((en && get('url_en')) || get('url'), location.href); }
+      catch (_) { return null; }
+      if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) return null;
+      const title = get(en ? 'title_en' : 'title_zh') || get('title');
+      if (!title) return null;
+      const titles = [title, get('title'), get('title_zh'), get('title_en')].join(' ').toLowerCase();
+      return {title, titles, content, url: url.href, type: get('type') || 'note',
+        summary: get(en ? 'summary_en' : 'summary_zh') || content,
+        searchable: (titles + ' ' + content).toLowerCase()};
+    }).filter(Boolean);
+  }
+  function highlight(node, value, keywords) {
+    const pattern = keywords.slice().sort((a, b) => b.length - a.length)
+      .map(word => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+    const expression = new RegExp(pattern, 'gi');
+    let offset = 0, match;
+    while ((match = expression.exec(value))) {
+      node.append(document.createTextNode(value.slice(offset, match.index)));
+      const mark = document.createElement('mark');
+      mark.textContent = match[0];
+      node.append(mark);
+      offset = match.index + match[0].length;
+    }
+    node.append(document.createTextNode(value.slice(offset)));
+  }
+  function excerpt(text, keywords) {
+    const lower = text.toLowerCase();
+    const positions = keywords.map(word => lower.indexOf(word)).filter(index => index >= 0);
+    let start = Math.max(0, (positions.length ? Math.min(...positions) : 0) - 36);
+    if (start > 0 && /[a-z]/i.test(text[start])) {
+      const space = text.indexOf(' ', start);
+      if (space > start && space - start < 24) start = space + 1;
+    }
+    let end = Math.min(text.length, start + 160);
+    if (end < text.length && /[a-z]/i.test(text[end - 1] + text[end])) {
+      const space = text.lastIndexOf(' ', end);
+      if (space > end - 24) end = space;
+    }
+    return (start ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+  }
+  function search() {
+    clearTimeout(timer);
+    timer = null;
+    if (records === null || composing) return;
+    const query = input.value.trim().toLowerCase();
+    results.replaceChildren();
+    if (!query) {
+      feedback(words.idle);
+      return;
+    }
+    const keywords = [...new Set(query.split(/\s+/))];
+    const matches = records.filter(record => keywords.every(word => record.searchable.includes(word)))
+      .map(record => ({record, score: (record.title.toLowerCase() === query ? 100 : 0) +
+        (record.titles.includes(query) ? 40 : 0) + keywords.reduce((score, word) => score + (record.titles.includes(word) ? 10 : 0), 0)}))
+      .sort((a, b) => b.score - a.score);
+    feedback(matches.length ? words.count(matches.length) : words.empty);
+    const fragment = document.createDocumentFragment();
+    matches.forEach(({record}) => {
+      const link = document.createElement('a');
+      link.href = record.url;
+      link.className = 'list-group-item list-group-item-action site-search-result';
+      const type = document.createElement('span');
+      type.className = 'site-search-type';
+      type.textContent = words[record.type] || words.page;
+      const title = document.createElement('strong');
+      title.className = 'site-search-title';
+      highlight(title, record.title, keywords);
+      link.append(type, title);
+      if (record.summary) {
+        const summary = document.createElement('span');
+        summary.className = 'site-search-summary';
+        highlight(summary, excerpt(record.summary, keywords), keywords);
+        link.append(summary);
+      }
+      fragment.append(link);
+    });
+    results.append(fragment);
+  }
+  function loadIndex() {
+    if (records !== null) { search(); return; }
+    if (pending) return;
+    results.replaceChildren();
+    feedback(words.loading, true);
+    pending = jQuery.ajax({url: CONFIG.search_path || '/local-search.xml', dataType: 'xml', timeout: 12000})
+      .done(xml => { records = readRecords(xml); search(); })
+      .fail(() => { feedback(words.error, false, true); })
+      .always(() => { pending = null; });
+  }
+  function schedule() {
+    clearTimeout(timer);
+    if (!composing) timer = setTimeout(search, 90);
+  }
+  input.addEventListener('input', schedule);
+  input.addEventListener('compositionstart', () => { composing = true; clearTimeout(timer); });
+  input.addEventListener('compositionend', () => { composing = false; schedule(); });
+  retry.addEventListener('click', () => { input.focus(); loadIndex(); });
+  input.addEventListener('keydown', event => {
+    if (composing || event.isComposing || event.keyCode === 229) return;
+    if (event.key !== 'ArrowDown' && event.key !== 'Enter') return;
+    event.preventDefault();
+    if (timer) search();
+    const first = results.querySelector('a');
+    if (first) event.key === 'Enter' ? first.click() : first.focus();
+  });
+  results.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    const links = Array.from(results.querySelectorAll('a'));
+    const index = links.indexOf(event.target.closest('a'));
+    if (index < 0) return;
+    event.preventDefault();
+    if (event.key === 'ArrowUp' && index === 0) input.focus();
+    else links[Math.max(0, Math.min(links.length - 1, index + (event.key === 'ArrowDown' ? 1 : -1)))].focus();
+  });
+  results.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link || event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const url = new URL(link.href);
+    if (url.pathname !== location.pathname || url.search !== location.search || !url.hash) return;
+    const destination = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+    if (!destination) return;
+    event.preventDefault();
+    returnFocus = destination.querySelector('h3 a') || destination;
+    modal.one('hidden.bs.modal', () => {
+      if (location.hash !== url.hash) history.pushState(null, '', url.hash);
+      destination.scrollIntoView({block: 'start'});
+    });
+    modal.modal('hide');
+  });
+  modal.on('show.bs.modal', event => {
+    opening = true;
+    closeAfterOpen = false;
+    returnFocus = event.relatedTarget || document.activeElement;
+    jQuery('#navbarSupportedContent').collapse('hide');
+    loadIndex();
+  });
+  modal.on('shown.bs.modal', () => {
+    opening = false;
+    if (closeAfterOpen) { modal.modal('hide'); return; }
+    const alreadyFocused = document.activeElement === input;
+    input.focus();
+    if (!alreadyFocused && !composing) input.select();
+  });
+  modal[0].addEventListener('click', event => {
+    if (opening && (event.target === modal[0] || event.target.closest('[data-dismiss="modal"]'))) closeAfterOpen = true;
+  });
+  modal.on('hidden.bs.modal', () => {
+    opening = closeAfterOpen = composing = false;
+    clearTimeout(timer);
+    requestAnimationFrame(() => {
+      const visible = element => element?.isConnected && element.getClientRects().length;
+      const target = visible(returnFocus) ? returnFocus : document.getElementById('navbar-toggler-btn');
+      if (visible(target)) target.focus({preventScroll: true});
+    });
+  });
+  const trigger = document.querySelector('#search-btn a');
+  if (trigger) {
+    trigger.title = words.title + ' (' + (/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl+K') + ')';
+    trigger.addEventListener('keydown', event => {
+      if (event.key === ' ') { event.preventDefault(); trigger.click(); }
     });
   }
-
-  function localSearchReset(searchSelector, resultSelector) {
-    'use strict';
-    var $input = jQuery(searchSelector);
-    var $result = jQuery(resultSelector);
-
-    if ($input.length === 0) {
-      // eslint-disable-next-line no-console
-      throw Error('No element selected by the searchSelector');
-    }
-    if ($result.length === 0) {
-      // eslint-disable-next-line no-console
-      throw Error('No element selected by the resultSelector');
-    }
-
-    $input.val('').removeClass('invalid').removeClass('valid');
-    $result.html('');
-  }
-
-  var modal = jQuery('#modalSearch');
-  var searchSelector = '#local-search-input';
-  var resultSelector = '#local-search-result';
-  modal.on('show.bs.modal', function() {
-    var path = CONFIG.search_path || '/local-search.xml';
-    localSearchFunc(path, searchSelector, resultSelector);
-  });
-  modal.on('shown.bs.modal', function() {
-    jQuery('#local-search-input').focus();
-  });
-  modal.on('hidden.bs.modal', function() {
-    localSearchReset(searchSelector, resultSelector);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && opening && !event.isComposing) { closeAfterOpen = true; return; }
+    if (!(event.metaKey || event.ctrlKey) || event.altKey || event.shiftKey || event.key.toLowerCase() !== 'k' || event.isComposing) return;
+    const target = event.target;
+    if (target.isContentEditable || target.closest('input, textarea, select') || document.querySelector('dialog[open]')) return;
+    if (document.querySelector('.modal.show:not(#modalSearch)')) return;
+    event.preventDefault();
+    modal.modal('show');
   });
 })();

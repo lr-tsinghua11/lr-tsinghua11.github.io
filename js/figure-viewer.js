@@ -6,17 +6,19 @@
   const en = document.documentElement.lang === 'en';
   const words = en ? {
     figure: 'Figure', close: 'Close figure', in: 'Zoom in', out: 'Zoom out', fit: 'Fit',
-    original: 'Original image', paper: 'Paper', loading: 'Loading figure…',
+    original: 'Original image', paper: 'Paper', loading: 'Loading figure…', loadingOriginal: 'Loading original image…',
     previous: 'Previous figure', next: 'Next figure', navigation: 'Browse related figures',
     swipe: 'Swipe to see more', scroll: 'Scroll to see more',
     error: 'The figure could not be loaded. You can open the original image below.',
+    previewError: 'The original image could not load. You can still view the preview.',
     region: 'Paper figure. Use the arrow keys or scroll to see details after zooming.'
   } : {
     figure: '论文配图', close: '关闭配图', in: '放大', out: '缩小', fit: '适应窗口',
-    original: '原图', paper: '原论文', loading: '正在加载配图…',
+    original: '原图', paper: '原论文', loading: '正在加载配图…', loadingOriginal: '正在加载原图…',
     previous: '上一张配图', next: '下一张配图', navigation: '切换相关配图',
     swipe: '左右滑动查看', scroll: '滚动查看细节',
     error: '配图未能加载，可以通过下方链接打开原图。',
+    previewError: '原图暂时无法加载，可继续查看预览图。',
     region: '论文配图，放大后可滚动或使用方向键查看细节。'
   };
   const dialog = document.createElement('dialog');
@@ -30,8 +32,8 @@
     </form>
     <div class="figure-viewer-viewport" id="figure-viewer-viewport" tabindex="0" role="region" aria-label="${words.region}">
       <div class="figure-viewer-canvas"><img alt="" hidden></div>
-      <p class="figure-viewer-status" role="status"></p>
     </div>
+    <p class="figure-viewer-status" role="status" hidden></p>
     <p class="figure-viewer-hint" hidden aria-live="polite"></p>
     <div class="figure-viewer-toolbar">
       <div class="figure-viewer-zoom">
@@ -53,7 +55,7 @@
   document.body.append(dialog);
   const viewport = dialog.querySelector('.figure-viewer-viewport');
   const canvas = dialog.querySelector('.figure-viewer-canvas');
-  const image = canvas.querySelector('img');
+  let image = canvas.querySelector('img');
   const status = dialog.querySelector('.figure-viewer-status');
   const smaller = dialog.querySelector('[data-figure-out]');
   const larger = dialog.querySelector('[data-figure-in]');
@@ -61,6 +63,7 @@
   const navigation = dialog.querySelector('.figure-viewer-navigation');
   let zoom = 1, opener = null, scrollBefore = 0;
   let gallery = [], current = 0;
+  let requestId = 0;
 
   function fitImage() {
     if (!dialog.open || !image.naturalWidth || image.hidden) return;
@@ -84,12 +87,6 @@
     viewport.scrollLeft = centerX * canvas.scrollWidth - viewport.clientWidth / 2;
     viewport.scrollTop = centerY * canvas.scrollHeight - viewport.clientHeight / 2;
   }
-  function revealImage() {
-    if (!dialog.open || !image.naturalWidth) return;
-    image.hidden = false;
-    status.hidden = true;
-    fitImage();
-  }
   function showFigure(index) {
     if (!gallery.length) return;
     current = (index + gallery.length) % gallery.length;
@@ -103,24 +100,59 @@
     dialog.querySelector('[data-figure-original]').href = link.href;
     navigation.hidden = gallery.length < 2;
     dialog.querySelector('[data-figure-position]').textContent = (current + 1) + ' / ' + gallery.length;
-    image.hidden = true;
-    image.alt = original.alt;
-    status.textContent = words.loading;
+    const request = ++requestId;
+    let originalFailed = false;
+    const preview = new Image();
+    preview.alt = original.alt;
+    preview.decoding = 'async';
+    preview.hidden = false;
+    image.replaceWith(preview);
+    image = preview;
+    status.textContent = words.loadingOriginal;
     status.hidden = false;
-    image.src = link.href;
+    viewport.setAttribute('aria-busy', 'true');
+    preview.onload = () => {
+      if (request !== requestId) return;
+      if (originalFailed) status.textContent = words.previewError;
+      fitImage();
+    };
+    preview.onerror = () => {
+      if (request !== requestId || image !== preview) return;
+      preview.hidden = true;
+      status.textContent = originalFailed ? words.error : words.loading;
+    };
+    preview.src = original.currentSrc || original.src;
+    const full = new Image();
+    full.alt = original.alt;
+    full.decoding = 'async';
+    full.onload = async () => {
+      try { if (full.decode) await full.decode(); } catch (_) { /* The loaded image remains usable. */ }
+      if (request !== requestId || !dialog.open) return;
+      const centerX = (viewport.scrollLeft + viewport.clientWidth / 2) / canvas.scrollWidth;
+      const centerY = (viewport.scrollTop + viewport.clientHeight / 2) / canvas.scrollHeight;
+      image.replaceWith(full);
+      image = full;
+      status.hidden = true;
+      viewport.setAttribute('aria-busy', 'false');
+      fitImage();
+      viewport.scrollLeft = centerX * canvas.scrollWidth - viewport.clientWidth / 2;
+      viewport.scrollTop = centerY * canvas.scrollHeight - viewport.clientHeight / 2;
+    };
+    full.onerror = () => {
+      if (request !== requestId || !dialog.open) return;
+      originalFailed = true;
+      status.textContent = preview.naturalWidth ? words.previewError : words.error;
+      status.hidden = false;
+      viewport.setAttribute('aria-busy', 'false');
+    };
+    full.src = link.href;
     smaller.disabled = zoom === 1;
     larger.disabled = false;
     zoomOutput.textContent = zoom + '×';
     dialog.querySelector('.figure-viewer-hint').hidden = true;
     viewport.scrollTop = viewport.scrollLeft = 0;
-    if (image.complete) revealImage();
+    fitImage();
   }
-  image.addEventListener('load', revealImage);
-  image.addEventListener('error', () => {
-    image.hidden = true;
-    status.textContent = words.error;
-    status.hidden = false;
-  });
   smaller.addEventListener('click', () => setZoom(zoom - 0.5));
   larger.addEventListener('click', () => setZoom(zoom + 0.5));
   dialog.querySelector('[data-figure-fit]').addEventListener('click', () => setZoom(1));
@@ -139,6 +171,7 @@
     if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
   });
   dialog.addEventListener('close', () => {
+    requestId++;
     document.body.classList.remove('has-figure-viewer');
     window.scrollTo({top: scrollBefore, behavior: 'instant'});
     if (opener?.isConnected) opener.focus({preventScroll: true});
@@ -167,7 +200,7 @@
       document.body.classList.add('has-figure-viewer');
       dialog.showModal();
       viewport.scrollTop = viewport.scrollLeft = 0;
-      if (image.complete) revealImage();
+      fitImage();
     };
     link.addEventListener('click', open);
   });
