@@ -15,18 +15,20 @@
   <meta name="theme-color" content="#2f4154">
   <meta name="author" content="鲁睿 Rui Lu">
   <meta name="keywords" content="鲁睿,Rui Lu,KEG,GLM,Deep Search,Agentic RL,多智能体">
-  <meta name="description" content="初等数论第 11 次作业的题目与解答。作业日期：2022-05-11。">
+  <meta name="description" content="初等数论第 11 次作业，整理多项式带余除法与有限域的题目、证明与解答。作业日期：2022-05-11。">
   <meta name="robots" content="max-image-preview:large">
   
+  
+  
     <meta property="og:type" content="article">
-    <meta property="og:title" content="初等数论 · 第 11 次作业 | 鲁睿 Rui Lu">
-    <meta property="og:description" content="初等数论第 11 次作业的题目与解答。作业日期：2022-05-11。">
+    <meta property="og:title" content="初等数论 · 第 11 次作业：多项式带余除法与有限域 | 鲁睿 Rui Lu">
+    <meta property="og:description" content="初等数论第 11 次作业，整理多项式带余除法与有限域的题目、证明与解答。作业日期：2022-05-11。">
     <meta property="og:url" content="https://learningrate1.com/notes/elementary-number-theory/11/">
     <meta property="og:site_name" content="鲁睿 Rui Lu · Learning_rate">
     <meta property="og:locale" content="zh_CN">
     
-      <meta property="og:image" content="https://learningrate1.com/img/social/9a356505a3b219aa4e8b.png">
-      <meta property="og:image:alt" content="初等数论 · 第 11 次作业">
+      <meta property="og:image" content="https://learningrate1.com/img/social/b30cf3787054469ea6aa.png">
+      <meta property="og:image:alt" content="初等数论 · 第 11 次作业：多项式带余除法与有限域">
       
         <meta property="og:image:width" content="1200">
         <meta property="og:image:height" content="630">
@@ -34,22 +36,22 @@
       <meta property="og:image:type" content="image/png">
     
     <meta property="article:published_time" content="2022-06-17T13:35:42.000Z">
-    <meta property="article:modified_time" content="2022-06-17T13:35:42.000Z">
+    <meta property="article:modified_time" content="2026-11-29T16:00:00.000Z">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:creator" content="@lru43402768">
-    <meta name="twitter:title" content="初等数论 · 第 11 次作业 | 鲁睿 Rui Lu">
-    <meta name="twitter:description" content="初等数论第 11 次作业的题目与解答。作业日期：2022-05-11。">
+    <meta name="twitter:title" content="初等数论 · 第 11 次作业：多项式带余除法与有限域 | 鲁睿 Rui Lu">
+    <meta name="twitter:description" content="初等数论第 11 次作业，整理多项式带余除法与有限域的题目、证明与解答。作业日期：2022-05-11。">
     
-      <meta name="twitter:image" content="https://learningrate1.com/img/social/9a356505a3b219aa4e8b.png">
-      <meta name="twitter:image:alt" content="初等数论 · 第 11 次作业">
+      <meta name="twitter:image" content="https://learningrate1.com/img/social/b30cf3787054469ea6aa.png">
+      <meta name="twitter:image:alt" content="初等数论 · 第 11 次作业：多项式带余除法与有限域">
     
   
   
   <link rel="canonical" href="https://learningrate1.com/notes/elementary-number-theory/11/">
   <link rel="alternate" type="application/atom+xml" title="鲁睿 Rui Lu · Learning_rate" href="/atom.xml">
   
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://learningrate1.com/#rui-lu","name":"Rui Lu","alternateName":["鲁睿","Learning_rate"],"url":"https://learningrate1.com/","image":"https://learningrate1.com/img/profile/avatar.webp","email":"lu-r21@mails.tsinghua.edu.cn","sameAs":["https://scholar.google.com/citations?user=-MGuqDcAAAAJ","https://github.com/lr-tsinghua11","https://twitter.com/lru43402768","https://www.zhihu.com/people/er-ji-yi-4"],"jobTitle":"Ph.D. student in Computer Science","affiliation":[{"@type":"CollegeOrUniversity","name":"Tsinghua University","url":"https://www.tsinghua.edu.cn/"},{"@type":"Organization","name":"Knowledge Engineering Group (KEG), Tsinghua University","url":"https://keg.cs.tsinghua.edu.cn/"}],"alumniOf":{"@type":"CollegeOrUniversity","name":"Tsinghua University"},"hasCredential":{"@type":"EducationalOccupationalCredential","name":"Bachelor of Science in Mathematics and Physics; Bachelor of Engineering in Software Engineering","credentialCategory":"Bachelor's degree","recognizedBy":{"@type":"CollegeOrUniversity","name":"Tsinghua University"}},"knowsAbout":["Deep Search","Multi-turn agentic reinforcement learning","Multi-agent collaboration","Terminal agents","AI for Science"],"description":"我是清华大学计算机系 KEG 实验室的直博二年级学生，自 2023 年起在智谱从事大模型训练工作。作为 GLM-4.5 / GLM-5 的核心贡献者，我负责优化基座模型的深度搜索（Deep Search）能力。我主要研究多轮强化学习与多智能体协作（Multi-turn Agentic RL & Multi-Agent Collaboration），近期在研究终端智能体（Terminal Agent），对大模型在科学研究中的应用（AI for Science）也很感兴趣。欢迎添加微信（微信号：learning_rate）和我交流！"},{"@type":"WebSite","@id":"https://learningrate1.com/#website","url":"https://learningrate1.com/","name":"鲁睿 Rui Lu · Learning_rate","alternateName":"Learning_rate","inLanguage":["zh-CN","en"],"author":{"@id":"https://learningrate1.com/#rui-lu"}},{"@type":"BreadcrumbList","@id":"https://learningrate1.com/notes/elementary-number-theory/11/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"个人简介","item":"https://learningrate1.com/"},{"@type":"ListItem","position":2,"name":"文章","item":"https://learningrate1.com/notes/"},{"@type":"ListItem","position":3,"name":"数理基础","item":"https://learningrate1.com/notes/#mathematics"},{"@type":"ListItem","position":4,"name":"初等数论作业目录","item":"https://learningrate1.com/2022/06/17/%E6%95%B0%E7%90%86%E5%9F%BA%E7%A1%80/%E5%88%9D%E7%AD%89%E6%95%B0%E8%AE%BA%E4%BD%9C%E4%B8%9A%E5%90%88%E9%9B%86%EF%BC%881-15%EF%BC%89/"}]},{"@type":"BlogPosting","@id":"https://learningrate1.com/notes/elementary-number-theory/11/#article","url":"https://learningrate1.com/notes/elementary-number-theory/11/","mainEntityOfPage":{"@id":"https://learningrate1.com/notes/elementary-number-theory/11/#page"},"headline":"初等数论 · 第 11 次作业","description":"初等数论第 11 次作业的题目与解答。作业日期：2022-05-11。","image":"https://learningrate1.com/img/social/9a356505a3b219aa4e8b.png","inLanguage":"zh-CN","author":{"@id":"https://learningrate1.com/#rui-lu"},"articleSection":"数理基础","datePublished":"2022-06-17T13:35:42.000Z","dateModified":"2022-06-17T13:35:42.000Z","isPartOf":{"@id":"https://learningrate1.com/#website"}},{"@type":"WebPage","@id":"https://learningrate1.com/notes/elementary-number-theory/11/#page","url":"https://learningrate1.com/notes/elementary-number-theory/11/","name":"初等数论 · 第 11 次作业 | 鲁睿 Rui Lu","description":"初等数论第 11 次作业的题目与解答。作业日期：2022-05-11。","inLanguage":"zh-CN","dateModified":"2022-06-17T13:35:42.000Z","isPartOf":{"@id":"https://learningrate1.com/#website"},"breadcrumb":{"@id":"https://learningrate1.com/notes/elementary-number-theory/11/#breadcrumb"},"mainEntity":{"@id":"https://learningrate1.com/notes/elementary-number-theory/11/#article"}}]}</script>
-  <title>初等数论 · 第 11 次作业 | 鲁睿 Rui Lu</title>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://learningrate1.com/#rui-lu","name":"Rui Lu","alternateName":["鲁睿","Learning_rate"],"url":"https://learningrate1.com/","image":"https://learningrate1.com/img/profile/avatar.webp","email":"lu-r21@mails.tsinghua.edu.cn","sameAs":["https://scholar.google.com/citations?user=-MGuqDcAAAAJ","https://github.com/lr-tsinghua11","https://twitter.com/lru43402768","https://www.zhihu.com/people/er-ji-yi-4"],"jobTitle":"Ph.D. student in Computer Science","affiliation":[{"@type":"CollegeOrUniversity","name":"Tsinghua University","url":"https://www.tsinghua.edu.cn/"},{"@type":"Organization","name":"Knowledge Engineering Group (KEG), Tsinghua University","url":"https://keg.cs.tsinghua.edu.cn/"}],"alumniOf":{"@type":"CollegeOrUniversity","name":"Tsinghua University"},"hasCredential":{"@type":"EducationalOccupationalCredential","name":"Bachelor of Science in Mathematics and Physics; Bachelor of Engineering in Software Engineering","credentialCategory":"Bachelor's degree","recognizedBy":{"@type":"CollegeOrUniversity","name":"Tsinghua University"}},"knowsAbout":["Deep Search","Multi-turn agentic reinforcement learning","Multi-agent collaboration","Terminal agents","AI for Science"],"description":"我是清华大学计算机系 KEG 实验室的直博二年级学生，自 2023 年起在智谱从事大模型训练工作。作为 GLM-4.5 / GLM-5 的核心贡献者，我负责优化基座模型的深度搜索（Deep Search）能力。我主要研究多轮强化学习与多智能体协作（Multi-turn Agentic RL & Multi-Agent Collaboration），近期在研究终端智能体（Terminal Agent），对大模型在科学研究中的应用（AI for Science）也很感兴趣。欢迎添加微信（微信号：learning_rate）和我交流！"},{"@type":"WebSite","@id":"https://learningrate1.com/#website","url":"https://learningrate1.com/","name":"鲁睿 Rui Lu · Learning_rate","alternateName":"Learning_rate","inLanguage":["zh-CN","en"],"author":{"@id":"https://learningrate1.com/#rui-lu"}},{"@type":"BreadcrumbList","@id":"https://learningrate1.com/notes/elementary-number-theory/11/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"个人简介","item":"https://learningrate1.com/"},{"@type":"ListItem","position":2,"name":"文章","item":"https://learningrate1.com/notes/"},{"@type":"ListItem","position":3,"name":"数理基础","item":"https://learningrate1.com/notes/#mathematics"},{"@type":"ListItem","position":4,"name":"初等数论作业目录","item":"https://learningrate1.com/2022/06/17/%E6%95%B0%E7%90%86%E5%9F%BA%E7%A1%80/%E5%88%9D%E7%AD%89%E6%95%B0%E8%AE%BA%E4%BD%9C%E4%B8%9A%E5%90%88%E9%9B%86%EF%BC%881-15%EF%BC%89/"}]},{"@type":"BlogPosting","@id":"https://learningrate1.com/notes/elementary-number-theory/11/#article","url":"https://learningrate1.com/notes/elementary-number-theory/11/","mainEntityOfPage":{"@id":"https://learningrate1.com/notes/elementary-number-theory/11/#page"},"headline":"初等数论 · 第 11 次作业：多项式带余除法与有限域","description":"初等数论第 11 次作业，整理多项式带余除法与有限域的题目、证明与解答。作业日期：2022-05-11。","image":"https://learningrate1.com/img/social/b30cf3787054469ea6aa.png","inLanguage":"zh-CN","author":{"@id":"https://learningrate1.com/#rui-lu"},"articleSection":"数理基础","datePublished":"2022-06-17T13:35:42.000Z","dateModified":"2026-11-29T16:00:00.000Z","isPartOf":{"@id":"https://learningrate1.com/#website"}},{"@type":"WebPage","@id":"https://learningrate1.com/notes/elementary-number-theory/11/#page","url":"https://learningrate1.com/notes/elementary-number-theory/11/","name":"初等数论 · 第 11 次作业：多项式带余除法与有限域 | 鲁睿 Rui Lu","description":"初等数论第 11 次作业，整理多项式带余除法与有限域的题目、证明与解答。作业日期：2022-05-11。","inLanguage":"zh-CN","dateModified":"2026-11-29T16:00:00.000Z","isPartOf":{"@id":"https://learningrate1.com/#website"},"breadcrumb":{"@id":"https://learningrate1.com/notes/elementary-number-theory/11/#breadcrumb"},"mainEntity":{"@id":"https://learningrate1.com/notes/elementary-number-theory/11/#article"}}]}</script>
+  <title>初等数论 · 第 11 次作业：多项式带余除法与有限域 | 鲁睿 Rui Lu</title>
 
   <link  rel="stylesheet" href="/lib/bootstrap/css/bootstrap.min.css" />
 
@@ -85,7 +87,7 @@
 
 
   
-  <link  rel="stylesheet" href="/css/site.9fa3266143a8.css" />
+  <link  rel="stylesheet" href="/css/site.bdc7ba2f41b2.css" />
   
 
 
@@ -197,6 +199,7 @@
     <ol><li><a href="/">个人简介</a></li><li><a href="/notes/">文章</a></li><li><a href="/notes/#mathematics">数理基础</a></li><li><a href="/2022/06/17/%E6%95%B0%E7%90%86%E5%9F%BA%E7%A1%80/%E5%88%9D%E7%AD%89%E6%95%B0%E8%AE%BA%E4%BD%9C%E4%B8%9A%E5%90%88%E9%9B%86%EF%BC%881-15%EF%BC%89/">初等数论作业目录</a></li></ol>
   </nav>
   <h1 id="初等数论第十一次作业2022.5.11">初等数论 · 第 11 次作业</h1>
+  <p class="assignment-topic">多项式带余除法与有限域</p>
   
   <p>作业日期 <time datetime="2022-05-11">2022.05.11</time><span aria-hidden="true"> · </span><a class="reading-author" href="/" rel="author">鲁睿 Rui Lu</a></p>
   

@@ -18,6 +18,8 @@
   <meta name="description" content="大模型分布式训练学习笔记，介绍数据并行、模型并行、流水线并行、梯度累积、激活重计算、1F1B、ZeRO 与 CPU offload，讨论计算、显存和通信之间的取舍。">
   <meta name="robots" content="max-image-preview:large">
   
+  
+  
     <meta property="og:type" content="article">
     <meta property="og:title" content="大模型分布式训练笔记：并行计算、梯度累积与 ZeRO | 鲁睿 Rui Lu">
     <meta property="og:description" content="大模型分布式训练学习笔记，介绍数据并行、模型并行、流水线并行、梯度累积、激活重计算、1F1B、ZeRO 与 CPU offload，讨论计算、显存和通信之间的取舍。">
@@ -85,7 +87,7 @@
 
 
   
-  <link  rel="stylesheet" href="/css/site.9fa3266143a8.css" />
+  <link  rel="stylesheet" href="/css/site.bdc7ba2f41b2.css" />
   
 
 
@@ -197,6 +199,7 @@
     <ol><li><a href="/">个人简介</a></li><li><a href="/notes/">文章</a></li><li><a href="/notes/#engineering">编程实践</a></li></ol>
   </nav>
   <h1>大模型分布式训练笔记：并行计算、梯度累积与 ZeRO</h1>
+  
   
   <p><time datetime="2023-03-02">2023.03.02</time><span class="reading-updated"><span aria-hidden="true"> · </span>更新于 <time datetime="2026-11-27">2026.11.27</time></span><span aria-hidden="true"> · </span><a class="reading-author" href="/" rel="author">鲁睿 Rui Lu</a><span class="reading-views" id="busuanzi_container_page_pv"><span aria-hidden="true"> · </span><span id="busuanzi_value_page_pv">—</span> <span data-edit-field="interface:article_views.zh">次阅读</span></span></p>
   
@@ -323,7 +326,7 @@ class="math inline">\(8\)</span>，反而没能利用好显存</p>
     
       <a class="reading-next-card" href="/2023/08/18/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%A7%91%E5%AD%A6/%E9%9B%86%E7%BE%A4%E7%BD%91%E7%BB%9C/"><small>2023.08</small><strong>训练集群网络笔记：Docker 桥接、NCCL 与 RDMA</strong><p>训练集群网络入门笔记：查看 Docker 网桥与 IP 地址，用 nc 检查端口，用 nethogs 观察进程流量，并理解 NCCL、DMA、RDMA 与 InfiniB</p><span aria-hidden="true">↗</span></a>
     
-      <a class="reading-next-card" href="/2023/08/01/%E7%BC%96%E7%A8%8B/Docker%20%E5%AD%A6%E4%B9%A0/"><small>2023.08</small><strong>Docker 学习</strong><p>环境配置一直是 cs 的门槛，而 Docker 使用虚拟化技术将应用本身与环境隔离开，保证环境一致性</p><span aria-hidden="true">↗</span></a>
+      <a class="reading-next-card" href="/2023/08/01/%E7%BC%96%E7%A8%8B/Docker%20%E5%AD%A6%E4%B9%A0/"><small>2023.08</small><strong>Docker 笔记：容器、镜像与 Compose</strong><p>Docker 入门笔记，整理容器的启动、日志与状态检查，Dockerfile 镜像构建，以及用 Docker Compose 运行 Flask 和 Redis 的示例。</p><span aria-hidden="true">↗</span></a>
     
   </div>
 </nav>
