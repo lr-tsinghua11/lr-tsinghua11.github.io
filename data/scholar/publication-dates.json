@@ -1,9 +1,9 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "source": "Google Scholar",
   "as_of": "2026-11-29",
   "status": "partial",
-  "date_basis": "citing-paper-publication-or-resource-modification",
+  "date_basis": "citing-paper-publication-or-resource-modification-or-publication-metadata-update",
   "default_series": "estimated",
   "coverage": {
     "complete": false,
@@ -11,9 +11,11 @@
     "profile_citations": 4696,
     "listed_citations": 4682,
     "dated_citations": 4051,
-    "estimated_citations": 116,
-    "with_estimates": 4167,
-    "unresolved_dates": 515,
+    "estimated_citations": 461,
+    "resource_estimated_citations": 116,
+    "metadata_estimated_citations": 345,
+    "with_estimates": 4512,
+    "unresolved_dates": 170,
     "profile_count_difference": 14,
     "not_a_complete_fresh_recrawl": true
   },
@@ -213,8 +215,8 @@
       "scholar_citations": 2594,
       "listed_citations": 2594,
       "dated_citations": 2125,
-      "estimated_citations": 75,
-      "unresolved_dates": 394
+      "estimated_citations": 372,
+      "unresolved_dates": 97
     },
     {
       "id": "hqOjcs7Dif8C",
@@ -222,8 +224,8 @@
       "scholar_citations": 608,
       "listed_citations": 600,
       "dated_citations": 547,
-      "estimated_citations": 8,
-      "unresolved_dates": 45
+      "estimated_citations": 28,
+      "unresolved_dates": 25
     },
     {
       "id": "kNdYIx-mwKoC",
@@ -231,8 +233,8 @@
       "scholar_citations": 521,
       "listed_citations": 517,
       "dated_citations": 467,
-      "estimated_citations": 13,
-      "unresolved_dates": 37
+      "estimated_citations": 27,
+      "unresolved_dates": 23
     },
     {
       "id": "tS2w5q8j5-wC",
@@ -240,8 +242,8 @@
       "scholar_citations": 442,
       "listed_citations": 442,
       "dated_citations": 425,
-      "estimated_citations": 4,
-      "unresolved_dates": 13
+      "estimated_citations": 9,
+      "unresolved_dates": 8
     },
     {
       "id": "UebtZRa9Y70C",
@@ -267,8 +269,8 @@
       "scholar_citations": 83,
       "listed_citations": 83,
       "dated_citations": 78,
-      "estimated_citations": 3,
-      "unresolved_dates": 2
+      "estimated_citations": 4,
+      "unresolved_dates": 1
     },
     {
       "id": "MXK_kJrjxJIC",
@@ -285,8 +287,8 @@
       "scholar_citations": 32,
       "listed_citations": 32,
       "dated_citations": 24,
-      "estimated_citations": 3,
-      "unresolved_dates": 5
+      "estimated_citations": 6,
+      "unresolved_dates": 2
     },
     {
       "id": "dQ2og3OwTAUC",
@@ -294,8 +296,8 @@
       "scholar_citations": 31,
       "listed_citations": 31,
       "dated_citations": 29,
-      "estimated_citations": 0,
-      "unresolved_dates": 2
+      "estimated_citations": 2,
+      "unresolved_dates": 0
     },
     {
       "id": "W5xh706n7nkC",
@@ -303,8 +305,8 @@
       "scholar_citations": 29,
       "listed_citations": 29,
       "dated_citations": 26,
-      "estimated_citations": 1,
-      "unresolved_dates": 2
+      "estimated_citations": 2,
+      "unresolved_dates": 1
     },
     {
       "id": "u-x6o8ySG0sC",
@@ -321,8 +323,8 @@
       "scholar_citations": 21,
       "listed_citations": 21,
       "dated_citations": 18,
-      "estimated_citations": 0,
-      "unresolved_dates": 3
+      "estimated_citations": 1,
+      "unresolved_dates": 2
     },
     {
       "id": "N5tVd3kTz84C",
@@ -330,8 +332,8 @@
       "scholar_citations": 19,
       "listed_citations": 17,
       "dated_citations": 15,
-      "estimated_citations": 0,
-      "unresolved_dates": 2
+      "estimated_citations": 1,
+      "unresolved_dates": 1
     },
     {
       "id": "BwyfMAYsbu0C",
@@ -25676,4404 +25678,4404 @@
         },
         {
           "date": "2024-11-27",
-          "new_citations": 7,
-          "total": 400,
+          "new_citations": 8,
+          "total": 401,
           "h": 4
         },
         {
           "date": "2024-11-28",
           "new_citations": 1,
-          "total": 401,
+          "total": 402,
           "h": 4
         },
         {
           "date": "2024-11-29",
           "new_citations": 3,
-          "total": 404,
+          "total": 405,
           "h": 4
         },
         {
           "date": "2024-11-30",
           "new_citations": 3,
-          "total": 407,
+          "total": 408,
           "h": 4
         },
         {
           "date": "2024-12-01",
           "new_citations": 2,
-          "total": 409,
+          "total": 410,
           "h": 4
         },
         {
           "date": "2024-12-02",
           "new_citations": 2,
-          "total": 411,
+          "total": 412,
           "h": 4
         },
         {
           "date": "2024-12-03",
           "new_citations": 5,
-          "total": 416,
+          "total": 417,
           "h": 4
         },
         {
           "date": "2024-12-04",
           "new_citations": 1,
-          "total": 417,
+          "total": 418,
           "h": 4
         },
         {
           "date": "2024-12-05",
           "new_citations": 5,
-          "total": 422,
+          "total": 423,
           "h": 4
         },
         {
           "date": "2024-12-06",
           "new_citations": 1,
-          "total": 423,
+          "total": 424,
           "h": 4
         },
         {
           "date": "2024-12-07",
           "new_citations": 2,
-          "total": 425,
+          "total": 426,
           "h": 4
         },
         {
           "date": "2024-12-08",
           "new_citations": 4,
-          "total": 429,
+          "total": 430,
           "h": 4
         },
         {
           "date": "2024-12-09",
           "new_citations": 4,
-          "total": 433,
+          "total": 434,
           "h": 4
         },
         {
           "date": "2024-12-10",
           "new_citations": 4,
-          "total": 437,
+          "total": 438,
           "h": 4
         },
         {
           "date": "2024-12-11",
           "new_citations": 3,
-          "total": 440,
+          "total": 441,
           "h": 4
         },
         {
           "date": "2024-12-12",
           "new_citations": 3,
-          "total": 443,
+          "total": 444,
           "h": 4
         },
         {
           "date": "2024-12-13",
           "new_citations": 5,
-          "total": 448,
+          "total": 449,
           "h": 4
         },
         {
           "date": "2024-12-14",
           "new_citations": 0,
-          "total": 448,
+          "total": 449,
           "h": 4
         },
         {
           "date": "2024-12-15",
           "new_citations": 1,
-          "total": 449,
+          "total": 450,
           "h": 4
         },
         {
           "date": "2024-12-16",
           "new_citations": 8,
-          "total": 457,
+          "total": 458,
           "h": 4
         },
         {
           "date": "2024-12-17",
           "new_citations": 4,
-          "total": 461,
+          "total": 462,
           "h": 4
         },
         {
           "date": "2024-12-18",
           "new_citations": 6,
-          "total": 467,
+          "total": 468,
           "h": 4
         },
         {
           "date": "2024-12-19",
           "new_citations": 6,
-          "total": 473,
+          "total": 474,
           "h": 4
         },
         {
           "date": "2024-12-20",
           "new_citations": 4,
-          "total": 477,
+          "total": 478,
           "h": 4
         },
         {
           "date": "2024-12-21",
           "new_citations": 3,
-          "total": 480,
+          "total": 481,
           "h": 4
         },
         {
           "date": "2024-12-22",
           "new_citations": 1,
-          "total": 481,
+          "total": 482,
           "h": 4
         },
         {
           "date": "2024-12-23",
           "new_citations": 6,
-          "total": 487,
+          "total": 488,
           "h": 4
         },
         {
           "date": "2024-12-24",
           "new_citations": 4,
-          "total": 491,
+          "total": 492,
           "h": 4
         },
         {
           "date": "2024-12-25",
           "new_citations": 1,
-          "total": 492,
+          "total": 493,
           "h": 4
         },
         {
           "date": "2024-12-26",
           "new_citations": 2,
-          "total": 494,
+          "total": 495,
           "h": 4
         },
         {
           "date": "2024-12-27",
           "new_citations": 4,
-          "total": 498,
+          "total": 499,
           "h": 4
         },
         {
           "date": "2024-12-28",
           "new_citations": 1,
-          "total": 499,
+          "total": 500,
           "h": 4
         },
         {
           "date": "2024-12-29",
           "new_citations": 1,
-          "total": 500,
+          "total": 501,
           "h": 4
         },
         {
           "date": "2024-12-30",
           "new_citations": 7,
-          "total": 507,
+          "total": 508,
           "h": 4
         },
         {
           "date": "2024-12-31",
           "new_citations": 4,
-          "total": 511,
+          "total": 512,
           "h": 4
         },
         {
           "date": "2025-01-01",
           "new_citations": 0,
-          "total": 511,
+          "total": 512,
           "h": 4
         },
         {
           "date": "2025-01-02",
           "new_citations": 4,
-          "total": 515,
+          "total": 516,
           "h": 4
         },
         {
           "date": "2025-01-03",
           "new_citations": 3,
-          "total": 518,
+          "total": 519,
           "h": 4
         },
         {
           "date": "2025-01-04",
           "new_citations": 1,
-          "total": 519,
+          "total": 520,
           "h": 4
         },
         {
           "date": "2025-01-05",
           "new_citations": 3,
-          "total": 522,
+          "total": 523,
           "h": 4
         },
         {
           "date": "2025-01-06",
           "new_citations": 4,
-          "total": 526,
+          "total": 527,
           "h": 4
         },
         {
           "date": "2025-01-07",
           "new_citations": 0,
-          "total": 526,
+          "total": 527,
           "h": 4
         },
         {
           "date": "2025-01-08",
           "new_citations": 0,
-          "total": 526,
+          "total": 527,
           "h": 4
         },
         {
           "date": "2025-01-09",
           "new_citations": 1,
-          "total": 527,
+          "total": 528,
           "h": 4
         },
         {
           "date": "2025-01-10",
           "new_citations": 2,
-          "total": 529,
+          "total": 530,
           "h": 4
         },
         {
           "date": "2025-01-11",
-          "new_citations": 2,
-          "total": 531,
+          "new_citations": 4,
+          "total": 534,
           "h": 4
         },
         {
           "date": "2025-01-12",
           "new_citations": 1,
-          "total": 532,
+          "total": 535,
           "h": 4
         },
         {
           "date": "2025-01-13",
           "new_citations": 5,
-          "total": 537,
+          "total": 540,
           "h": 4
         },
         {
           "date": "2025-01-14",
-          "new_citations": 1,
-          "total": 538,
+          "new_citations": 2,
+          "total": 542,
           "h": 4
         },
         {
           "date": "2025-01-15",
-          "new_citations": 2,
-          "total": 540,
+          "new_citations": 3,
+          "total": 545,
           "h": 4
         },
         {
           "date": "2025-01-16",
           "new_citations": 0,
-          "total": 540,
+          "total": 545,
           "h": 4
         },
         {
           "date": "2025-01-17",
-          "new_citations": 1,
-          "total": 541,
+          "new_citations": 2,
+          "total": 547,
           "h": 4
         },
         {
           "date": "2025-01-18",
           "new_citations": 1,
-          "total": 542,
+          "total": 548,
           "h": 4
         },
         {
           "date": "2025-01-19",
-          "new_citations": 2,
-          "total": 544,
+          "new_citations": 3,
+          "total": 551,
           "h": 4
         },
         {
           "date": "2025-01-20",
           "new_citations": 6,
-          "total": 550,
+          "total": 557,
           "h": 4
         },
         {
           "date": "2025-01-21",
           "new_citations": 4,
-          "total": 554,
+          "total": 561,
           "h": 4
         },
         {
           "date": "2025-01-22",
           "new_citations": 4,
-          "total": 558,
+          "total": 565,
           "h": 4
         },
         {
           "date": "2025-01-23",
           "new_citations": 10,
-          "total": 568,
+          "total": 575,
           "h": 4
         },
         {
           "date": "2025-01-24",
-          "new_citations": 3,
-          "total": 571,
+          "new_citations": 4,
+          "total": 579,
           "h": 4
         },
         {
           "date": "2025-01-25",
           "new_citations": 1,
-          "total": 572,
+          "total": 580,
           "h": 4
         },
         {
           "date": "2025-01-26",
           "new_citations": 0,
-          "total": 572,
+          "total": 580,
           "h": 4
         },
         {
           "date": "2025-01-27",
           "new_citations": 1,
-          "total": 573,
+          "total": 581,
           "h": 4
         },
         {
           "date": "2025-01-28",
-          "new_citations": 1,
-          "total": 574,
+          "new_citations": 2,
+          "total": 583,
           "h": 4
         },
         {
           "date": "2025-01-29",
           "new_citations": 4,
-          "total": 578,
+          "total": 587,
           "h": 4
         },
         {
           "date": "2025-01-30",
           "new_citations": 1,
-          "total": 579,
+          "total": 588,
           "h": 4
         },
         {
           "date": "2025-01-31",
           "new_citations": 3,
-          "total": 582,
+          "total": 591,
           "h": 4
         },
         {
           "date": "2025-02-01",
           "new_citations": 1,
-          "total": 583,
+          "total": 592,
           "h": 4
         },
         {
           "date": "2025-02-02",
           "new_citations": 0,
-          "total": 583,
+          "total": 592,
           "h": 4
         },
         {
           "date": "2025-02-03",
           "new_citations": 4,
-          "total": 587,
+          "total": 596,
           "h": 4
         },
         {
           "date": "2025-02-04",
           "new_citations": 1,
-          "total": 588,
+          "total": 597,
           "h": 4
         },
         {
           "date": "2025-02-05",
           "new_citations": 4,
-          "total": 592,
+          "total": 601,
           "h": 5
         },
         {
           "date": "2025-02-06",
           "new_citations": 4,
-          "total": 596,
+          "total": 605,
           "h": 5
         },
         {
           "date": "2025-02-07",
           "new_citations": 0,
-          "total": 596,
+          "total": 605,
           "h": 5
         },
         {
           "date": "2025-02-08",
           "new_citations": 3,
-          "total": 599,
+          "total": 608,
           "h": 5
         },
         {
           "date": "2025-02-09",
           "new_citations": 1,
-          "total": 600,
+          "total": 609,
           "h": 5
         },
         {
           "date": "2025-02-10",
           "new_citations": 4,
-          "total": 604,
+          "total": 613,
           "h": 5
         },
         {
           "date": "2025-02-11",
           "new_citations": 3,
-          "total": 607,
+          "total": 616,
           "h": 5
         },
         {
           "date": "2025-02-12",
           "new_citations": 2,
-          "total": 609,
+          "total": 618,
           "h": 5
         },
         {
           "date": "2025-02-13",
           "new_citations": 3,
-          "total": 612,
+          "total": 621,
           "h": 5
         },
         {
           "date": "2025-02-14",
           "new_citations": 4,
-          "total": 616,
+          "total": 625,
           "h": 5
         },
         {
           "date": "2025-02-15",
           "new_citations": 1,
-          "total": 617,
+          "total": 626,
           "h": 5
         },
         {
           "date": "2025-02-16",
           "new_citations": 4,
-          "total": 621,
+          "total": 630,
           "h": 5
         },
         {
           "date": "2025-02-17",
           "new_citations": 12,
-          "total": 633,
+          "total": 642,
           "h": 5
         },
         {
           "date": "2025-02-18",
           "new_citations": 8,
-          "total": 641,
+          "total": 650,
           "h": 5
         },
         {
           "date": "2025-02-19",
           "new_citations": 7,
-          "total": 648,
+          "total": 657,
           "h": 5
         },
         {
           "date": "2025-02-20",
-          "new_citations": 12,
-          "total": 660,
+          "new_citations": 14,
+          "total": 671,
           "h": 5
         },
         {
           "date": "2025-02-21",
-          "new_citations": 3,
-          "total": 663,
+          "new_citations": 4,
+          "total": 675,
           "h": 5
         },
         {
           "date": "2025-02-22",
           "new_citations": 1,
-          "total": 664,
+          "total": 676,
           "h": 5
         },
         {
           "date": "2025-02-23",
           "new_citations": 2,
-          "total": 666,
+          "total": 678,
           "h": 5
         },
         {
           "date": "2025-02-24",
           "new_citations": 7,
-          "total": 673,
+          "total": 685,
           "h": 5
         },
         {
           "date": "2025-02-25",
           "new_citations": 5,
-          "total": 678,
+          "total": 690,
           "h": 5
         },
         {
           "date": "2025-02-26",
           "new_citations": 5,
-          "total": 683,
+          "total": 695,
           "h": 5
         },
         {
           "date": "2025-02-27",
           "new_citations": 4,
-          "total": 687,
+          "total": 699,
           "h": 5
         },
         {
           "date": "2025-02-28",
           "new_citations": 6,
-          "total": 693,
+          "total": 705,
           "h": 5
         },
         {
           "date": "2025-03-01",
           "new_citations": 3,
-          "total": 696,
+          "total": 708,
           "h": 5
         },
         {
           "date": "2025-03-02",
           "new_citations": 6,
-          "total": 702,
+          "total": 714,
           "h": 5
         },
         {
           "date": "2025-03-03",
           "new_citations": 4,
-          "total": 706,
+          "total": 718,
           "h": 5
         },
         {
           "date": "2025-03-04",
           "new_citations": 6,
-          "total": 712,
+          "total": 724,
           "h": 5
         },
         {
           "date": "2025-03-05",
           "new_citations": 6,
-          "total": 718,
+          "total": 730,
           "h": 5
         },
         {
           "date": "2025-03-06",
           "new_citations": 4,
-          "total": 722,
+          "total": 734,
           "h": 5
         },
         {
           "date": "2025-03-07",
           "new_citations": 6,
-          "total": 728,
+          "total": 740,
           "h": 5
         },
         {
           "date": "2025-03-08",
           "new_citations": 2,
-          "total": 730,
+          "total": 742,
           "h": 5
         },
         {
           "date": "2025-03-09",
           "new_citations": 3,
-          "total": 733,
+          "total": 745,
           "h": 5
         },
         {
           "date": "2025-03-10",
-          "new_citations": 8,
-          "total": 741,
+          "new_citations": 9,
+          "total": 754,
           "h": 5
         },
         {
           "date": "2025-03-11",
           "new_citations": 3,
-          "total": 744,
+          "total": 757,
           "h": 5
         },
         {
           "date": "2025-03-12",
           "new_citations": 8,
-          "total": 752,
+          "total": 765,
           "h": 5
         },
         {
           "date": "2025-03-13",
           "new_citations": 5,
-          "total": 757,
+          "total": 770,
           "h": 5
         },
         {
           "date": "2025-03-14",
           "new_citations": 2,
-          "total": 759,
+          "total": 772,
           "h": 5
         },
         {
           "date": "2025-03-15",
           "new_citations": 1,
-          "total": 760,
+          "total": 773,
           "h": 5
         },
         {
           "date": "2025-03-16",
           "new_citations": 2,
-          "total": 762,
+          "total": 775,
           "h": 5
         },
         {
           "date": "2025-03-17",
           "new_citations": 0,
-          "total": 762,
+          "total": 775,
           "h": 5
         },
         {
           "date": "2025-03-18",
           "new_citations": 3,
-          "total": 765,
+          "total": 778,
           "h": 5
         },
         {
           "date": "2025-03-19",
           "new_citations": 0,
-          "total": 765,
+          "total": 778,
           "h": 5
         },
         {
           "date": "2025-03-20",
           "new_citations": 6,
-          "total": 771,
+          "total": 784,
           "h": 5
         },
         {
           "date": "2025-03-21",
           "new_citations": 4,
-          "total": 775,
+          "total": 788,
           "h": 5
         },
         {
           "date": "2025-03-22",
           "new_citations": 2,
-          "total": 777,
+          "total": 790,
           "h": 5
         },
         {
           "date": "2025-03-23",
           "new_citations": 3,
-          "total": 780,
+          "total": 793,
           "h": 5
         },
         {
           "date": "2025-03-24",
           "new_citations": 2,
-          "total": 782,
+          "total": 795,
           "h": 5
         },
         {
           "date": "2025-03-25",
           "new_citations": 4,
-          "total": 786,
+          "total": 799,
           "h": 5
         },
         {
           "date": "2025-03-26",
           "new_citations": 3,
-          "total": 789,
+          "total": 802,
           "h": 5
         },
         {
           "date": "2025-03-27",
           "new_citations": 7,
-          "total": 796,
+          "total": 809,
           "h": 5
         },
         {
           "date": "2025-03-28",
-          "new_citations": 3,
-          "total": 799,
+          "new_citations": 5,
+          "total": 814,
           "h": 5
         },
         {
           "date": "2025-03-29",
           "new_citations": 1,
-          "total": 800,
+          "total": 815,
           "h": 5
         },
         {
           "date": "2025-03-30",
           "new_citations": 1,
-          "total": 801,
+          "total": 816,
           "h": 5
         },
         {
           "date": "2025-03-31",
           "new_citations": 3,
-          "total": 804,
+          "total": 819,
           "h": 5
         },
         {
           "date": "2025-04-01",
           "new_citations": 2,
-          "total": 806,
+          "total": 821,
           "h": 5
         },
         {
           "date": "2025-04-02",
           "new_citations": 3,
-          "total": 809,
+          "total": 824,
           "h": 5
         },
         {
           "date": "2025-04-03",
           "new_citations": 4,
-          "total": 813,
+          "total": 828,
           "h": 5
         },
         {
           "date": "2025-04-04",
           "new_citations": 4,
-          "total": 817,
+          "total": 832,
           "h": 5
         },
         {
           "date": "2025-04-05",
           "new_citations": 0,
-          "total": 817,
+          "total": 832,
           "h": 5
         },
         {
           "date": "2025-04-06",
           "new_citations": 1,
-          "total": 818,
+          "total": 833,
           "h": 5
         },
         {
           "date": "2025-04-07",
-          "new_citations": 6,
-          "total": 824,
+          "new_citations": 7,
+          "total": 840,
           "h": 5
         },
         {
           "date": "2025-04-08",
           "new_citations": 5,
-          "total": 829,
+          "total": 845,
           "h": 5
         },
         {
           "date": "2025-04-09",
           "new_citations": 6,
-          "total": 835,
+          "total": 851,
           "h": 5
         },
         {
           "date": "2025-04-10",
-          "new_citations": 2,
-          "total": 837,
+          "new_citations": 3,
+          "total": 854,
           "h": 5
         },
         {
           "date": "2025-04-11",
-          "new_citations": 9,
-          "total": 846,
+          "new_citations": 10,
+          "total": 864,
           "h": 5
         },
         {
           "date": "2025-04-12",
           "new_citations": 1,
-          "total": 847,
+          "total": 865,
           "h": 5
         },
         {
           "date": "2025-04-13",
           "new_citations": 4,
-          "total": 851,
+          "total": 869,
           "h": 5
         },
         {
           "date": "2025-04-14",
           "new_citations": 6,
-          "total": 857,
+          "total": 875,
           "h": 5
         },
         {
           "date": "2025-04-15",
-          "new_citations": 1,
-          "total": 858,
+          "new_citations": 3,
+          "total": 878,
           "h": 5
         },
         {
           "date": "2025-04-16",
           "new_citations": 5,
-          "total": 863,
+          "total": 883,
           "h": 5
         },
         {
           "date": "2025-04-17",
           "new_citations": 5,
-          "total": 868,
+          "total": 888,
           "h": 5
         },
         {
           "date": "2025-04-18",
-          "new_citations": 4,
-          "total": 872,
+          "new_citations": 5,
+          "total": 893,
           "h": 5
         },
         {
           "date": "2025-04-19",
           "new_citations": 0,
-          "total": 872,
+          "total": 893,
           "h": 5
         },
         {
           "date": "2025-04-20",
-          "new_citations": 1,
-          "total": 873,
+          "new_citations": 2,
+          "total": 895,
           "h": 5
         },
         {
           "date": "2025-04-21",
           "new_citations": 3,
-          "total": 876,
+          "total": 898,
           "h": 6
         },
         {
           "date": "2025-04-22",
           "new_citations": 10,
-          "total": 886,
+          "total": 908,
           "h": 6
         },
         {
           "date": "2025-04-23",
           "new_citations": 4,
-          "total": 890,
+          "total": 912,
           "h": 6
         },
         {
           "date": "2025-04-24",
           "new_citations": 3,
-          "total": 893,
+          "total": 915,
           "h": 6
         },
         {
           "date": "2025-04-25",
-          "new_citations": 3,
-          "total": 896,
+          "new_citations": 4,
+          "total": 919,
           "h": 6
         },
         {
           "date": "2025-04-26",
           "new_citations": 0,
-          "total": 896,
+          "total": 919,
           "h": 6
         },
         {
           "date": "2025-04-27",
           "new_citations": 2,
-          "total": 898,
+          "total": 921,
           "h": 6
         },
         {
           "date": "2025-04-28",
           "new_citations": 2,
-          "total": 900,
+          "total": 923,
           "h": 6
         },
         {
           "date": "2025-04-29",
           "new_citations": 7,
-          "total": 907,
+          "total": 930,
           "h": 6
         },
         {
           "date": "2025-04-30",
-          "new_citations": 3,
-          "total": 910,
+          "new_citations": 4,
+          "total": 934,
           "h": 6
         },
         {
           "date": "2025-05-01",
           "new_citations": 4,
-          "total": 914,
+          "total": 938,
           "h": 6
         },
         {
           "date": "2025-05-02",
-          "new_citations": 1,
-          "total": 915,
+          "new_citations": 2,
+          "total": 940,
           "h": 6
         },
         {
           "date": "2025-05-03",
           "new_citations": 1,
-          "total": 916,
+          "total": 941,
           "h": 6
         },
         {
           "date": "2025-05-04",
           "new_citations": 2,
-          "total": 918,
+          "total": 943,
           "h": 6
         },
         {
           "date": "2025-05-05",
           "new_citations": 4,
-          "total": 922,
+          "total": 947,
           "h": 6
         },
         {
           "date": "2025-05-06",
-          "new_citations": 4,
-          "total": 926,
+          "new_citations": 5,
+          "total": 952,
           "h": 6
         },
         {
           "date": "2025-05-07",
           "new_citations": 6,
-          "total": 932,
+          "total": 958,
           "h": 6
         },
         {
           "date": "2025-05-08",
           "new_citations": 8,
-          "total": 940,
+          "total": 966,
           "h": 6
         },
         {
           "date": "2025-05-09",
           "new_citations": 2,
-          "total": 942,
+          "total": 968,
           "h": 6
         },
         {
           "date": "2025-05-10",
-          "new_citations": 0,
-          "total": 942,
+          "new_citations": 1,
+          "total": 969,
           "h": 6
         },
         {
           "date": "2025-05-11",
           "new_citations": 0,
-          "total": 942,
+          "total": 969,
           "h": 6
         },
         {
           "date": "2025-05-12",
-          "new_citations": 4,
-          "total": 946,
+          "new_citations": 5,
+          "total": 974,
           "h": 6
         },
         {
           "date": "2025-05-13",
-          "new_citations": 2,
-          "total": 948,
+          "new_citations": 3,
+          "total": 977,
           "h": 6
         },
         {
           "date": "2025-05-14",
           "new_citations": 2,
-          "total": 950,
+          "total": 979,
           "h": 6
         },
         {
           "date": "2025-05-15",
           "new_citations": 3,
-          "total": 953,
+          "total": 982,
           "h": 6
         },
         {
           "date": "2025-05-16",
-          "new_citations": 10,
-          "total": 963,
+          "new_citations": 11,
+          "total": 993,
           "h": 6
         },
         {
           "date": "2025-05-17",
           "new_citations": 4,
-          "total": 967,
+          "total": 997,
           "h": 6
         },
         {
           "date": "2025-05-18",
           "new_citations": 5,
-          "total": 972,
+          "total": 1002,
           "h": 6
         },
         {
           "date": "2025-05-19",
           "new_citations": 8,
-          "total": 980,
+          "total": 1010,
           "h": 6
         },
         {
           "date": "2025-05-20",
           "new_citations": 5,
-          "total": 985,
+          "total": 1015,
           "h": 6
         },
         {
           "date": "2025-05-21",
           "new_citations": 10,
-          "total": 995,
+          "total": 1025,
           "h": 6
         },
         {
           "date": "2025-05-22",
-          "new_citations": 9,
-          "total": 1004,
+          "new_citations": 10,
+          "total": 1035,
           "h": 6
         },
         {
           "date": "2025-05-23",
           "new_citations": 12,
-          "total": 1016,
+          "total": 1047,
           "h": 6
         },
         {
           "date": "2025-05-24",
           "new_citations": 2,
-          "total": 1018,
+          "total": 1049,
           "h": 6
         },
         {
           "date": "2025-05-25",
           "new_citations": 1,
-          "total": 1019,
+          "total": 1050,
           "h": 6
         },
         {
           "date": "2025-05-26",
           "new_citations": 13,
-          "total": 1032,
+          "total": 1063,
           "h": 6
         },
         {
           "date": "2025-05-27",
           "new_citations": 6,
-          "total": 1038,
+          "total": 1069,
           "h": 6
         },
         {
           "date": "2025-05-28",
           "new_citations": 5,
-          "total": 1043,
+          "total": 1074,
           "h": 6
         },
         {
           "date": "2025-05-29",
           "new_citations": 12,
-          "total": 1055,
+          "total": 1086,
           "h": 6
         },
         {
           "date": "2025-05-30",
           "new_citations": 4,
-          "total": 1059,
+          "total": 1090,
           "h": 6
         },
         {
           "date": "2025-05-31",
           "new_citations": 0,
-          "total": 1059,
+          "total": 1090,
           "h": 6
         },
         {
           "date": "2025-06-01",
           "new_citations": 3,
-          "total": 1062,
+          "total": 1093,
           "h": 6
         },
         {
           "date": "2025-06-02",
           "new_citations": 7,
-          "total": 1069,
+          "total": 1100,
           "h": 6
         },
         {
           "date": "2025-06-03",
           "new_citations": 8,
-          "total": 1077,
+          "total": 1108,
           "h": 6
         },
         {
           "date": "2025-06-04",
           "new_citations": 6,
-          "total": 1083,
+          "total": 1114,
           "h": 6
         },
         {
           "date": "2025-06-05",
           "new_citations": 2,
-          "total": 1085,
+          "total": 1116,
           "h": 6
         },
         {
           "date": "2025-06-06",
-          "new_citations": 7,
-          "total": 1092,
+          "new_citations": 8,
+          "total": 1124,
           "h": 6
         },
         {
           "date": "2025-06-07",
           "new_citations": 2,
-          "total": 1094,
+          "total": 1126,
           "h": 6
         },
         {
           "date": "2025-06-08",
           "new_citations": 1,
-          "total": 1095,
+          "total": 1127,
           "h": 6
         },
         {
           "date": "2025-06-09",
           "new_citations": 9,
-          "total": 1104,
+          "total": 1136,
           "h": 6
         },
         {
           "date": "2025-06-10",
-          "new_citations": 8,
-          "total": 1112,
+          "new_citations": 10,
+          "total": 1146,
           "h": 6
         },
         {
           "date": "2025-06-11",
           "new_citations": 3,
-          "total": 1115,
+          "total": 1149,
           "h": 6
         },
         {
           "date": "2025-06-12",
           "new_citations": 3,
-          "total": 1118,
+          "total": 1152,
           "h": 6
         },
         {
           "date": "2025-06-13",
           "new_citations": 3,
-          "total": 1121,
+          "total": 1155,
           "h": 6
         },
         {
           "date": "2025-06-14",
           "new_citations": 2,
-          "total": 1123,
+          "total": 1157,
           "h": 6
         },
         {
           "date": "2025-06-15",
           "new_citations": 2,
-          "total": 1125,
+          "total": 1159,
           "h": 6
         },
         {
           "date": "2025-06-16",
           "new_citations": 7,
-          "total": 1132,
+          "total": 1166,
           "h": 6
         },
         {
           "date": "2025-06-17",
           "new_citations": 2,
-          "total": 1134,
+          "total": 1168,
           "h": 6
         },
         {
           "date": "2025-06-18",
-          "new_citations": 4,
-          "total": 1138,
+          "new_citations": 5,
+          "total": 1173,
           "h": 6
         },
         {
           "date": "2025-06-19",
-          "new_citations": 4,
-          "total": 1142,
+          "new_citations": 13,
+          "total": 1186,
           "h": 6
         },
         {
           "date": "2025-06-20",
           "new_citations": 5,
-          "total": 1147,
+          "total": 1191,
           "h": 6
         },
         {
           "date": "2025-06-21",
           "new_citations": 0,
-          "total": 1147,
+          "total": 1191,
           "h": 6
         },
         {
           "date": "2025-06-22",
           "new_citations": 5,
-          "total": 1152,
+          "total": 1196,
           "h": 6
         },
         {
           "date": "2025-06-23",
           "new_citations": 0,
-          "total": 1152,
+          "total": 1196,
           "h": 6
         },
         {
           "date": "2025-06-24",
-          "new_citations": 5,
-          "total": 1157,
+          "new_citations": 8,
+          "total": 1204,
           "h": 6
         },
         {
           "date": "2025-06-25",
-          "new_citations": 3,
-          "total": 1160,
+          "new_citations": 4,
+          "total": 1208,
           "h": 6
         },
         {
           "date": "2025-06-26",
-          "new_citations": 4,
-          "total": 1164,
+          "new_citations": 5,
+          "total": 1213,
           "h": 6
         },
         {
           "date": "2025-06-27",
           "new_citations": 3,
-          "total": 1167,
+          "total": 1216,
           "h": 6
         },
         {
           "date": "2025-06-28",
           "new_citations": 0,
-          "total": 1167,
+          "total": 1216,
           "h": 6
         },
         {
           "date": "2025-06-29",
           "new_citations": 2,
-          "total": 1169,
+          "total": 1218,
           "h": 6
         },
         {
           "date": "2025-06-30",
           "new_citations": 2,
-          "total": 1171,
+          "total": 1220,
           "h": 6
         },
         {
           "date": "2025-07-01",
           "new_citations": 6,
-          "total": 1177,
+          "total": 1226,
           "h": 6
         },
         {
           "date": "2025-07-02",
           "new_citations": 4,
-          "total": 1181,
+          "total": 1230,
           "h": 6
         },
         {
           "date": "2025-07-03",
-          "new_citations": 3,
-          "total": 1184,
+          "new_citations": 4,
+          "total": 1234,
           "h": 6
         },
         {
           "date": "2025-07-04",
           "new_citations": 2,
-          "total": 1186,
+          "total": 1236,
           "h": 6
         },
         {
           "date": "2025-07-05",
           "new_citations": 3,
-          "total": 1189,
+          "total": 1239,
           "h": 6
         },
         {
           "date": "2025-07-06",
           "new_citations": 0,
-          "total": 1189,
+          "total": 1239,
           "h": 6
         },
         {
           "date": "2025-07-07",
           "new_citations": 4,
-          "total": 1193,
+          "total": 1243,
           "h": 6
         },
         {
           "date": "2025-07-08",
           "new_citations": 3,
-          "total": 1196,
+          "total": 1246,
           "h": 6
         },
         {
           "date": "2025-07-09",
           "new_citations": 3,
-          "total": 1199,
+          "total": 1249,
           "h": 6
         },
         {
           "date": "2025-07-10",
           "new_citations": 3,
-          "total": 1202,
+          "total": 1252,
           "h": 6
         },
         {
           "date": "2025-07-11",
           "new_citations": 3,
-          "total": 1205,
+          "total": 1255,
           "h": 6
         },
         {
           "date": "2025-07-12",
           "new_citations": 1,
-          "total": 1206,
+          "total": 1256,
           "h": 6
         },
         {
           "date": "2025-07-13",
           "new_citations": 3,
-          "total": 1209,
+          "total": 1259,
           "h": 6
         },
         {
           "date": "2025-07-14",
           "new_citations": 3,
-          "total": 1212,
+          "total": 1262,
           "h": 6
         },
         {
           "date": "2025-07-15",
-          "new_citations": 7,
-          "total": 1219,
+          "new_citations": 9,
+          "total": 1271,
           "h": 6
         },
         {
           "date": "2025-07-16",
-          "new_citations": 2,
-          "total": 1221,
+          "new_citations": 3,
+          "total": 1274,
           "h": 6
         },
         {
           "date": "2025-07-17",
           "new_citations": 1,
-          "total": 1222,
+          "total": 1275,
           "h": 6
         },
         {
           "date": "2025-07-18",
           "new_citations": 1,
-          "total": 1223,
+          "total": 1276,
           "h": 6
         },
         {
           "date": "2025-07-19",
           "new_citations": 1,
-          "total": 1224,
+          "total": 1277,
           "h": 6
         },
         {
           "date": "2025-07-20",
           "new_citations": 3,
-          "total": 1227,
+          "total": 1280,
           "h": 6
         },
         {
           "date": "2025-07-21",
           "new_citations": 4,
-          "total": 1231,
+          "total": 1284,
           "h": 6
         },
         {
           "date": "2025-07-22",
           "new_citations": 4,
-          "total": 1235,
+          "total": 1288,
           "h": 6
         },
         {
           "date": "2025-07-23",
           "new_citations": 31,
-          "total": 1266,
+          "total": 1319,
           "h": 6
         },
         {
           "date": "2025-07-24",
           "new_citations": 7,
-          "total": 1273,
+          "total": 1326,
           "h": 6
         },
         {
           "date": "2025-07-25",
           "new_citations": 6,
-          "total": 1279,
+          "total": 1332,
           "h": 6
         },
         {
           "date": "2025-07-26",
           "new_citations": 7,
-          "total": 1286,
+          "total": 1339,
           "h": 6
         },
         {
           "date": "2025-07-27",
           "new_citations": 1,
-          "total": 1287,
+          "total": 1340,
           "h": 6
         },
         {
           "date": "2025-07-28",
-          "new_citations": 5,
-          "total": 1292,
+          "new_citations": 7,
+          "total": 1347,
           "h": 6
         },
         {
           "date": "2025-07-29",
           "new_citations": 5,
-          "total": 1297,
+          "total": 1352,
           "h": 6
         },
         {
           "date": "2025-07-30",
           "new_citations": 3,
-          "total": 1300,
+          "total": 1355,
           "h": 6
         },
         {
           "date": "2025-07-31",
           "new_citations": 0,
-          "total": 1300,
+          "total": 1355,
           "h": 6
         },
         {
           "date": "2025-08-01",
           "new_citations": 7,
-          "total": 1307,
+          "total": 1362,
           "h": 6
         },
         {
           "date": "2025-08-02",
           "new_citations": 0,
-          "total": 1307,
+          "total": 1362,
           "h": 6
         },
         {
           "date": "2025-08-03",
           "new_citations": 2,
-          "total": 1309,
+          "total": 1364,
           "h": 6
         },
         {
           "date": "2025-08-04",
           "new_citations": 5,
-          "total": 1314,
+          "total": 1369,
           "h": 6
         },
         {
           "date": "2025-08-05",
           "new_citations": 4,
-          "total": 1318,
+          "total": 1373,
           "h": 6
         },
         {
           "date": "2025-08-06",
           "new_citations": 0,
-          "total": 1318,
+          "total": 1373,
           "h": 6
         },
         {
           "date": "2025-08-07",
           "new_citations": 2,
-          "total": 1320,
+          "total": 1375,
           "h": 6
         },
         {
           "date": "2025-08-08",
           "new_citations": 3,
-          "total": 1323,
+          "total": 1378,
           "h": 6
         },
         {
           "date": "2025-08-09",
           "new_citations": 1,
-          "total": 1324,
+          "total": 1379,
           "h": 6
         },
         {
           "date": "2025-08-10",
           "new_citations": 4,
-          "total": 1328,
+          "total": 1383,
           "h": 6
         },
         {
           "date": "2025-08-11",
-          "new_citations": 3,
-          "total": 1331,
+          "new_citations": 4,
+          "total": 1387,
           "h": 6
         },
         {
           "date": "2025-08-12",
           "new_citations": 7,
-          "total": 1338,
+          "total": 1394,
           "h": 6
         },
         {
           "date": "2025-08-13",
-          "new_citations": 7,
-          "total": 1345,
+          "new_citations": 9,
+          "total": 1403,
           "h": 6
         },
         {
           "date": "2025-08-14",
           "new_citations": 3,
-          "total": 1348,
+          "total": 1406,
           "h": 6
         },
         {
           "date": "2025-08-15",
           "new_citations": 0,
-          "total": 1348,
+          "total": 1406,
           "h": 6
         },
         {
           "date": "2025-08-16",
           "new_citations": 1,
-          "total": 1349,
+          "total": 1407,
           "h": 6
         },
         {
           "date": "2025-08-17",
           "new_citations": 3,
-          "total": 1352,
+          "total": 1410,
           "h": 6
         },
         {
           "date": "2025-08-18",
           "new_citations": 4,
-          "total": 1356,
+          "total": 1414,
           "h": 6
         },
         {
           "date": "2025-08-19",
-          "new_citations": 6,
-          "total": 1362,
+          "new_citations": 7,
+          "total": 1421,
           "h": 6
         },
         {
           "date": "2025-08-20",
-          "new_citations": 3,
-          "total": 1365,
+          "new_citations": 5,
+          "total": 1426,
           "h": 6
         },
         {
           "date": "2025-08-21",
-          "new_citations": 5,
-          "total": 1370,
-          "h": 6
-        },
-        {
-          "date": "2025-08-22",
-          "new_citations": 6,
-          "total": 1376,
-          "h": 6
-        },
-        {
-          "date": "2025-08-23",
-          "new_citations": 0,
-          "total": 1376,
-          "h": 6
-        },
-        {
-          "date": "2025-08-24",
-          "new_citations": 3,
-          "total": 1379,
-          "h": 6
-        },
-        {
-          "date": "2025-08-25",
-          "new_citations": 6,
-          "total": 1385,
-          "h": 6
-        },
-        {
-          "date": "2025-08-26",
-          "new_citations": 3,
-          "total": 1388,
-          "h": 6
-        },
-        {
-          "date": "2025-08-27",
-          "new_citations": 3,
-          "total": 1391,
-          "h": 6
-        },
-        {
-          "date": "2025-08-28",
-          "new_citations": 5,
-          "total": 1396,
-          "h": 6
-        },
-        {
-          "date": "2025-08-29",
-          "new_citations": 4,
-          "total": 1400,
-          "h": 6
-        },
-        {
-          "date": "2025-08-30",
-          "new_citations": 0,
-          "total": 1400,
-          "h": 6
-        },
-        {
-          "date": "2025-08-31",
-          "new_citations": 3,
-          "total": 1403,
-          "h": 6
-        },
-        {
-          "date": "2025-09-01",
-          "new_citations": 6,
-          "total": 1409,
-          "h": 6
-        },
-        {
-          "date": "2025-09-02",
-          "new_citations": 5,
-          "total": 1414,
-          "h": 6
-        },
-        {
-          "date": "2025-09-03",
-          "new_citations": 0,
-          "total": 1414,
-          "h": 6
-        },
-        {
-          "date": "2025-09-04",
-          "new_citations": 4,
-          "total": 1418,
-          "h": 6
-        },
-        {
-          "date": "2025-09-05",
-          "new_citations": 5,
-          "total": 1423,
-          "h": 6
-        },
-        {
-          "date": "2025-09-06",
-          "new_citations": 0,
-          "total": 1423,
-          "h": 6
-        },
-        {
-          "date": "2025-09-07",
-          "new_citations": 1,
-          "total": 1424,
-          "h": 6
-        },
-        {
-          "date": "2025-09-08",
-          "new_citations": 2,
-          "total": 1426,
-          "h": 6
-        },
-        {
-          "date": "2025-09-09",
-          "new_citations": 0,
-          "total": 1426,
-          "h": 6
-        },
-        {
-          "date": "2025-09-10",
           "new_citations": 6,
           "total": 1432,
           "h": 6
         },
         {
-          "date": "2025-09-11",
+          "date": "2025-08-22",
+          "new_citations": 7,
+          "total": 1439,
+          "h": 6
+        },
+        {
+          "date": "2025-08-23",
+          "new_citations": 0,
+          "total": 1439,
+          "h": 6
+        },
+        {
+          "date": "2025-08-24",
+          "new_citations": 3,
+          "total": 1442,
+          "h": 6
+        },
+        {
+          "date": "2025-08-25",
           "new_citations": 6,
-          "total": 1438,
+          "total": 1448,
+          "h": 6
+        },
+        {
+          "date": "2025-08-26",
+          "new_citations": 3,
+          "total": 1451,
+          "h": 6
+        },
+        {
+          "date": "2025-08-27",
+          "new_citations": 3,
+          "total": 1454,
+          "h": 6
+        },
+        {
+          "date": "2025-08-28",
+          "new_citations": 5,
+          "total": 1459,
+          "h": 6
+        },
+        {
+          "date": "2025-08-29",
+          "new_citations": 4,
+          "total": 1463,
+          "h": 6
+        },
+        {
+          "date": "2025-08-30",
+          "new_citations": 0,
+          "total": 1463,
+          "h": 6
+        },
+        {
+          "date": "2025-08-31",
+          "new_citations": 3,
+          "total": 1466,
+          "h": 6
+        },
+        {
+          "date": "2025-09-01",
+          "new_citations": 6,
+          "total": 1472,
+          "h": 6
+        },
+        {
+          "date": "2025-09-02",
+          "new_citations": 5,
+          "total": 1477,
+          "h": 6
+        },
+        {
+          "date": "2025-09-03",
+          "new_citations": 1,
+          "total": 1478,
+          "h": 6
+        },
+        {
+          "date": "2025-09-04",
+          "new_citations": 5,
+          "total": 1483,
+          "h": 6
+        },
+        {
+          "date": "2025-09-05",
+          "new_citations": 5,
+          "total": 1488,
+          "h": 6
+        },
+        {
+          "date": "2025-09-06",
+          "new_citations": 0,
+          "total": 1488,
+          "h": 6
+        },
+        {
+          "date": "2025-09-07",
+          "new_citations": 1,
+          "total": 1489,
+          "h": 6
+        },
+        {
+          "date": "2025-09-08",
+          "new_citations": 2,
+          "total": 1491,
+          "h": 6
+        },
+        {
+          "date": "2025-09-09",
+          "new_citations": 0,
+          "total": 1491,
+          "h": 6
+        },
+        {
+          "date": "2025-09-10",
+          "new_citations": 8,
+          "total": 1499,
+          "h": 6
+        },
+        {
+          "date": "2025-09-11",
+          "new_citations": 7,
+          "total": 1506,
           "h": 6
         },
         {
           "date": "2025-09-12",
-          "new_citations": 4,
-          "total": 1442,
+          "new_citations": 5,
+          "total": 1511,
           "h": 6
         },
         {
           "date": "2025-09-13",
-          "new_citations": 0,
-          "total": 1442,
+          "new_citations": 1,
+          "total": 1512,
           "h": 6
         },
         {
           "date": "2025-09-14",
           "new_citations": 1,
-          "total": 1443,
+          "total": 1513,
           "h": 6
         },
         {
           "date": "2025-09-15",
-          "new_citations": 5,
-          "total": 1448,
+          "new_citations": 6,
+          "total": 1519,
           "h": 6
         },
         {
           "date": "2025-09-16",
           "new_citations": 11,
-          "total": 1459,
+          "total": 1530,
           "h": 6
         },
         {
           "date": "2025-09-17",
           "new_citations": 2,
-          "total": 1461,
+          "total": 1532,
           "h": 6
         },
         {
           "date": "2025-09-18",
           "new_citations": 4,
-          "total": 1465,
+          "total": 1536,
           "h": 6
         },
         {
           "date": "2025-09-19",
           "new_citations": 5,
-          "total": 1470,
+          "total": 1541,
           "h": 6
         },
         {
           "date": "2025-09-20",
           "new_citations": 2,
-          "total": 1472,
+          "total": 1543,
           "h": 6
         },
         {
           "date": "2025-09-21",
           "new_citations": 1,
-          "total": 1473,
+          "total": 1544,
           "h": 6
         },
         {
           "date": "2025-09-22",
           "new_citations": 8,
-          "total": 1481,
+          "total": 1552,
           "h": 7
         },
         {
           "date": "2025-09-23",
           "new_citations": 5,
-          "total": 1486,
+          "total": 1557,
           "h": 7
         },
         {
           "date": "2025-09-24",
           "new_citations": 5,
-          "total": 1491,
+          "total": 1562,
           "h": 7
         },
         {
           "date": "2025-09-25",
           "new_citations": 5,
-          "total": 1496,
+          "total": 1567,
           "h": 7
         },
         {
           "date": "2025-09-26",
           "new_citations": 8,
-          "total": 1504,
+          "total": 1575,
           "h": 7
         },
         {
           "date": "2025-09-27",
           "new_citations": 5,
-          "total": 1509,
+          "total": 1580,
           "h": 7
         },
         {
           "date": "2025-09-28",
           "new_citations": 5,
-          "total": 1514,
+          "total": 1585,
           "h": 7
         },
         {
           "date": "2025-09-29",
           "new_citations": 12,
-          "total": 1526,
+          "total": 1597,
           "h": 7
         },
         {
           "date": "2025-09-30",
-          "new_citations": 8,
-          "total": 1534,
+          "new_citations": 10,
+          "total": 1607,
           "h": 7
         },
         {
           "date": "2025-10-01",
           "new_citations": 9,
-          "total": 1543,
+          "total": 1616,
           "h": 7
         },
         {
           "date": "2025-10-02",
           "new_citations": 4,
-          "total": 1547,
+          "total": 1620,
           "h": 7
         },
         {
           "date": "2025-10-03",
           "new_citations": 4,
-          "total": 1551,
+          "total": 1624,
           "h": 7
         },
         {
           "date": "2025-10-04",
           "new_citations": 4,
-          "total": 1555,
+          "total": 1628,
           "h": 7
         },
         {
           "date": "2025-10-05",
           "new_citations": 6,
-          "total": 1561,
+          "total": 1634,
           "h": 8
         },
         {
           "date": "2025-10-06",
           "new_citations": 10,
-          "total": 1571,
+          "total": 1644,
           "h": 8
         },
         {
           "date": "2025-10-07",
-          "new_citations": 5,
-          "total": 1576,
+          "new_citations": 6,
+          "total": 1650,
           "h": 8
         },
         {
           "date": "2025-10-08",
           "new_citations": 37,
-          "total": 1613,
+          "total": 1687,
           "h": 8
         },
         {
           "date": "2025-10-09",
           "new_citations": 13,
-          "total": 1626,
+          "total": 1700,
           "h": 8
         },
         {
           "date": "2025-10-10",
-          "new_citations": 8,
-          "total": 1634,
+          "new_citations": 9,
+          "total": 1709,
           "h": 8
         },
         {
           "date": "2025-10-11",
-          "new_citations": 3,
-          "total": 1637,
+          "new_citations": 4,
+          "total": 1713,
           "h": 8
         },
         {
           "date": "2025-10-12",
           "new_citations": 2,
-          "total": 1639,
+          "total": 1715,
           "h": 8
         },
         {
           "date": "2025-10-13",
-          "new_citations": 10,
-          "total": 1649,
+          "new_citations": 11,
+          "total": 1726,
           "h": 8
         },
         {
           "date": "2025-10-14",
-          "new_citations": 7,
-          "total": 1656,
+          "new_citations": 9,
+          "total": 1735,
           "h": 8
         },
         {
           "date": "2025-10-15",
           "new_citations": 8,
-          "total": 1664,
+          "total": 1743,
           "h": 8
         },
         {
           "date": "2025-10-16",
           "new_citations": 7,
-          "total": 1671,
+          "total": 1750,
           "h": 8
         },
         {
           "date": "2025-10-17",
           "new_citations": 6,
-          "total": 1677,
+          "total": 1756,
           "h": 8
         },
         {
           "date": "2025-10-18",
           "new_citations": 1,
-          "total": 1678,
+          "total": 1757,
           "h": 8
         },
         {
           "date": "2025-10-19",
           "new_citations": 4,
-          "total": 1682,
+          "total": 1761,
           "h": 8
         },
         {
           "date": "2025-10-20",
           "new_citations": 8,
-          "total": 1690,
+          "total": 1769,
           "h": 8
         },
         {
           "date": "2025-10-21",
           "new_citations": 6,
-          "total": 1696,
+          "total": 1775,
           "h": 8
         },
         {
           "date": "2025-10-22",
           "new_citations": 5,
-          "total": 1701,
+          "total": 1780,
           "h": 8
         },
         {
           "date": "2025-10-23",
           "new_citations": 1,
-          "total": 1702,
+          "total": 1781,
           "h": 8
         },
         {
           "date": "2025-10-24",
-          "new_citations": 5,
-          "total": 1707,
+          "new_citations": 6,
+          "total": 1787,
           "h": 8
         },
         {
           "date": "2025-10-25",
           "new_citations": 2,
-          "total": 1709,
+          "total": 1789,
           "h": 8
         },
         {
           "date": "2025-10-26",
           "new_citations": 6,
-          "total": 1715,
+          "total": 1795,
           "h": 8
         },
         {
           "date": "2025-10-27",
-          "new_citations": 9,
-          "total": 1724,
+          "new_citations": 10,
+          "total": 1805,
           "h": 8
         },
         {
           "date": "2025-10-28",
           "new_citations": 20,
-          "total": 1744,
+          "total": 1825,
           "h": 8
         },
         {
           "date": "2025-10-29",
           "new_citations": 1,
-          "total": 1745,
+          "total": 1826,
           "h": 8
         },
         {
           "date": "2025-10-30",
-          "new_citations": 7,
-          "total": 1752,
+          "new_citations": 8,
+          "total": 1834,
           "h": 8
         },
         {
           "date": "2025-10-31",
-          "new_citations": 18,
-          "total": 1770,
+          "new_citations": 19,
+          "total": 1853,
           "h": 8
         },
         {
           "date": "2025-11-01",
           "new_citations": 18,
-          "total": 1788,
+          "total": 1871,
           "h": 8
         },
         {
           "date": "2025-11-02",
           "new_citations": 2,
-          "total": 1790,
+          "total": 1873,
           "h": 8
         },
         {
           "date": "2025-11-03",
-          "new_citations": 5,
-          "total": 1795,
+          "new_citations": 6,
+          "total": 1879,
           "h": 8
         },
         {
           "date": "2025-11-04",
-          "new_citations": 8,
-          "total": 1803,
+          "new_citations": 10,
+          "total": 1889,
           "h": 8
         },
         {
           "date": "2025-11-05",
           "new_citations": 2,
-          "total": 1805,
+          "total": 1891,
           "h": 8
         },
         {
           "date": "2025-11-06",
           "new_citations": 3,
-          "total": 1808,
+          "total": 1894,
           "h": 8
         },
         {
           "date": "2025-11-07",
-          "new_citations": 4,
-          "total": 1812,
+          "new_citations": 8,
+          "total": 1902,
           "h": 8
         },
         {
           "date": "2025-11-08",
-          "new_citations": 5,
-          "total": 1817,
+          "new_citations": 6,
+          "total": 1908,
           "h": 8
         },
         {
           "date": "2025-11-09",
           "new_citations": 8,
-          "total": 1825,
+          "total": 1916,
           "h": 8
         },
         {
           "date": "2025-11-10",
           "new_citations": 13,
-          "total": 1838,
+          "total": 1929,
           "h": 8
         },
         {
           "date": "2025-11-11",
           "new_citations": 5,
-          "total": 1843,
+          "total": 1934,
           "h": 8
         },
         {
           "date": "2025-11-12",
           "new_citations": 5,
-          "total": 1848,
+          "total": 1939,
           "h": 8
         },
         {
           "date": "2025-11-13",
           "new_citations": 4,
-          "total": 1852,
+          "total": 1943,
           "h": 8
         },
         {
           "date": "2025-11-14",
           "new_citations": 3,
-          "total": 1855,
+          "total": 1946,
           "h": 8
         },
         {
           "date": "2025-11-15",
-          "new_citations": 2,
-          "total": 1857,
+          "new_citations": 11,
+          "total": 1957,
           "h": 8
         },
         {
           "date": "2025-11-16",
           "new_citations": 2,
-          "total": 1859,
+          "total": 1959,
           "h": 8
         },
         {
           "date": "2025-11-17",
           "new_citations": 7,
-          "total": 1866,
+          "total": 1966,
           "h": 8
         },
         {
           "date": "2025-11-18",
           "new_citations": 6,
-          "total": 1872,
+          "total": 1972,
           "h": 8
         },
         {
           "date": "2025-11-19",
-          "new_citations": 3,
-          "total": 1875,
+          "new_citations": 4,
+          "total": 1976,
           "h": 8
         },
         {
           "date": "2025-11-20",
-          "new_citations": 2,
-          "total": 1877,
+          "new_citations": 3,
+          "total": 1979,
           "h": 8
         },
         {
           "date": "2025-11-21",
           "new_citations": 3,
-          "total": 1880,
+          "total": 1982,
           "h": 8
         },
         {
           "date": "2025-11-22",
           "new_citations": 1,
-          "total": 1881,
+          "total": 1983,
           "h": 8
         },
         {
           "date": "2025-11-23",
           "new_citations": 9,
-          "total": 1890,
+          "total": 1992,
           "h": 8
         },
         {
           "date": "2025-11-24",
           "new_citations": 4,
-          "total": 1894,
+          "total": 1996,
           "h": 8
         },
         {
           "date": "2025-11-25",
           "new_citations": 7,
-          "total": 1901,
+          "total": 2003,
           "h": 8
         },
         {
           "date": "2025-11-26",
-          "new_citations": 7,
-          "total": 1908,
+          "new_citations": 8,
+          "total": 2011,
           "h": 8
         },
         {
           "date": "2025-11-27",
           "new_citations": 3,
-          "total": 1911,
+          "total": 2014,
           "h": 8
         },
         {
           "date": "2025-11-28",
           "new_citations": 2,
-          "total": 1913,
+          "total": 2016,
           "h": 8
         },
         {
           "date": "2025-11-29",
-          "new_citations": 0,
-          "total": 1913,
+          "new_citations": 1,
+          "total": 2017,
           "h": 8
         },
         {
           "date": "2025-11-30",
-          "new_citations": 3,
-          "total": 1916,
+          "new_citations": 4,
+          "total": 2021,
           "h": 8
         },
         {
           "date": "2025-12-01",
           "new_citations": 11,
-          "total": 1927,
+          "total": 2032,
           "h": 8
         },
         {
           "date": "2025-12-02",
           "new_citations": 5,
-          "total": 1932,
+          "total": 2037,
           "h": 8
         },
         {
           "date": "2025-12-03",
-          "new_citations": 1,
-          "total": 1933,
+          "new_citations": 3,
+          "total": 2040,
           "h": 8
         },
         {
           "date": "2025-12-04",
-          "new_citations": 7,
-          "total": 1940,
+          "new_citations": 8,
+          "total": 2048,
           "h": 8
         },
         {
           "date": "2025-12-05",
-          "new_citations": 3,
-          "total": 1943,
+          "new_citations": 6,
+          "total": 2054,
           "h": 8
         },
         {
           "date": "2025-12-06",
           "new_citations": 1,
-          "total": 1944,
+          "total": 2055,
           "h": 8
         },
         {
           "date": "2025-12-07",
           "new_citations": 0,
-          "total": 1944,
+          "total": 2055,
           "h": 8
         },
         {
           "date": "2025-12-08",
           "new_citations": 4,
-          "total": 1948,
+          "total": 2059,
           "h": 8
         },
         {
           "date": "2025-12-09",
           "new_citations": 5,
-          "total": 1953,
+          "total": 2064,
           "h": 8
         },
         {
           "date": "2025-12-10",
-          "new_citations": 1,
-          "total": 1954,
+          "new_citations": 2,
+          "total": 2066,
           "h": 8
         },
         {
           "date": "2025-12-11",
           "new_citations": 4,
-          "total": 1958,
+          "total": 2070,
           "h": 8
         },
         {
           "date": "2025-12-12",
           "new_citations": 3,
-          "total": 1961,
+          "total": 2073,
           "h": 8
         },
         {
           "date": "2025-12-13",
           "new_citations": 0,
-          "total": 1961,
+          "total": 2073,
           "h": 8
         },
         {
           "date": "2025-12-14",
           "new_citations": 2,
-          "total": 1963,
+          "total": 2075,
           "h": 8
         },
         {
           "date": "2025-12-15",
           "new_citations": 3,
-          "total": 1966,
+          "total": 2078,
           "h": 8
         },
         {
           "date": "2025-12-16",
           "new_citations": 3,
-          "total": 1969,
+          "total": 2081,
           "h": 8
         },
         {
           "date": "2025-12-17",
           "new_citations": 3,
-          "total": 1972,
+          "total": 2084,
           "h": 8
         },
         {
           "date": "2025-12-18",
-          "new_citations": 6,
-          "total": 1978,
+          "new_citations": 7,
+          "total": 2091,
           "h": 8
         },
         {
           "date": "2025-12-19",
-          "new_citations": 3,
-          "total": 1981,
+          "new_citations": 4,
+          "total": 2095,
           "h": 8
         },
         {
           "date": "2025-12-20",
-          "new_citations": 4,
-          "total": 1985,
+          "new_citations": 5,
+          "total": 2100,
           "h": 9
         },
         {
           "date": "2025-12-21",
-          "new_citations": 1,
-          "total": 1986,
+          "new_citations": 2,
+          "total": 2102,
           "h": 9
         },
         {
           "date": "2025-12-22",
-          "new_citations": 4,
-          "total": 1990,
+          "new_citations": 5,
+          "total": 2107,
           "h": 9
         },
         {
           "date": "2025-12-23",
           "new_citations": 5,
-          "total": 1995,
+          "total": 2112,
           "h": 9
         },
         {
           "date": "2025-12-24",
           "new_citations": 3,
-          "total": 1998,
+          "total": 2115,
           "h": 9
         },
         {
           "date": "2025-12-25",
           "new_citations": 1,
-          "total": 1999,
+          "total": 2116,
           "h": 9
         },
         {
           "date": "2025-12-26",
           "new_citations": 4,
-          "total": 2003,
+          "total": 2120,
           "h": 9
         },
         {
           "date": "2025-12-27",
           "new_citations": 0,
-          "total": 2003,
+          "total": 2120,
           "h": 9
         },
         {
           "date": "2025-12-28",
           "new_citations": 3,
-          "total": 2006,
+          "total": 2123,
           "h": 9
         },
         {
           "date": "2025-12-29",
           "new_citations": 4,
-          "total": 2010,
+          "total": 2127,
           "h": 9
         },
         {
           "date": "2025-12-30",
           "new_citations": 3,
-          "total": 2013,
+          "total": 2130,
           "h": 9
         },
         {
           "date": "2025-12-31",
           "new_citations": 5,
-          "total": 2018,
+          "total": 2135,
           "h": 9
         },
         {
           "date": "2026-01-01",
-          "new_citations": 4,
-          "total": 2022,
+          "new_citations": 5,
+          "total": 2140,
           "h": 9
         },
         {
           "date": "2026-01-02",
           "new_citations": 8,
-          "total": 2030,
+          "total": 2148,
           "h": 9
         },
         {
           "date": "2026-01-03",
           "new_citations": 1,
-          "total": 2031,
+          "total": 2149,
           "h": 9
         },
         {
           "date": "2026-01-04",
           "new_citations": 3,
-          "total": 2034,
+          "total": 2152,
           "h": 9
         },
         {
           "date": "2026-01-05",
           "new_citations": 5,
-          "total": 2039,
+          "total": 2157,
           "h": 9
         },
         {
           "date": "2026-01-06",
-          "new_citations": 7,
-          "total": 2046,
+          "new_citations": 8,
+          "total": 2165,
           "h": 9
         },
         {
           "date": "2026-01-07",
           "new_citations": 10,
-          "total": 2056,
+          "total": 2175,
           "h": 9
         },
         {
           "date": "2026-01-08",
           "new_citations": 7,
-          "total": 2063,
+          "total": 2182,
           "h": 9
         },
         {
           "date": "2026-01-09",
           "new_citations": 5,
-          "total": 2068,
+          "total": 2187,
           "h": 9
         },
         {
           "date": "2026-01-10",
           "new_citations": 2,
-          "total": 2070,
+          "total": 2189,
           "h": 9
         },
         {
           "date": "2026-01-11",
           "new_citations": 4,
-          "total": 2074,
+          "total": 2193,
           "h": 9
         },
         {
           "date": "2026-01-12",
           "new_citations": 13,
-          "total": 2087,
+          "total": 2206,
           "h": 9
         },
         {
           "date": "2026-01-13",
-          "new_citations": 1,
-          "total": 2088,
+          "new_citations": 2,
+          "total": 2208,
           "h": 10
         },
         {
           "date": "2026-01-14",
-          "new_citations": 10,
-          "total": 2098,
+          "new_citations": 11,
+          "total": 2219,
           "h": 10
         },
         {
           "date": "2026-01-15",
-          "new_citations": 10,
-          "total": 2108,
+          "new_citations": 12,
+          "total": 2231,
           "h": 10
         },
         {
           "date": "2026-01-16",
           "new_citations": 5,
-          "total": 2113,
+          "total": 2236,
           "h": 10
         },
         {
           "date": "2026-01-17",
           "new_citations": 3,
-          "total": 2116,
+          "total": 2239,
           "h": 10
         },
         {
           "date": "2026-01-18",
-          "new_citations": 3,
-          "total": 2119,
+          "new_citations": 4,
+          "total": 2243,
           "h": 10
         },
         {
           "date": "2026-01-19",
           "new_citations": 7,
-          "total": 2126,
+          "total": 2250,
           "h": 10
         },
         {
           "date": "2026-01-20",
           "new_citations": 4,
-          "total": 2130,
+          "total": 2254,
           "h": 10
         },
         {
           "date": "2026-01-21",
-          "new_citations": 2,
-          "total": 2132,
+          "new_citations": 6,
+          "total": 2260,
           "h": 10
         },
         {
           "date": "2026-01-22",
           "new_citations": 2,
-          "total": 2134,
+          "total": 2262,
           "h": 10
         },
         {
           "date": "2026-01-23",
           "new_citations": 7,
-          "total": 2141,
+          "total": 2269,
           "h": 10
         },
         {
           "date": "2026-01-24",
           "new_citations": 4,
-          "total": 2145,
+          "total": 2273,
           "h": 10
         },
         {
           "date": "2026-01-25",
           "new_citations": 0,
-          "total": 2145,
+          "total": 2273,
           "h": 10
         },
         {
           "date": "2026-01-26",
-          "new_citations": 11,
-          "total": 2156,
+          "new_citations": 12,
+          "total": 2285,
           "h": 10
         },
         {
           "date": "2026-01-27",
           "new_citations": 7,
-          "total": 2163,
+          "total": 2292,
           "h": 10
         },
         {
           "date": "2026-01-28",
           "new_citations": 6,
-          "total": 2169,
+          "total": 2298,
           "h": 10
         },
         {
           "date": "2026-01-29",
-          "new_citations": 3,
-          "total": 2172,
+          "new_citations": 5,
+          "total": 2303,
           "h": 10
         },
         {
           "date": "2026-01-30",
-          "new_citations": 9,
-          "total": 2181,
+          "new_citations": 10,
+          "total": 2313,
           "h": 10
         },
         {
           "date": "2026-01-31",
           "new_citations": 3,
-          "total": 2184,
+          "total": 2316,
           "h": 10
         },
         {
           "date": "2026-02-01",
           "new_citations": 4,
-          "total": 2188,
+          "total": 2320,
           "h": 10
         },
         {
           "date": "2026-02-02",
           "new_citations": 21,
-          "total": 2209,
+          "total": 2341,
           "h": 10
         },
         {
           "date": "2026-02-03",
-          "new_citations": 8,
-          "total": 2217,
+          "new_citations": 9,
+          "total": 2350,
           "h": 10
         },
         {
           "date": "2026-02-04",
           "new_citations": 4,
-          "total": 2221,
+          "total": 2354,
           "h": 10
         },
         {
           "date": "2026-02-05",
           "new_citations": 5,
-          "total": 2226,
+          "total": 2359,
           "h": 10
         },
         {
           "date": "2026-02-06",
           "new_citations": 9,
-          "total": 2235,
+          "total": 2368,
           "h": 10
         },
         {
           "date": "2026-02-07",
           "new_citations": 3,
-          "total": 2238,
+          "total": 2371,
           "h": 10
         },
         {
           "date": "2026-02-08",
           "new_citations": 3,
-          "total": 2241,
+          "total": 2374,
           "h": 10
         },
         {
           "date": "2026-02-09",
           "new_citations": 8,
-          "total": 2249,
+          "total": 2382,
           "h": 10
         },
         {
           "date": "2026-02-10",
-          "new_citations": 9,
-          "total": 2258,
+          "new_citations": 11,
+          "total": 2393,
           "h": 10
         },
         {
           "date": "2026-02-11",
-          "new_citations": 9,
-          "total": 2267,
+          "new_citations": 14,
+          "total": 2407,
           "h": 10
         },
         {
           "date": "2026-02-12",
           "new_citations": 11,
-          "total": 2278,
+          "total": 2418,
           "h": 10
         },
         {
           "date": "2026-02-13",
           "new_citations": 8,
-          "total": 2286,
+          "total": 2426,
           "h": 10
         },
         {
           "date": "2026-02-14",
           "new_citations": 6,
-          "total": 2292,
+          "total": 2432,
           "h": 10
         },
         {
           "date": "2026-02-15",
           "new_citations": 7,
-          "total": 2299,
+          "total": 2439,
           "h": 10
         },
         {
           "date": "2026-02-16",
           "new_citations": 3,
-          "total": 2302,
+          "total": 2442,
           "h": 10
         },
         {
           "date": "2026-02-17",
           "new_citations": 0,
-          "total": 2302,
+          "total": 2442,
           "h": 10
         },
         {
           "date": "2026-02-18",
           "new_citations": 5,
-          "total": 2307,
+          "total": 2447,
           "h": 10
         },
         {
           "date": "2026-02-19",
-          "new_citations": 2,
-          "total": 2309,
+          "new_citations": 3,
+          "total": 2450,
           "h": 10
         },
         {
           "date": "2026-02-20",
           "new_citations": 3,
-          "total": 2312,
+          "total": 2453,
           "h": 10
         },
         {
           "date": "2026-02-21",
-          "new_citations": 2,
-          "total": 2314,
+          "new_citations": 3,
+          "total": 2456,
           "h": 10
         },
         {
           "date": "2026-02-22",
           "new_citations": 2,
-          "total": 2316,
+          "total": 2458,
           "h": 10
         },
         {
           "date": "2026-02-23",
           "new_citations": 7,
-          "total": 2323,
+          "total": 2465,
           "h": 10
         },
         {
           "date": "2026-02-24",
-          "new_citations": 4,
-          "total": 2327,
+          "new_citations": 6,
+          "total": 2471,
           "h": 10
         },
         {
           "date": "2026-02-25",
-          "new_citations": 12,
-          "total": 2339,
+          "new_citations": 13,
+          "total": 2484,
           "h": 10
         },
         {
           "date": "2026-02-26",
           "new_citations": 7,
-          "total": 2346,
+          "total": 2491,
           "h": 10
         },
         {
           "date": "2026-02-27",
           "new_citations": 7,
-          "total": 2353,
+          "total": 2498,
           "h": 10
         },
         {
           "date": "2026-02-28",
           "new_citations": 3,
-          "total": 2356,
+          "total": 2501,
           "h": 10
         },
         {
           "date": "2026-03-01",
           "new_citations": 5,
-          "total": 2361,
+          "total": 2506,
           "h": 10
         },
         {
           "date": "2026-03-02",
           "new_citations": 7,
-          "total": 2368,
+          "total": 2513,
           "h": 10
         },
         {
           "date": "2026-03-03",
-          "new_citations": 1,
-          "total": 2369,
+          "new_citations": 2,
+          "total": 2515,
           "h": 10
         },
         {
           "date": "2026-03-04",
           "new_citations": 4,
-          "total": 2373,
+          "total": 2519,
           "h": 10
         },
         {
           "date": "2026-03-05",
-          "new_citations": 8,
-          "total": 2381,
+          "new_citations": 10,
+          "total": 2529,
           "h": 10
         },
         {
           "date": "2026-03-06",
-          "new_citations": 8,
-          "total": 2389,
+          "new_citations": 12,
+          "total": 2541,
           "h": 10
         },
         {
           "date": "2026-03-07",
-          "new_citations": 1,
-          "total": 2390,
+          "new_citations": 2,
+          "total": 2543,
           "h": 10
         },
         {
           "date": "2026-03-08",
-          "new_citations": 2,
-          "total": 2392,
+          "new_citations": 3,
+          "total": 2546,
           "h": 10
         },
         {
           "date": "2026-03-09",
           "new_citations": 9,
-          "total": 2401,
+          "total": 2555,
           "h": 10
         },
         {
           "date": "2026-03-10",
-          "new_citations": 8,
-          "total": 2409,
+          "new_citations": 11,
+          "total": 2566,
           "h": 10
         },
         {
           "date": "2026-03-11",
-          "new_citations": 5,
-          "total": 2414,
+          "new_citations": 6,
+          "total": 2572,
           "h": 10
         },
         {
           "date": "2026-03-12",
-          "new_citations": 4,
-          "total": 2418,
+          "new_citations": 5,
+          "total": 2577,
           "h": 10
         },
         {
           "date": "2026-03-13",
           "new_citations": 3,
-          "total": 2421,
+          "total": 2580,
           "h": 10
         },
         {
           "date": "2026-03-14",
           "new_citations": 23,
-          "total": 2444,
+          "total": 2603,
           "h": 10
         },
         {
           "date": "2026-03-15",
           "new_citations": 7,
-          "total": 2451,
+          "total": 2610,
           "h": 10
         },
         {
           "date": "2026-03-16",
           "new_citations": 8,
-          "total": 2459,
+          "total": 2618,
           "h": 10
         },
         {
           "date": "2026-03-17",
-          "new_citations": 6,
-          "total": 2465,
+          "new_citations": 7,
+          "total": 2625,
           "h": 10
         },
         {
           "date": "2026-03-18",
-          "new_citations": 7,
-          "total": 2472,
+          "new_citations": 8,
+          "total": 2633,
           "h": 10
         },
         {
           "date": "2026-03-19",
-          "new_citations": 6,
-          "total": 2478,
+          "new_citations": 9,
+          "total": 2642,
           "h": 10
         },
         {
           "date": "2026-03-20",
-          "new_citations": 9,
-          "total": 2487,
+          "new_citations": 10,
+          "total": 2652,
           "h": 10
         },
         {
           "date": "2026-03-21",
-          "new_citations": 0,
-          "total": 2487,
+          "new_citations": 1,
+          "total": 2653,
           "h": 10
         },
         {
           "date": "2026-03-22",
           "new_citations": 1,
-          "total": 2488,
+          "total": 2654,
           "h": 10
         },
         {
           "date": "2026-03-23",
           "new_citations": 9,
-          "total": 2497,
+          "total": 2663,
           "h": 10
         },
         {
           "date": "2026-03-24",
           "new_citations": 4,
-          "total": 2501,
+          "total": 2667,
           "h": 10
         },
         {
           "date": "2026-03-25",
-          "new_citations": 9,
-          "total": 2510,
+          "new_citations": 18,
+          "total": 2685,
           "h": 10
         },
         {
           "date": "2026-03-26",
-          "new_citations": 5,
-          "total": 2515,
+          "new_citations": 7,
+          "total": 2692,
           "h": 10
         },
         {
           "date": "2026-03-27",
           "new_citations": 3,
-          "total": 2518,
+          "total": 2695,
           "h": 10
         },
         {
           "date": "2026-03-28",
-          "new_citations": 3,
-          "total": 2521,
+          "new_citations": 4,
+          "total": 2699,
           "h": 10
         },
         {
           "date": "2026-03-29",
           "new_citations": 3,
-          "total": 2524,
+          "total": 2702,
           "h": 10
         },
         {
           "date": "2026-03-30",
-          "new_citations": 7,
-          "total": 2531,
+          "new_citations": 8,
+          "total": 2710,
           "h": 10
         },
         {
           "date": "2026-03-31",
-          "new_citations": 1,
-          "total": 2532,
+          "new_citations": 3,
+          "total": 2713,
           "h": 10
         },
         {
           "date": "2026-04-01",
           "new_citations": 7,
-          "total": 2539,
+          "total": 2720,
           "h": 10
         },
         {
           "date": "2026-04-02",
           "new_citations": 6,
-          "total": 2545,
+          "total": 2726,
           "h": 10
         },
         {
           "date": "2026-04-03",
           "new_citations": 5,
-          "total": 2550,
+          "total": 2731,
           "h": 10
         },
         {
           "date": "2026-04-04",
           "new_citations": 1,
-          "total": 2551,
+          "total": 2732,
           "h": 10
         },
         {
           "date": "2026-04-05",
           "new_citations": 1,
-          "total": 2552,
+          "total": 2733,
           "h": 10
         },
         {
           "date": "2026-04-06",
           "new_citations": 6,
-          "total": 2558,
+          "total": 2739,
           "h": 10
         },
         {
           "date": "2026-04-07",
-          "new_citations": 10,
-          "total": 2568,
+          "new_citations": 11,
+          "total": 2750,
           "h": 10
         },
         {
           "date": "2026-04-08",
           "new_citations": 8,
-          "total": 2576,
+          "total": 2758,
           "h": 10
         },
         {
           "date": "2026-04-09",
           "new_citations": 12,
-          "total": 2588,
+          "total": 2770,
           "h": 10
         },
         {
           "date": "2026-04-10",
           "new_citations": 5,
-          "total": 2593,
+          "total": 2775,
           "h": 10
         },
         {
           "date": "2026-04-11",
           "new_citations": 2,
-          "total": 2595,
+          "total": 2777,
           "h": 10
         },
         {
           "date": "2026-04-12",
           "new_citations": 8,
-          "total": 2603,
+          "total": 2785,
           "h": 10
         },
         {
           "date": "2026-04-13",
-          "new_citations": 10,
-          "total": 2613,
+          "new_citations": 11,
+          "total": 2796,
           "h": 10
         },
         {
           "date": "2026-04-14",
           "new_citations": 4,
-          "total": 2617,
+          "total": 2800,
           "h": 10
         },
         {
           "date": "2026-04-15",
           "new_citations": 7,
-          "total": 2624,
+          "total": 2807,
           "h": 10
         },
         {
           "date": "2026-04-16",
           "new_citations": 11,
-          "total": 2635,
+          "total": 2818,
           "h": 10
         },
         {
           "date": "2026-04-17",
           "new_citations": 5,
-          "total": 2640,
+          "total": 2823,
           "h": 10
         },
         {
           "date": "2026-04-18",
           "new_citations": 2,
-          "total": 2642,
+          "total": 2825,
           "h": 10
         },
         {
           "date": "2026-04-19",
           "new_citations": 4,
-          "total": 2646,
+          "total": 2829,
           "h": 10
         },
         {
           "date": "2026-04-20",
           "new_citations": 16,
-          "total": 2662,
+          "total": 2845,
           "h": 10
         },
         {
           "date": "2026-04-21",
-          "new_citations": 10,
-          "total": 2672,
+          "new_citations": 11,
+          "total": 2856,
           "h": 10
         },
         {
           "date": "2026-04-22",
-          "new_citations": 4,
-          "total": 2676,
+          "new_citations": 11,
+          "total": 2867,
           "h": 10
         },
         {
           "date": "2026-04-23",
           "new_citations": 3,
-          "total": 2679,
+          "total": 2870,
           "h": 10
         },
         {
           "date": "2026-04-24",
           "new_citations": 2,
-          "total": 2681,
+          "total": 2872,
           "h": 10
         },
         {
           "date": "2026-04-25",
           "new_citations": 4,
-          "total": 2685,
+          "total": 2876,
           "h": 10
         },
         {
           "date": "2026-04-26",
           "new_citations": 1,
-          "total": 2686,
+          "total": 2877,
           "h": 10
         },
         {
           "date": "2026-04-27",
           "new_citations": 5,
-          "total": 2691,
+          "total": 2882,
           "h": 10
         },
         {
           "date": "2026-04-28",
-          "new_citations": 4,
-          "total": 2695,
+          "new_citations": 5,
+          "total": 2887,
           "h": 10
         },
         {
           "date": "2026-04-29",
-          "new_citations": 5,
-          "total": 2700,
+          "new_citations": 6,
+          "total": 2893,
           "h": 10
         },
         {
           "date": "2026-04-30",
-          "new_citations": 6,
-          "total": 2706,
+          "new_citations": 11,
+          "total": 2904,
           "h": 10
         },
         {
           "date": "2026-05-01",
-          "new_citations": 11,
-          "total": 2717,
+          "new_citations": 12,
+          "total": 2916,
           "h": 10
         },
         {
           "date": "2026-05-02",
-          "new_citations": 3,
-          "total": 2720,
+          "new_citations": 4,
+          "total": 2920,
           "h": 10
         },
         {
           "date": "2026-05-03",
           "new_citations": 3,
-          "total": 2723,
+          "total": 2923,
           "h": 10
         },
         {
           "date": "2026-05-04",
           "new_citations": 5,
-          "total": 2728,
+          "total": 2928,
           "h": 10
         },
         {
           "date": "2026-05-05",
           "new_citations": 2,
-          "total": 2730,
+          "total": 2930,
           "h": 10
         },
         {
           "date": "2026-05-06",
           "new_citations": 4,
-          "total": 2734,
+          "total": 2934,
           "h": 10
         },
         {
           "date": "2026-05-07",
           "new_citations": 17,
-          "total": 2751,
+          "total": 2951,
           "h": 10
         },
         {
           "date": "2026-05-08",
-          "new_citations": 13,
-          "total": 2764,
+          "new_citations": 14,
+          "total": 2965,
           "h": 10
         },
         {
           "date": "2026-05-09",
           "new_citations": 4,
-          "total": 2768,
+          "total": 2969,
           "h": 10
         },
         {
           "date": "2026-05-10",
           "new_citations": 6,
-          "total": 2774,
+          "total": 2975,
           "h": 10
         },
         {
           "date": "2026-05-11",
-          "new_citations": 10,
-          "total": 2784,
+          "new_citations": 11,
+          "total": 2986,
           "h": 10
         },
         {
           "date": "2026-05-12",
-          "new_citations": 11,
-          "total": 2795,
+          "new_citations": 12,
+          "total": 2998,
           "h": 10
         },
         {
           "date": "2026-05-13",
-          "new_citations": 7,
-          "total": 2802,
+          "new_citations": 8,
+          "total": 3006,
           "h": 10
         },
         {
           "date": "2026-05-14",
-          "new_citations": 8,
-          "total": 2810,
+          "new_citations": 10,
+          "total": 3016,
           "h": 10
         },
         {
           "date": "2026-05-15",
-          "new_citations": 5,
-          "total": 2815,
+          "new_citations": 8,
+          "total": 3024,
           "h": 10
         },
         {
           "date": "2026-05-16",
-          "new_citations": 3,
-          "total": 2818,
+          "new_citations": 4,
+          "total": 3028,
           "h": 10
         },
         {
           "date": "2026-05-17",
-          "new_citations": 4,
-          "total": 2822,
+          "new_citations": 5,
+          "total": 3033,
           "h": 10
         },
         {
           "date": "2026-05-18",
           "new_citations": 14,
-          "total": 2836,
+          "total": 3047,
           "h": 10
         },
         {
           "date": "2026-05-19",
-          "new_citations": 3,
-          "total": 2839,
+          "new_citations": 5,
+          "total": 3052,
           "h": 10
         },
         {
           "date": "2026-05-20",
           "new_citations": 9,
-          "total": 2848,
+          "total": 3061,
           "h": 10
         },
         {
           "date": "2026-05-21",
-          "new_citations": 10,
-          "total": 2858,
+          "new_citations": 12,
+          "total": 3073,
           "h": 10
         },
         {
           "date": "2026-05-22",
           "new_citations": 4,
-          "total": 2862,
+          "total": 3077,
           "h": 10
         },
         {
           "date": "2026-05-23",
-          "new_citations": 3,
-          "total": 2865,
+          "new_citations": 4,
+          "total": 3081,
           "h": 10
         },
         {
           "date": "2026-05-24",
-          "new_citations": 1,
-          "total": 2866,
+          "new_citations": 3,
+          "total": 3084,
           "h": 10
         },
         {
           "date": "2026-05-25",
           "new_citations": 5,
-          "total": 2871,
+          "total": 3089,
           "h": 10
         },
         {
           "date": "2026-05-26",
           "new_citations": 8,
-          "total": 2879,
+          "total": 3097,
           "h": 10
         },
         {
           "date": "2026-05-27",
-          "new_citations": 16,
-          "total": 2895,
+          "new_citations": 18,
+          "total": 3115,
           "h": 10
         },
         {
           "date": "2026-05-28",
           "new_citations": 14,
-          "total": 2909,
+          "total": 3129,
           "h": 11
         },
         {
           "date": "2026-05-29",
-          "new_citations": 7,
-          "total": 2916,
+          "new_citations": 8,
+          "total": 3137,
           "h": 11
         },
         {
           "date": "2026-05-30",
           "new_citations": 5,
-          "total": 2921,
+          "total": 3142,
           "h": 11
         },
         {
           "date": "2026-05-31",
           "new_citations": 3,
-          "total": 2924,
+          "total": 3145,
           "h": 11
         },
         {
           "date": "2026-06-01",
           "new_citations": 10,
-          "total": 2934,
+          "total": 3155,
           "h": 11
         },
         {
           "date": "2026-06-02",
           "new_citations": 12,
-          "total": 2946,
+          "total": 3167,
           "h": 11
         },
         {
           "date": "2026-06-03",
-          "new_citations": 11,
-          "total": 2957,
+          "new_citations": 12,
+          "total": 3179,
           "h": 11
         },
         {
           "date": "2026-06-04",
           "new_citations": 6,
-          "total": 2963,
+          "total": 3185,
           "h": 11
         },
         {
           "date": "2026-06-05",
           "new_citations": 6,
-          "total": 2969,
+          "total": 3191,
           "h": 11
         },
         {
           "date": "2026-06-06",
           "new_citations": 2,
-          "total": 2971,
+          "total": 3193,
           "h": 11
         },
         {
           "date": "2026-06-07",
           "new_citations": 1,
-          "total": 2972,
+          "total": 3194,
           "h": 11
         },
         {
           "date": "2026-06-08",
           "new_citations": 6,
-          "total": 2978,
+          "total": 3200,
           "h": 11
         },
         {
           "date": "2026-06-09",
           "new_citations": 7,
-          "total": 2985,
+          "total": 3207,
           "h": 11
         },
         {
           "date": "2026-06-10",
           "new_citations": 10,
-          "total": 2995,
+          "total": 3217,
           "h": 11
         },
         {
           "date": "2026-06-11",
           "new_citations": 14,
-          "total": 3009,
+          "total": 3231,
           "h": 11
         },
         {
           "date": "2026-06-12",
           "new_citations": 4,
-          "total": 3013,
+          "total": 3235,
           "h": 11
         },
         {
           "date": "2026-06-13",
           "new_citations": 3,
-          "total": 3016,
+          "total": 3238,
           "h": 11
         },
         {
           "date": "2026-06-14",
           "new_citations": 3,
-          "total": 3019,
+          "total": 3241,
           "h": 11
         },
         {
           "date": "2026-06-15",
           "new_citations": 12,
-          "total": 3031,
+          "total": 3253,
           "h": 11
         },
         {
           "date": "2026-06-16",
           "new_citations": 8,
-          "total": 3039,
+          "total": 3261,
           "h": 11
         },
         {
           "date": "2026-06-17",
           "new_citations": 3,
-          "total": 3042,
+          "total": 3264,
           "h": 11
         },
         {
           "date": "2026-06-18",
           "new_citations": 2,
-          "total": 3044,
+          "total": 3266,
           "h": 11
         },
         {
           "date": "2026-06-19",
           "new_citations": 6,
-          "total": 3050,
+          "total": 3272,
           "h": 11
         },
         {
           "date": "2026-06-20",
           "new_citations": 2,
-          "total": 3052,
+          "total": 3274,
           "h": 11
         },
         {
           "date": "2026-06-21",
           "new_citations": 0,
-          "total": 3052,
+          "total": 3274,
           "h": 11
         },
         {
           "date": "2026-06-22",
           "new_citations": 5,
-          "total": 3057,
+          "total": 3279,
           "h": 11
         },
         {
           "date": "2026-06-23",
           "new_citations": 3,
-          "total": 3060,
+          "total": 3282,
           "h": 11
         },
         {
           "date": "2026-06-24",
-          "new_citations": 7,
-          "total": 3067,
+          "new_citations": 9,
+          "total": 3291,
           "h": 11
         },
         {
           "date": "2026-06-25",
           "new_citations": 8,
-          "total": 3075,
+          "total": 3299,
           "h": 11
         },
         {
           "date": "2026-06-26",
           "new_citations": 11,
-          "total": 3086,
+          "total": 3310,
           "h": 11
         },
         {
           "date": "2026-06-27",
           "new_citations": 1,
-          "total": 3087,
+          "total": 3311,
           "h": 11
         },
         {
           "date": "2026-06-28",
           "new_citations": 1,
-          "total": 3088,
+          "total": 3312,
           "h": 11
         },
         {
           "date": "2026-06-29",
           "new_citations": 6,
-          "total": 3094,
+          "total": 3318,
           "h": 11
         },
         {
           "date": "2026-06-30",
-          "new_citations": 45,
-          "total": 3139,
+          "new_citations": 46,
+          "total": 3364,
           "h": 11
         },
         {
           "date": "2026-07-01",
           "new_citations": 11,
-          "total": 3150,
+          "total": 3375,
           "h": 11
         },
         {
           "date": "2026-07-02",
-          "new_citations": 9,
-          "total": 3159,
+          "new_citations": 10,
+          "total": 3385,
           "h": 11
         },
         {
           "date": "2026-07-03",
-          "new_citations": 2,
-          "total": 3161,
+          "new_citations": 5,
+          "total": 3390,
           "h": 11
         },
         {
           "date": "2026-07-04",
-          "new_citations": 1,
-          "total": 3162,
+          "new_citations": 2,
+          "total": 3392,
           "h": 11
         },
         {
           "date": "2026-07-05",
           "new_citations": 4,
-          "total": 3166,
+          "total": 3396,
           "h": 11
         },
         {
           "date": "2026-07-06",
           "new_citations": 6,
-          "total": 3172,
+          "total": 3402,
           "h": 12
         },
         {
           "date": "2026-07-07",
-          "new_citations": 7,
-          "total": 3179,
+          "new_citations": 11,
+          "total": 3413,
           "h": 12
         },
         {
           "date": "2026-07-08",
           "new_citations": 7,
-          "total": 3186,
+          "total": 3420,
           "h": 12
         },
         {
           "date": "2026-07-09",
-          "new_citations": 3,
-          "total": 3189,
+          "new_citations": 5,
+          "total": 3425,
           "h": 12
         },
         {
           "date": "2026-07-10",
-          "new_citations": 2,
-          "total": 3191,
+          "new_citations": 4,
+          "total": 3429,
           "h": 12
         },
         {
           "date": "2026-07-11",
           "new_citations": 2,
-          "total": 3193,
+          "total": 3431,
           "h": 12
         },
         {
           "date": "2026-07-12",
           "new_citations": 3,
-          "total": 3196,
+          "total": 3434,
           "h": 12
         },
         {
           "date": "2026-07-13",
           "new_citations": 6,
-          "total": 3202,
+          "total": 3440,
           "h": 12
         },
         {
           "date": "2026-07-14",
           "new_citations": 1,
-          "total": 3203,
+          "total": 3441,
           "h": 12
         },
         {
           "date": "2026-07-15",
-          "new_citations": 5,
-          "total": 3208,
+          "new_citations": 6,
+          "total": 3447,
           "h": 12
         },
         {
           "date": "2026-07-16",
           "new_citations": 4,
-          "total": 3212,
+          "total": 3451,
           "h": 12
         },
         {
           "date": "2026-07-17",
           "new_citations": 9,
-          "total": 3221,
+          "total": 3460,
           "h": 12
         },
         {
           "date": "2026-07-18",
           "new_citations": 5,
-          "total": 3226,
+          "total": 3465,
           "h": 12
         },
         {
           "date": "2026-07-19",
           "new_citations": 5,
-          "total": 3231,
+          "total": 3470,
           "h": 12
         },
         {
           "date": "2026-07-20",
           "new_citations": 7,
-          "total": 3238,
+          "total": 3477,
           "h": 12
         },
         {
           "date": "2026-07-21",
           "new_citations": 10,
-          "total": 3248,
+          "total": 3487,
           "h": 12
         },
         {
           "date": "2026-07-22",
           "new_citations": 7,
-          "total": 3255,
+          "total": 3494,
           "h": 12
         },
         {
           "date": "2026-07-23",
-          "new_citations": 5,
-          "total": 3260,
+          "new_citations": 6,
+          "total": 3500,
           "h": 12
         },
         {
           "date": "2026-07-24",
           "new_citations": 4,
-          "total": 3264,
+          "total": 3504,
           "h": 12
         },
         {
           "date": "2026-07-25",
           "new_citations": 4,
-          "total": 3268,
+          "total": 3508,
           "h": 12
         },
         {
           "date": "2026-07-26",
           "new_citations": 2,
-          "total": 3270,
+          "total": 3510,
           "h": 12
         },
         {
           "date": "2026-07-27",
           "new_citations": 12,
-          "total": 3282,
+          "total": 3522,
           "h": 12
         },
         {
           "date": "2026-07-28",
           "new_citations": 8,
-          "total": 3290,
+          "total": 3530,
           "h": 12
         },
         {
           "date": "2026-07-29",
-          "new_citations": 10,
-          "total": 3300,
+          "new_citations": 14,
+          "total": 3544,
           "h": 12
         },
         {
           "date": "2026-07-30",
-          "new_citations": 16,
-          "total": 3316,
+          "new_citations": 17,
+          "total": 3561,
           "h": 12
         },
         {
           "date": "2026-07-31",
-          "new_citations": 2,
-          "total": 3318,
+          "new_citations": 3,
+          "total": 3564,
           "h": 12
         },
         {
           "date": "2026-08-01",
-          "new_citations": 5,
-          "total": 3323,
+          "new_citations": 6,
+          "total": 3570,
           "h": 12
         },
         {
           "date": "2026-08-02",
           "new_citations": 5,
-          "total": 3328,
+          "total": 3575,
           "h": 12
         },
         {
           "date": "2026-08-03",
           "new_citations": 19,
-          "total": 3347,
+          "total": 3594,
           "h": 12
         },
         {
           "date": "2026-08-04",
           "new_citations": 9,
-          "total": 3356,
+          "total": 3603,
           "h": 12
         },
         {
           "date": "2026-08-05",
           "new_citations": 15,
-          "total": 3371,
+          "total": 3618,
           "h": 13
         },
         {
           "date": "2026-08-06",
-          "new_citations": 10,
-          "total": 3381,
+          "new_citations": 12,
+          "total": 3630,
           "h": 13
         },
         {
           "date": "2026-08-07",
           "new_citations": 3,
-          "total": 3384,
+          "total": 3633,
           "h": 13
         },
         {
           "date": "2026-08-08",
           "new_citations": 11,
-          "total": 3395,
+          "total": 3644,
           "h": 13
         },
         {
           "date": "2026-08-09",
           "new_citations": 3,
-          "total": 3398,
+          "total": 3647,
           "h": 13
         },
         {
           "date": "2026-08-10",
-          "new_citations": 12,
-          "total": 3410,
+          "new_citations": 13,
+          "total": 3660,
           "h": 13
         },
         {
           "date": "2026-08-11",
           "new_citations": 8,
-          "total": 3418,
+          "total": 3668,
           "h": 13
         },
         {
           "date": "2026-08-12",
           "new_citations": 4,
-          "total": 3422,
+          "total": 3672,
           "h": 13
         },
         {
           "date": "2026-08-13",
-          "new_citations": 6,
-          "total": 3428,
+          "new_citations": 7,
+          "total": 3679,
           "h": 13
         },
         {
           "date": "2026-08-14",
           "new_citations": 2,
-          "total": 3430,
+          "total": 3681,
           "h": 13
         },
         {
           "date": "2026-08-15",
-          "new_citations": 1,
-          "total": 3431,
+          "new_citations": 2,
+          "total": 3683,
           "h": 13
         },
         {
           "date": "2026-08-16",
           "new_citations": 2,
-          "total": 3433,
+          "total": 3685,
           "h": 13
         },
         {
           "date": "2026-08-17",
           "new_citations": 6,
-          "total": 3439,
+          "total": 3691,
           "h": 13
         },
         {
           "date": "2026-08-18",
           "new_citations": 6,
-          "total": 3445,
+          "total": 3697,
           "h": 13
         },
         {
           "date": "2026-08-19",
-          "new_citations": 8,
-          "total": 3453,
+          "new_citations": 9,
+          "total": 3706,
           "h": 13
         },
         {
           "date": "2026-08-20",
           "new_citations": 11,
-          "total": 3464,
+          "total": 3717,
           "h": 13
         },
         {
           "date": "2026-08-21",
           "new_citations": 3,
-          "total": 3467,
+          "total": 3720,
           "h": 13
         },
         {
           "date": "2026-08-22",
           "new_citations": 2,
-          "total": 3469,
+          "total": 3722,
           "h": 13
         },
         {
           "date": "2026-08-23",
           "new_citations": 1,
-          "total": 3470,
+          "total": 3723,
           "h": 13
         },
         {
           "date": "2026-08-24",
           "new_citations": 6,
-          "total": 3476,
+          "total": 3729,
           "h": 13
         },
         {
           "date": "2026-08-25",
           "new_citations": 9,
-          "total": 3485,
+          "total": 3738,
           "h": 13
         },
         {
           "date": "2026-08-26",
           "new_citations": 4,
-          "total": 3489,
+          "total": 3742,
           "h": 13
         },
         {
           "date": "2026-08-27",
-          "new_citations": 6,
-          "total": 3495,
+          "new_citations": 7,
+          "total": 3749,
           "h": 13
         },
         {
           "date": "2026-08-28",
           "new_citations": 11,
-          "total": 3506,
+          "total": 3760,
           "h": 13
         },
         {
           "date": "2026-08-29",
           "new_citations": 7,
-          "total": 3513,
+          "total": 3767,
           "h": 13
         },
         {
           "date": "2026-08-30",
           "new_citations": 4,
-          "total": 3517,
+          "total": 3771,
           "h": 13
         },
         {
           "date": "2026-08-31",
           "new_citations": 9,
-          "total": 3526,
+          "total": 3780,
           "h": 13
         },
         {
           "date": "2026-09-01",
-          "new_citations": 8,
-          "total": 3534,
+          "new_citations": 12,
+          "total": 3792,
           "h": 13
         },
         {
           "date": "2026-09-02",
-          "new_citations": 8,
-          "total": 3542,
+          "new_citations": 9,
+          "total": 3801,
           "h": 14
         },
         {
           "date": "2026-09-03",
-          "new_citations": 3,
-          "total": 3545,
+          "new_citations": 5,
+          "total": 3806,
           "h": 14
         },
         {
           "date": "2026-09-04",
           "new_citations": 5,
-          "total": 3550,
+          "total": 3811,
           "h": 14
         },
         {
           "date": "2026-09-05",
           "new_citations": 4,
-          "total": 3554,
+          "total": 3815,
           "h": 14
         },
         {
           "date": "2026-09-06",
-          "new_citations": 2,
-          "total": 3556,
+          "new_citations": 3,
+          "total": 3818,
           "h": 14
         },
         {
           "date": "2026-09-07",
           "new_citations": 6,
-          "total": 3562,
+          "total": 3824,
           "h": 14
         },
         {
           "date": "2026-09-08",
           "new_citations": 10,
-          "total": 3572,
+          "total": 3834,
           "h": 14
         },
         {
           "date": "2026-09-09",
           "new_citations": 5,
-          "total": 3577,
+          "total": 3839,
           "h": 14
         },
         {
           "date": "2026-09-10",
           "new_citations": 5,
-          "total": 3582,
+          "total": 3844,
           "h": 14
         },
         {
           "date": "2026-09-11",
-          "new_citations": 4,
-          "total": 3586,
+          "new_citations": 8,
+          "total": 3852,
           "h": 14
         },
         {
           "date": "2026-09-12",
-          "new_citations": 2,
-          "total": 3588,
+          "new_citations": 5,
+          "total": 3857,
           "h": 14
         },
         {
           "date": "2026-09-13",
           "new_citations": 0,
-          "total": 3588,
+          "total": 3857,
           "h": 14
         },
         {
           "date": "2026-09-14",
-          "new_citations": 5,
-          "total": 3593,
+          "new_citations": 6,
+          "total": 3863,
           "h": 14
         },
         {
           "date": "2026-09-15",
           "new_citations": 5,
-          "total": 3598,
+          "total": 3868,
           "h": 14
         },
         {
           "date": "2026-09-16",
-          "new_citations": 9,
-          "total": 3607,
+          "new_citations": 11,
+          "total": 3879,
           "h": 14
         },
         {
           "date": "2026-09-17",
-          "new_citations": 8,
-          "total": 3615,
+          "new_citations": 10,
+          "total": 3889,
           "h": 14
         },
         {
           "date": "2026-09-18",
           "new_citations": 4,
-          "total": 3619,
+          "total": 3893,
           "h": 14
         },
         {
           "date": "2026-09-19",
-          "new_citations": 0,
-          "total": 3619,
+          "new_citations": 1,
+          "total": 3894,
           "h": 14
         },
         {
           "date": "2026-09-20",
           "new_citations": 3,
-          "total": 3622,
+          "total": 3897,
           "h": 14
         },
         {
           "date": "2026-09-21",
           "new_citations": 7,
-          "total": 3629,
+          "total": 3904,
           "h": 14
         },
         {
           "date": "2026-09-22",
-          "new_citations": 5,
-          "total": 3634,
+          "new_citations": 7,
+          "total": 3911,
           "h": 14
         },
         {
           "date": "2026-09-23",
           "new_citations": 7,
-          "total": 3641,
+          "total": 3918,
           "h": 14
         },
         {
           "date": "2026-09-24",
           "new_citations": 8,
-          "total": 3649,
+          "total": 3926,
           "h": 14
         },
         {
           "date": "2026-09-25",
-          "new_citations": 15,
-          "total": 3664,
+          "new_citations": 16,
+          "total": 3942,
           "h": 14
         },
         {
           "date": "2026-09-26",
           "new_citations": 4,
-          "total": 3668,
+          "total": 3946,
           "h": 14
         },
         {
           "date": "2026-09-27",
           "new_citations": 15,
-          "total": 3683,
+          "total": 3961,
           "h": 14
         },
         {
           "date": "2026-09-28",
-          "new_citations": 19,
-          "total": 3702,
+          "new_citations": 21,
+          "total": 3982,
           "h": 14
         },
         {
           "date": "2026-09-29",
-          "new_citations": 18,
-          "total": 3720,
+          "new_citations": 19,
+          "total": 4001,
           "h": 14
         },
         {
           "date": "2026-09-30",
           "new_citations": 16,
-          "total": 3736,
+          "total": 4017,
           "h": 14
         },
         {
           "date": "2026-10-01",
           "new_citations": 13,
-          "total": 3749,
+          "total": 4030,
           "h": 14
         },
         {
           "date": "2026-10-02",
           "new_citations": 9,
-          "total": 3758,
+          "total": 4039,
           "h": 14
         },
         {
           "date": "2026-10-03",
           "new_citations": 1,
-          "total": 3759,
+          "total": 4040,
           "h": 14
         },
         {
           "date": "2026-10-04",
           "new_citations": 6,
-          "total": 3765,
+          "total": 4046,
           "h": 14
         },
         {
           "date": "2026-10-05",
           "new_citations": 9,
-          "total": 3774,
+          "total": 4055,
           "h": 14
         },
         {
           "date": "2026-10-06",
-          "new_citations": 5,
-          "total": 3779,
+          "new_citations": 6,
+          "total": 4061,
           "h": 14
         },
         {
           "date": "2026-10-07",
           "new_citations": 8,
-          "total": 3787,
+          "total": 4069,
           "h": 14
         },
         {
           "date": "2026-10-08",
           "new_citations": 11,
-          "total": 3798,
+          "total": 4080,
           "h": 14
         },
         {
           "date": "2026-10-09",
           "new_citations": 14,
-          "total": 3812,
+          "total": 4094,
           "h": 14
         },
         {
           "date": "2026-10-10",
           "new_citations": 6,
-          "total": 3818,
+          "total": 4100,
           "h": 14
         },
         {
           "date": "2026-10-11",
           "new_citations": 6,
-          "total": 3824,
+          "total": 4106,
           "h": 14
         },
         {
           "date": "2026-10-12",
           "new_citations": 8,
-          "total": 3832,
+          "total": 4114,
           "h": 14
         },
         {
           "date": "2026-10-13",
-          "new_citations": 5,
-          "total": 3837,
+          "new_citations": 6,
+          "total": 4120,
           "h": 14
         },
         {
           "date": "2026-10-14",
-          "new_citations": 15,
-          "total": 3852,
+          "new_citations": 18,
+          "total": 4138,
           "h": 14
         },
         {
           "date": "2026-10-15",
           "new_citations": 20,
-          "total": 3872,
+          "total": 4158,
           "h": 14
         },
         {
           "date": "2026-10-16",
           "new_citations": 9,
-          "total": 3881,
+          "total": 4167,
           "h": 14
         },
         {
           "date": "2026-10-17",
           "new_citations": 6,
-          "total": 3887,
+          "total": 4173,
           "h": 14
         },
         {
           "date": "2026-10-18",
           "new_citations": 8,
-          "total": 3895,
+          "total": 4181,
           "h": 14
         },
         {
           "date": "2026-10-19",
-          "new_citations": 12,
-          "total": 3907,
+          "new_citations": 14,
+          "total": 4195,
           "h": 14
         },
         {
           "date": "2026-10-20",
-          "new_citations": 8,
-          "total": 3915,
+          "new_citations": 14,
+          "total": 4209,
           "h": 14
         },
         {
           "date": "2026-10-21",
           "new_citations": 8,
-          "total": 3923,
+          "total": 4217,
           "h": 14
         },
         {
           "date": "2026-10-22",
           "new_citations": 5,
-          "total": 3928,
+          "total": 4222,
           "h": 14
         },
         {
           "date": "2026-10-23",
-          "new_citations": 3,
-          "total": 3931,
+          "new_citations": 4,
+          "total": 4226,
           "h": 14
         },
         {
           "date": "2026-10-24",
           "new_citations": 41,
-          "total": 3972,
+          "total": 4267,
           "h": 14
         },
         {
           "date": "2026-10-25",
-          "new_citations": 4,
-          "total": 3976,
+          "new_citations": 5,
+          "total": 4272,
           "h": 14
         },
         {
           "date": "2026-10-26",
           "new_citations": 9,
-          "total": 3985,
+          "total": 4281,
           "h": 14
         },
         {
           "date": "2026-10-27",
           "new_citations": 7,
-          "total": 3992,
+          "total": 4288,
           "h": 14
         },
         {
           "date": "2026-10-28",
           "new_citations": 6,
-          "total": 3998,
+          "total": 4294,
           "h": 14
         },
         {
           "date": "2026-10-29",
-          "new_citations": 5,
-          "total": 4003,
+          "new_citations": 7,
+          "total": 4301,
           "h": 14
         },
         {
           "date": "2026-10-30",
-          "new_citations": 8,
-          "total": 4011,
+          "new_citations": 9,
+          "total": 4310,
           "h": 14
         },
         {
           "date": "2026-10-31",
           "new_citations": 3,
-          "total": 4014,
+          "total": 4313,
           "h": 14
         },
         {
           "date": "2026-11-01",
           "new_citations": 10,
-          "total": 4024,
+          "total": 4323,
           "h": 14
         },
         {
           "date": "2026-11-02",
           "new_citations": 6,
-          "total": 4030,
+          "total": 4329,
           "h": 14
         },
         {
           "date": "2026-11-03",
-          "new_citations": 5,
-          "total": 4035,
+          "new_citations": 6,
+          "total": 4335,
           "h": 14
         },
         {
           "date": "2026-11-04",
-          "new_citations": 15,
-          "total": 4050,
+          "new_citations": 16,
+          "total": 4351,
           "h": 14
         },
         {
           "date": "2026-11-05",
           "new_citations": 10,
-          "total": 4060,
+          "total": 4361,
           "h": 14
         },
         {
           "date": "2026-11-06",
           "new_citations": 9,
-          "total": 4069,
+          "total": 4370,
           "h": 14
         },
         {
           "date": "2026-11-07",
           "new_citations": 2,
-          "total": 4071,
+          "total": 4372,
           "h": 14
         },
         {
           "date": "2026-11-08",
           "new_citations": 2,
-          "total": 4073,
+          "total": 4374,
           "h": 14
         },
         {
           "date": "2026-11-09",
           "new_citations": 10,
-          "total": 4083,
+          "total": 4384,
           "h": 14
         },
         {
           "date": "2026-11-10",
           "new_citations": 3,
-          "total": 4086,
+          "total": 4387,
           "h": 14
         },
         {
           "date": "2026-11-11",
-          "new_citations": 1,
-          "total": 4087,
+          "new_citations": 3,
+          "total": 4390,
           "h": 14
         },
         {
           "date": "2026-11-12",
-          "new_citations": 2,
-          "total": 4089,
+          "new_citations": 4,
+          "total": 4394,
           "h": 14
         },
         {
           "date": "2026-11-13",
           "new_citations": 1,
-          "total": 4090,
+          "total": 4395,
           "h": 14
         },
         {
           "date": "2026-11-14",
-          "new_citations": 6,
-          "total": 4096,
+          "new_citations": 9,
+          "total": 4404,
           "h": 14
         },
         {
           "date": "2026-11-15",
           "new_citations": 1,
-          "total": 4097,
+          "total": 4405,
           "h": 14
         },
         {
           "date": "2026-11-16",
           "new_citations": 9,
-          "total": 4106,
+          "total": 4414,
           "h": 14
         },
         {
           "date": "2026-11-17",
-          "new_citations": 4,
-          "total": 4110,
+          "new_citations": 5,
+          "total": 4419,
           "h": 14
         },
         {
           "date": "2026-11-18",
-          "new_citations": 7,
-          "total": 4117,
+          "new_citations": 8,
+          "total": 4427,
           "h": 14
         },
         {
           "date": "2026-11-19",
-          "new_citations": 7,
-          "total": 4124,
+          "new_citations": 9,
+          "total": 4436,
           "h": 14
         },
         {
           "date": "2026-11-20",
-          "new_citations": 4,
-          "total": 4128,
+          "new_citations": 5,
+          "total": 4441,
           "h": 14
         },
         {
           "date": "2026-11-21",
           "new_citations": 0,
-          "total": 4128,
+          "total": 4441,
           "h": 14
         },
         {
           "date": "2026-11-22",
           "new_citations": 6,
-          "total": 4134,
+          "total": 4447,
           "h": 14
         },
         {
           "date": "2026-11-23",
-          "new_citations": 4,
-          "total": 4138,
+          "new_citations": 5,
+          "total": 4452,
           "h": 14
         },
         {
           "date": "2026-11-24",
-          "new_citations": 7,
-          "total": 4145,
+          "new_citations": 9,
+          "total": 4461,
           "h": 14
         },
         {
           "date": "2026-11-25",
-          "new_citations": 12,
-          "total": 4157,
+          "new_citations": 16,
+          "total": 4477,
           "h": 14
         },
         {
           "date": "2026-11-26",
-          "new_citations": 2,
-          "total": 4159,
+          "new_citations": 10,
+          "total": 4487,
           "h": 14
         },
         {
           "date": "2026-11-27",
-          "new_citations": 3,
-          "total": 4162,
+          "new_citations": 14,
+          "total": 4501,
           "h": 14
         },
         {
           "date": "2026-11-28",
-          "new_citations": 2,
-          "total": 4164,
+          "new_citations": 8,
+          "total": 4509,
           "h": 14
         },
         {
           "date": "2026-11-29",
           "new_citations": 3,
-          "total": 4167,
+          "total": 4512,
           "h": 14
         }
       ],
-      "excluded": 515,
+      "excluded": 170,
       "csv": "/data/scholar/publication-estimated-daily.csv"
     }
   },
