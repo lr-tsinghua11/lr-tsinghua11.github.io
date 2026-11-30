@@ -1,0 +1,1037 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/profile/apple-touch-icon.png">
+  <link rel="icon" href="/img/profile/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="鲁睿 Rui Lu">
+  <meta name="keywords" content="鲁睿,Rui Lu,KEG,GLM,Deep Search,Agentic RL,多智能体">
+  <meta name="description" content="初等数论第 3 次作业的题目与解答。作业日期：2022-03-08。">
+  <meta name="robots" content="max-image-preview:large">
+  
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="初等数论 · 第 3 次作业 | 鲁睿 Rui Lu">
+    <meta property="og:description" content="初等数论第 3 次作业的题目与解答。作业日期：2022-03-08。">
+    <meta property="og:url" content="https://learningrate1.com/notes/elementary-number-theory/3/">
+    <meta property="og:site_name" content="鲁睿 Rui Lu · Learning_rate">
+    <meta property="og:locale" content="zh_CN">
+    
+      <meta property="og:image" content="https://learningrate1.com/img/social/4f45b89db088083cd7ab.png">
+      <meta property="og:image:alt" content="初等数论 · 第 3 次作业">
+      
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+      
+      <meta property="og:image:type" content="image/png">
+    
+    <meta property="article:published_time" content="2022-06-17T13:35:42.000Z">
+    <meta property="article:modified_time" content="2022-06-17T13:35:42.000Z">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:creator" content="@lru43402768">
+    <meta name="twitter:title" content="初等数论 · 第 3 次作业 | 鲁睿 Rui Lu">
+    <meta name="twitter:description" content="初等数论第 3 次作业的题目与解答。作业日期：2022-03-08。">
+    
+      <meta name="twitter:image" content="https://learningrate1.com/img/social/4f45b89db088083cd7ab.png">
+      <meta name="twitter:image:alt" content="初等数论 · 第 3 次作业">
+    
+  
+  
+  <link rel="canonical" href="https://learningrate1.com/notes/elementary-number-theory/3/">
+  <link rel="alternate" type="application/atom+xml" title="鲁睿 Rui Lu · Learning_rate" href="/atom.xml">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://learningrate1.com/#rui-lu","name":"Rui Lu","alternateName":["鲁睿","Learning_rate"],"url":"https://learningrate1.com/","image":"https://learningrate1.com/img/profile/avatar.webp","email":"lu-r21@mails.tsinghua.edu.cn","sameAs":["https://scholar.google.com/citations?user=-MGuqDcAAAAJ","https://github.com/lr-tsinghua11","https://twitter.com/lru43402768","https://www.zhihu.com/people/er-ji-yi-4"],"jobTitle":"Ph.D. student in Computer Science","affiliation":[{"@type":"CollegeOrUniversity","name":"Tsinghua University","url":"https://www.tsinghua.edu.cn/"},{"@type":"Organization","name":"Knowledge Engineering Group (KEG), Tsinghua University","url":"https://keg.cs.tsinghua.edu.cn/"}],"alumniOf":{"@type":"CollegeOrUniversity","name":"Tsinghua University"},"hasCredential":{"@type":"EducationalOccupationalCredential","name":"Bachelor of Science in Mathematics and Physics; Bachelor of Engineering in Software Engineering","credentialCategory":"Bachelor's degree","recognizedBy":{"@type":"CollegeOrUniversity","name":"Tsinghua University"}},"knowsAbout":["Deep Search","Multi-turn agentic reinforcement learning","Multi-agent collaboration","Terminal agents","AI for Science"],"description":"我是清华大学计算机系 KEG 实验室的直博二年级学生，自 2023 年起在智谱从事大模型训练工作。作为 GLM-4.5 / GLM-5 的核心贡献者，我负责优化基座模型的深度搜索（Deep Search）能力。我主要研究多轮强化学习与多智能体协作（Multi-turn Agentic RL & Multi-Agent Collaboration），近期在研究终端智能体（Terminal Agent），对大模型在科学研究中的应用（AI for Science）也很感兴趣。欢迎添加微信（微信号：learning_rate）和我交流！"},{"@type":"WebSite","@id":"https://learningrate1.com/#website","url":"https://learningrate1.com/","name":"鲁睿 Rui Lu · Learning_rate","alternateName":"Learning_rate","inLanguage":["zh-CN","en"],"author":{"@id":"https://learningrate1.com/#rui-lu"}},{"@type":"BreadcrumbList","@id":"https://learningrate1.com/notes/elementary-number-theory/3/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"个人简介","item":"https://learningrate1.com/"},{"@type":"ListItem","position":2,"name":"文章","item":"https://learningrate1.com/notes/"},{"@type":"ListItem","position":3,"name":"数理基础","item":"https://learningrate1.com/notes/#mathematics"},{"@type":"ListItem","position":4,"name":"初等数论作业目录","item":"https://learningrate1.com/2022/06/17/%E6%95%B0%E7%90%86%E5%9F%BA%E7%A1%80/%E5%88%9D%E7%AD%89%E6%95%B0%E8%AE%BA%E4%BD%9C%E4%B8%9A%E5%90%88%E9%9B%86%EF%BC%881-15%EF%BC%89/"}]},{"@type":"BlogPosting","@id":"https://learningrate1.com/notes/elementary-number-theory/3/#article","url":"https://learningrate1.com/notes/elementary-number-theory/3/","mainEntityOfPage":{"@id":"https://learningrate1.com/notes/elementary-number-theory/3/#page"},"headline":"初等数论 · 第 3 次作业","description":"初等数论第 3 次作业的题目与解答。作业日期：2022-03-08。","image":"https://learningrate1.com/img/social/4f45b89db088083cd7ab.png","inLanguage":"zh-CN","author":{"@id":"https://learningrate1.com/#rui-lu"},"articleSection":"数理基础","datePublished":"2022-06-17T13:35:42.000Z","dateModified":"2022-06-17T13:35:42.000Z","isPartOf":{"@id":"https://learningrate1.com/#website"}},{"@type":"WebPage","@id":"https://learningrate1.com/notes/elementary-number-theory/3/#page","url":"https://learningrate1.com/notes/elementary-number-theory/3/","name":"初等数论 · 第 3 次作业 | 鲁睿 Rui Lu","description":"初等数论第 3 次作业的题目与解答。作业日期：2022-03-08。","inLanguage":"zh-CN","dateModified":"2022-06-17T13:35:42.000Z","isPartOf":{"@id":"https://learningrate1.com/#website"},"breadcrumb":{"@id":"https://learningrate1.com/notes/elementary-number-theory/3/#breadcrumb"},"mainEntity":{"@id":"https://learningrate1.com/notes/elementary-number-theory/3/#article"}}]}</script>
+  <title>初等数论 · 第 3 次作业 | 鲁睿 Rui Lu</title>
+
+  <link  rel="stylesheet" href="/lib/bootstrap/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="/lib/github-markdown-css/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="/lib/hint/hint.min.css" />
+
+  <link  rel="stylesheet" href="/lib/fancybox/jquery.fancybox.min.css" />
+
+  <link  rel="stylesheet" href="/lib/katex/katex.min.css" />
+
+
+
+<!-- Keep Fluid's icon classes, with the original fonts served locally. -->
+
+<link rel="stylesheet" href="/lib/iconfont/core.css">
+
+
+
+<link rel="stylesheet" href="/lib/iconfont/extra.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+  <link  rel="stylesheet" href="/css/site.9fa3266143a8.css" />
+  
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    var CONFIG = {"hostname":"learningrate1.com","root":"/","version":"1.8.14","typing":{"enable":false,"typeSpeed":80,"cursorChar":".","loop":true,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":2,"color":"#718dcc","options":{"showSpinner":false,"trickleSpeed":180,"minimum":0.08}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":true,"offset_factor":2},"web_analytics":{"enable":true,"baidu":"2d5b78dfbf046ab610d306e42da0ed37","google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml"};
+  </script>
+  
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+
+  
+<meta name="generator" content="Hexo 5.4.1"></head>
+
+
+<body class="academic-site reading-site" data-topic="mathematics">
+  <a class="skip-to-content" href="#main-content"><span data-edit-field="interface:skip.zh">跳转到正文</span></a>
+  
+
+  <header>
+    
+
+
+<div class="academic-header">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Learning_rate</strong>
+    </a>
+
+    <a class="mobile-language d-lg-none" data-language-switch href="/en/notes/" lang="en" aria-label="Switch to English">EN</a>
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="导航菜单">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/">
+                
+                <span data-edit-field="interface:profile.zh">个人简介</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/notes/" aria-current="location">
+                
+                <span data-edit-field="interface:notes.zh">文章</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/links/">
+                
+                <span data-edit-field="interface:friends.zh">友链</span>
+              </a>
+            </li>
+          
+        
+        <li class="nav-item language-item"><a class="nav-link language-switch" data-language-switch href="/en/notes/" lang="en" hreflang="en" aria-label="Switch to English"><span class="language-mark" aria-hidden="true">文</span>EN</a></li>
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" role="button" data-toggle="modal" data-target="#modalSearch" aria-label="搜索">
+              &nbsp;<i class="iconfont icon-search"></i>&nbsp;
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">&nbsp;<i
+                class="iconfont icon-dark" id="color-toggle-icon"></i>&nbsp;</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+</div>
+
+
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    
+      
+
+<header class="reading-masthead" data-topic="mathematics">
+  <nav class="reading-breadcrumbs" aria-label="文章位置">
+    <ol><li><a href="/">个人简介</a></li><li><a href="/notes/">文章</a></li><li><a href="/notes/#mathematics">数理基础</a></li><li><a href="/2022/06/17/%E6%95%B0%E7%90%86%E5%9F%BA%E7%A1%80/%E5%88%9D%E7%AD%89%E6%95%B0%E8%AE%BA%E4%BD%9C%E4%B8%9A%E5%90%88%E9%9B%86%EF%BC%881-15%EF%BC%89/">初等数论作业目录</a></li></ol>
+  </nav>
+  <h1 id="初等数论第三次作业2022.3.8">初等数论 · 第 3 次作业</h1>
+  
+  <p>作业日期 <time datetime="2022-03-08">2022.03.08</time><span aria-hidden="true"> · </span><a class="reading-author" href="/" rel="author">鲁睿 Rui Lu</a></p>
+  
+</header>
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto assignment-post">
+            <nav class="assignment-navigation" aria-label="作业切换">
+  
+    <a class="assignment-previous" href="/notes/elementary-number-theory/2/" rel="prev"><span>← 上一次</span><strong>第 2 次作业</strong></a>
+  
+  <a class="assignment-directory-link" href="/2022/06/17/%E6%95%B0%E7%90%86%E5%9F%BA%E7%A1%80/%E5%88%9D%E7%AD%89%E6%95%B0%E8%AE%BA%E4%BD%9C%E4%B8%9A%E5%90%88%E9%9B%86%EF%BC%881-15%EF%BC%89/"><strong>作业目录</strong><span>3 / 15</span></a>
+  
+    <a class="assignment-next" href="/notes/elementary-number-theory/4/" rel="next"><span>下一次 →</span><strong>第 4 次作业</strong></a>
+  
+</nav>
+
+            <div class="markdown-body">
+              
+              
+<h2 id="习题1.2.1-1">习题1.2.1</h2>
+<p>设 <span class="math inline">\(m\)</span> 为正整数, <span
+class="math inline">\((a, m)=1\)</span>. 我们用 <span
+class="math inline">\(a^{-1}\)</span> 表示同余方程 <span
+class="math inline">\(a x \equiv 1\)</span> <span
+class="math inline">\((\bmod m)\)</span> 的任何一个整数解 (即</p>
+<p><span class="math inline">\(\left.a^{-1} \in \mathbf{Z}, a a^{-1}
+\equiv 1(\bmod m)\right)\)</span>. 证明：</p>
+<ol type="1">
+<li><p>若 <span class="math inline">\((a, m)=(b, m)=1\)</span>, 则 <span
+class="math inline">\(a \equiv b(\bmod m)\)</span> $$ <span
+class="math inline">\(a^{-1} \equiv\)</span> <span
+class="math inline">\(b^{-1}(\bmod m)\)</span>；</p></li>
+<li><p>若 <span class="math inline">\(\{r_{1}, r_{2}, \cdots,
+r_{\varphi(m)}\}\)</span> 是模 <span class="math inline">\(m\)</span>
+的缩系, 则 <span class="math inline">\(\{r_{1}^{-1}, r_{2}^{-1}, \cdots,
+r_{\varphi(m)}^{-1}\}\)</span> 也是模 <span
+class="math inline">\(m\)</span> 的缩系。</p></li>
+</ol>
+<hr />
+<p>证明：<span class="math inline">\((1)\)</span> 若 <span
+class="math inline">\(a\equiv b(\mbox{mod}\  m)\)</span>，即 <span
+class="math inline">\(a-b=k_1m,k_1\in Z\)</span>，令 <span
+class="math inline">\(a^{-1}\)</span> 与 <span
+class="math inline">\(b^{-1}\)</span> 中最小的正整数为</p>
+<p><span class="math inline">\(a_{-},b_{-}\)</span>，对上式乘以 <span
+class="math inline">\(a_{-},b_{-}\)</span> 得 <span
+class="math inline">\(aa_{-}b_{-}-a_{-}(bb_{-})=k_1ma_{-}b_{-}\)</span>，两边对
+<span class="math inline">\(m\)</span> 求同余有</p>
+<p><span class="math inline">\(a_{-}\equiv b_{-}(\mbox{mod}\
+m)\)</span>，而 <span
+class="math inline">\(\overline{a^{-1}}=a_{-}+km,k\in
+Z,\overline{b^{-1}}=b_{-}+km,k\in Z\)</span></p>
+<p>则 <span class="math inline">\(a\equiv
+b(\mbox{mod}\  m)\Longrightarrow a^{-1}\equiv
+b^{-1}(\mbox{mod}\  m)\)</span>，由对称性（<span
+class="math inline">\((a^{-1})^{-1}=a\)</span>），两者等价</p>
+<p><span class="math inline">\((2)\)</span> 由 <span
+class="math inline">\(r_{i}r_{i}^{-1}\equiv 1(\mbox{mod}\
+m)\)</span>，若 <span class="math inline">\((r_{i}^{-1},m)\geq
+2\)</span>，则 <span class="math inline">\((r_{i}r_{i}^{-1},m)\geq
+2\)</span>，与 <span class="math inline">\(r_{i}r_{i}^{-1}\equiv
+1(\mbox{mod}\ m)\)</span></p>
+<p>矛盾，从而所有的 <span class="math inline">\(r_{i}^{-1}\)</span> 与
+<span class="math inline">\(m\)</span> 互素；又若
+$ ij,r_{i}<sup>{-1}=r_{j}</sup>{-1} $，由 <span
+class="math inline">\((1)\)</span> 得 <span
+class="math inline">\(r_{i}=r_{j}\)</span> ，矛盾</p>
+<p>而 <span class="math inline">\(m\)</span> 的缩系有 <span
+class="math inline">\(\varphi(m)\)</span> 个，从而 <span
+class="math inline">\(\{r_{1}^{-1},\cdots ,r_{\varphi
+(m)}^{-1}\}\)</span> 也为缩系</p>
+<h2 id="习题1.2.2-1">习题1.2.2</h2>
+<p>设正整数 <span class="math inline">\(n\)</span> 的十进制表示为</p>
+<p><span class="math display">\[n=a_{0}+a_{1} \cdot 10+a_{2} \cdot
+10^{2}+\cdots+a_{k} \cdot 10^{k},\]</span></p>
+<p>证明: <span class="math inline">\(\left\{\begin{array}{l}n \equiv
+a_{0}+a_{1}+\cdots+a_{k}(\bmod 9), \\ n \equiv
+a_{0}-a_{1}+a_{2}-\cdots+(-1)^{k} a_{k}(\bmod 11)
+.\end{array}\right.\)</span> 用这些结果来计算 <span
+class="math inline">\(12345 \times 6789\)</span> 被 <span
+class="math inline">\(9\)</span> 和</p>
+<p>被 <span class="math inline">\(11\)</span> 除所得的余数。</p>
+<hr />
+<p>证明：由 <span class="math inline">\(u=\displaystyle
+\sum_{i=0}^ka_i10^{i}\)</span>，且 <span
+class="math inline">\(10^{i}\equiv(9+1)^{i}\equiv1+9^{i}\equiv1(\mbox{mod}\
+m)\)</span></p>
+<p><span class="math inline">\(10^{i}\equiv
+(11-1)^{i}\equiv(-1)^{i}+11^{i}\equiv (-1)^{i}(\mbox{mod}\
+m)\)</span>，代入则得到</p>
+<p><span class="math display">\[\left\{\begin{array}{l}n \equiv
+\displaystyle \sum_{i=0}^ka_i(\bmod 9), \\ n \equiv \displaystyle
+\sum_{i=0}^k(-1)^{i}a_i(\bmod 11) .\end{array}\right.\]</span> 代入计算
+<span class="math inline">\(12345\times 6789\equiv 15\times 30\equiv
+0(\mbox{mod}\ 9)\)</span>，<span class="math inline">\(12345\times
+6789\equiv 3\times2\equiv 6(\mbox{mod}\ 11)\)</span></p>
+<h2 id="习题1.2.6-1">习题1.2.6</h2>
+<p>证明：当 <span class="math inline">\(n \geqslant 3\)</span> 时, <span
+class="math inline">\(\varphi(n)\)</span> 为偶数。</p>
+<hr />
+<p>证明：<strong>①</strong> 若 <span class="math inline">\(n\)</span>
+有奇素数因子，则 <span class="math inline">\(\varphi(n)=\displaystyle
+\prod_{i}(p_{i}^{\alpha_{i}}-p_{i}^{\alpha _{i}-1})\)</span>
+中对奇素数因子 <span
+class="math inline">\((p_{i}^{\alpha_{i}}-p_{i}^{\alpha
+_{i}-1})\)</span></p>
+<p>总为偶数，从而此时 $(n)( 2) $</p>
+<p><strong>②</strong> 若 <span class="math inline">\(n\)</span>
+没有奇素数因子，由于 <span class="math inline">\(n\geq 3\)</span>，则
+<span class="math inline">\(n=2^{k},k\geq 2\)</span>，此时 <span
+class="math inline">\(\varphi(n)=2^{k-1}\)</span> 也为偶数</p>
+<p>从而 <span class="math inline">\(\forall\ n\geq 3\)</span>，<span
+class="math inline">\(\varphi(n)\)</span> 为偶数</p>
+<h2 id="习题1.2.7">习题1.2.7</h2>
+<p>设 <span class="math inline">\(m\)</span> 和 <span
+class="math inline">\(n\)</span> 是正整数，<span
+class="math inline">\(m=n t(t \in \mathbf{Z})\)</span>. 证明: 模 <span
+class="math inline">\(n\)</span> 的每个同余类都是模 <span
+class="math inline">\(m\)</span> 的 <span
+class="math inline">\(t\)</span> 个同余类之并。</p>
+<hr />
+<p>证明：对 <span class="math inline">\(m\)</span> 中特定 <span
+class="math inline">\(\overline{a}\)</span> ，取 <span
+class="math inline">\(\overline{a},\overline{a}+\overline{n},\cdots
+,\overline{a}+(t-1)\overline{n}\)</span> 共 <span
+class="math inline">\(t\)</span> 个同余类，这些元素均模 <span
+class="math inline">\(n\)</span> 余数为 <span
+class="math inline">\(a\)</span> 模</p>
+<p><span class="math inline">\(n\)</span>，而 <span
+class="math inline">\(\overline{a}\)</span> 取遍 <span
+class="math inline">\(0,1,\cdots,n-1\)</span>，得到模 <span
+class="math inline">\(n\)</span> 的每个同余类。</p>
+<h2 id="习题1.2.10-1">习题1.2.10</h2>
+<p>设 <span class="math inline">\(a, m \in \mathbf{Z}, m \geqslant 2,(a,
+m)=1\)</span>. 计算 <span class="math inline">\(\displaystyle
+\sum_{x=0}^{m-1}\left[\frac{a x}{m}\right]\)</span>.</p>
+<hr />
+<p>解：由于 <span class="math inline">\(\{ax\big |x=0,1,\cdots
+,m-1\}\)</span> 为 <span class="math inline">\(m\)</span> 的完系，则拆开
+<span class="math inline">\(\displaystyle \left[\frac{a
+x}{m}\right]=\dfrac{ax}{m}-\{\dfrac{ax}{m}\}\)</span>，则 <span
+class="math display">\[\begin{gathered}
+\displaystyle \sum_{x=0}^{m-1}\left[\frac{a
+x}{m}\right]=\dfrac{a}{m}\sum_{x=0}^{m-1}x-\dfrac{1}{m}(0+1+\cdots
++(m-1))=\dfrac{a}{m}\cdot\dfrac{m(m-1)}{2}-\dfrac{m(m-1)}{2m}\\=\dfrac{a(m-1)}{2}-\dfrac{m-1}{2}=\dfrac{(a-1)(m-1)}{2}
+\end{gathered}\]</span></p>
+<blockquote>
+<p>更一般地，对 <span class="math inline">\(\forall \ a,m\in
+\mathbf{Z}\)</span>，都有 <span class="math inline">\(\displaystyle
+\sum_{x=0}^{m-1}\left[\frac{a
+x}{m}\right]=\dfrac{am-a-m+(a,m)}{2}\)</span></p>
+</blockquote>
+<h2 id="习题2.2.1">习题2.2.1</h2>
+<p>设 <span class="math inline">\(\alpha\)</span> 是环 <span
+class="math inline">\(Z_{m}\)</span> 中非零元素。若存在 <span
+class="math inline">\(Z_{m}\)</span> 中非零元素 <span
+class="math inline">\(\beta(\neq \overline{0})\)</span>, 使得 <span
+class="math inline">\(\alpha \beta=\overline{0}\)</span>, 称 <span
+class="math inline">\(\alpha\)</span> 是零因子，证明：</p>
+<p><span class="math inline">\((1)\)</span> 非零元素 <span
+class="math inline">\(\alpha\)</span> 是零因子当且仅当 <span
+class="math inline">\(\alpha\)</span> 不可逆. 从而 <span
+class="math inline">\(Z_{m}\)</span> 由彼此不同的三类元素构成：<span
+class="math inline">\(\overline{0}, \varphi(m)\)</span> 个可逆</p>
+<p>元和 <span class="math inline">\(m-\varphi(m)-1\)</span>
+个零因子;</p>
+<p><span class="math inline">\((2)\)</span> <span
+class="math inline">\(Z_{m}\)</span> 中没有零因子当且仅当 <span
+class="math inline">\(m\)</span> 是素数。</p>
+<hr />
+<p>证明：<span class="math inline">\((1)\)</span> 若 <span
+class="math inline">\(\alpha (\neq \overline{0})\)</span>
+是零因子，反证法，若 $$ 可逆，则 <span
+class="math inline">\(\alpha\alpha^{-1}\equiv 1(\mbox{mod}\
+m)\)</span>，两边乘以 <span class="math inline">\(\beta(\neq
+\overline{0})\)</span></p>
+<p>得 <span class="math inline">\(\alpha \beta \alpha^{-1}\equiv
+\beta(\mbox{mod}\ m)\)</span>，左边为 <span
+class="math inline">\(0\)</span>，右边不为 <span
+class="math inline">\(0\)</span>，矛盾，从而 $$ 不可逆；又若 $$
+不可逆，则有</p>
+<p><span class="math inline">\(\forall \ \beta\neq 0,\alpha \beta\neq
+1\)</span>。则考虑 <span class="math inline">\(\{0,\overline{\alpha
+},\overline{2\alpha},\cdots,\overline{(m-1)\alpha}\}\)</span>
+，该集合不为模 <span class="math inline">\(m\)</span>
+的同余类，否则一定能</p>
+<p>找到 <span class="math inline">\(\overline{1}\)</span> 与 $$
+不可逆的条件矛盾，则 <span class="math inline">\(\exists\
+i,j\in[1,m-1],\overline{i\alpha}=\overline{j\alpha}\)</span>，从而取
+<span class="math inline">\(\beta=i-j\)</span>，$$ 为零因子</p>
+<p><span class="math inline">\((2)\)</span> 若 <span
+class="math inline">\(m\)</span> 为素数，<span
+class="math inline">\(\varphi(m)=m-1\)</span>，则有 <span
+class="math inline">\(m-\varphi(m)-1=0\)</span> 个零因子</p>
+<p>若 <span class="math inline">\(m-\varphi(m)-1=0\)</span> 成立，则
+<span class="math inline">\(\varphi(m)=m-1\)</span>，若 <span
+class="math inline">\(m\)</span> 为合数，<span
+class="math inline">\(m=ab\)</span>，则 <span
+class="math inline">\(a\)</span> 和 <span
+class="math inline">\(b\)</span> 为零因子，</p>
+<p><span class="math inline">\(\varphi(m)\leq m-1-2\)</span> 矛盾</p>
+<h2 id="习题2.2.2">习题2.2.2</h2>
+<p><span class="math inline">\((1)\)</span> 对于环 <span
+class="math inline">\(Z_{m}\)</span> 中任何元素 <span
+class="math inline">\(\alpha\)</span>，<span
+class="math inline">\(m\)</span> 个 <span
+class="math inline">\(\alpha\)</span> 相加为 <span
+class="math inline">\(\overline{0}\)</span>.</p>
+<p><span class="math inline">\((2)\)</span> 设 <span
+class="math inline">\(p\)</span> 为素数. 对于域 <span
+class="math inline">\(Z_{p}\)</span> 中非零元素 <span
+class="math inline">\(\alpha\)</span> 和正整数 <span
+class="math inline">\(n\)</span>，证明： <span
+class="math inline">\(n\)</span> 个 <span
+class="math inline">\(\alpha\)</span> 相加为 <span
+class="math inline">\(\overline{0}\)</span> 当且仅当 <span
+class="math inline">\(p \mid n\)</span>。</p>
+<hr />
+<p>证明：<span class="math inline">\((1)\)</span> 由 <span
+class="math inline">\(\alpha_{i}=\alpha_{0}+k_{i}\cdot m\)</span>，这些
+<span class="math inline">\(m\)</span> 个 $$ 之和为 <span
+class="math inline">\(m\alpha_{0}+m\displaystyle
+\sum_{i=1}^{m}k_{i}\)</span>，均模 <span
+class="math inline">\(m\)</span> 余 <span
+class="math inline">\(0\)</span></p>
+<p>而且对于 <span class="math inline">\(\overline{0}\)</span>
+中的所有元素 <span class="math inline">\(Km\)</span>，都能找到 <span
+class="math inline">\(k_{i}\)</span> 使得 <span
+class="math inline">\(\alpha_{0}+\displaystyle
+\sum_{k=1}^{m}k_{i}=K\)</span>，则相加为 <span
+class="math inline">\(\overline{0}\)</span></p>
+<p><span class="math inline">\((2)\)</span> 若 <span
+class="math inline">\(p\mid n\)</span>，有 <span
+class="math inline">\(n\)</span> 个 $$ 相加后模 <span
+class="math inline">\(m\)</span> 为 <span
+class="math inline">\(0\)</span>，则 <span
+class="math inline">\(n\)</span> 个 <span
+class="math inline">\(\alpha\)</span> 相加为 <span
+class="math inline">\(\overline{0}\)</span>；又若 <span
+class="math inline">\(n\)</span> 个 <span
+class="math inline">\(\alpha\)</span> 相加为 <span
+class="math inline">\(\overline{0}\)</span> 时</p>
+<p>令 <span class="math inline">\(\alpha_{i}=\alpha_{0}+k_{i}\cdot
+m\)</span>，相加后模 <span class="math inline">\(m\)</span> 得 <span
+class="math inline">\(n\alpha_{0}\equiv 0(\mbox{mod}\ p)\)</span>，而
+<span class="math inline">\(\alpha_{0}=0,1,\cdots ,p-1\)</span></p>
+<p><span class="math inline">\((\alpha_{0},p)=1\)</span>，则 <span
+class="math inline">\(n\equiv 0(\mbox{mod}\ p)\)</span>，即 <span
+class="math inline">\(p\mid n\)</span></p>
+<h2 id="习题2.2.3">习题2.2.3</h2>
+<p>证明当 <span class="math inline">\(p\)</span> 为奇素数时，<span
+class="math inline">\(2^{p-1} \cdot\left(\left(\dfrac{p-1}{2}\right)
+!\right)^{2} \equiv(-1)^{\frac{p+1}{2}}(\bmod p)\)</span>。</p>
+<hr />
+<p>证明：<span
+class="math inline">\(2^{p-1}(\dfrac{p-1}{2}\cdot\dfrac{p-3}{2}\cdots\dfrac{4}{2}\cdot
+\dfrac{2}{2})^{2}=(p-1)^{2}(p-3)^2\cdots 4^2\cdot
+2^2\)</span>，使用<strong>补偿法</strong>有 <span
+class="math display">\[\begin{gathered}
+(p-1)^2(p-3)^2\cdots4^2\cdot2^2\equiv2\cdot 4\cdot 6\cdots(p-1)\cdot
+(p-1)\cdot (p-3)\cdots 4\cdot 2\\
+\equiv2\cdot 4\cdot 6\cdots (p-1)\cdot (p-(p-1))\cdot (p-(p-3))\cdots
+(p-4)\cdot (p-2)\cdot (-1)^{\frac{p-1}{2}}\\
+\equiv2\cdot 4\cdots (p-1)\cdot 3\cdot 5\cdots (p-2)\cdot
+(-1)^{\frac{p-1}{2}}
+\equiv (p-1)!(-1)^{\frac{p-1}{2}}\equiv (-1)^{\frac{p+1}{2}}(\mbox{mod}\
+p)
+\end{gathered}\]</span> 其中使用威尔逊定理，对素数 <span
+class="math inline">\(p\)</span> ，有 <span
+class="math inline">\((p-1)!\equiv-1(\mbox{mod}\ p)\)</span></p>
+<h2 id="习题2.2.4">习题2.2.4</h2>
+<p>对于整数 <span class="math inline">\(m \geqslant 2\)</span>, 证明:
+<span class="math inline">\((m-1) ! \equiv-1(\bmod m)\)</span> 当且仅当
+<span class="math inline">\(m\)</span> 是素数。 (判别 <span
+class="math inline">\(m\)</span> 是否为素数)</p>
+<hr />
+<p>证明：若 <span class="math inline">\(m\)</span>
+为素数，则由威尔逊定理得 <span class="math inline">\((m-1)!\equiv
+-1(\mbox{mod}\ m)\)</span>；若 <span class="math inline">\(m\)</span>
+为合数，则 <span class="math inline">\(m=ab\)</span>，</p>
+<p>其中 <span class="math inline">\(2\leq a\leq b\)</span>，则 <span
+class="math inline">\(1\leq a,b\leq m-1\)</span>，从而 <span
+class="math inline">\((m-1)!\)</span> 中一定能凑齐 <span
+class="math inline">\(m\)</span>，此时模为 <span
+class="math inline">\(0\)</span></p>
+<h2 id="习题2.2.5">习题2.2.5</h2>
+<p>若 <span class="math inline">\(Z_{m}^{*}=\left\{\alpha_{1}, \cdots,
+\alpha_{\phi(m)}\right\}\)</span>，则 <span
+class="math inline">\(Z_{m}^{*}=\left\{\alpha_{1}^{-1}, \cdots,
+\alpha_{\phi(m)}^{-1}\right\}\)</span>。如何将它转述成同余的语言?</p>
+<hr />
+<p>证明：缩系等价性证明在习题 <span class="math inline">\(1.2.1\)</span>
+中。定义 <span class="math inline">\(\alpha_{i}x_i\equiv 1(\mbox{mod}\
+m)\)</span> 中 <span class="math inline">\(x_{i}\)</span> 的可取值为
+<span class="math inline">\(\alpha_{i}^{-1}\)</span></p>
+<p>转述为 <span class="math inline">\((\alpha_{i},m)=1\)</span>，所有
+<span class="math inline">\(\alpha_{i}\)</span> 构成 <span
+class="math inline">\(Z_{m}^*\)</span>，由 <span
+class="math inline">\(\alpha_{i}x_{i}\equiv 1(\mbox{mod}\
+m)\)</span>中，所有 <span class="math inline">\(x_{i}\)</span> 也构成
+<span class="math inline">\(Z_{m}^*\)</span></p>
+<h2 id="习题2.3.1">习题2.3.1</h2>
+<p>设 <span class="math inline">\(n\)</span> 和 <span
+class="math inline">\(m\)</span> 是互素的正整数，证明： <span
+class="math inline">\(m^{\varphi(n)}+n^{\varphi(m)}\equiv1(\bmod m
+n)\)</span>。</p>
+<hr />
+<p>证明：由欧拉-费马定理，<span
+class="math inline">\(m^{\varphi(n)}\equiv1(\mbox{mod}\
+n),n^{\varphi(m)}\equiv1(\mbox{mod}\ m)\)</span>，且由<span
+class="math inline">\(\varphi(x)\geq 1\)</span>，得</p>
+<p><span class="math inline">\(m^{\varphi(n)}\equiv0(\mbox{mod}\
+m),n^{\varphi(m)}\equiv0(\mbox{mod}\ n)\)</span>，从而 <span
+class="math display">\[m^{\varphi(n)}+n^{\varphi(m)}\equiv 1(\bmod
+m),m^{\varphi(n)}+n^{\varphi(m)}\equiv 1(\bmod n)\]</span> 则 <span
+class="math inline">\(m^{\varphi(n)}+n^{\varphi(m)}=1+mk_1=1+nk_2\)</span>，由于
+<span class="math inline">\((m,n)=1\)</span>，则 <span
+class="math inline">\(n\mid k_1\)</span>，原式成立</p>
+<h2 id="习题2.3.2">习题2.3.2</h2>
+<p><span class="math inline">\((1)\)</span> 对每个与 <span
+class="math inline">\(10\)</span> 互素的整数 <span
+class="math inline">\(a\)</span>, 证明: <span
+class="math inline">\(a^{20} \equiv 1(\bmod 100)\)</span>；</p>
+<p><span class="math inline">\((2)\)</span> 求 <span
+class="math inline">\(3^{193}\)</span>
+的十进制表达式中的个位和十位数字。</p>
+<hr />
+<p>解：<span class="math inline">\((1)\)</span> 由 <span
+class="math inline">\(\varphi(4)=2,\varphi(25)=20\)</span>，结合 <span
+class="math inline">\((a,4)=(a,25)=1\)</span> 有 <span
+class="math inline">\(a^{20}\equiv 1(\bmod 25)\)</span>，</p>
+<p><span class="math inline">\(a^2\equiv 1(\bmod 4)\)</span>，<span
+class="math inline">\(a^{20}\equiv (a^2)^{10}\equiv 1(\bmod
+4)\)</span>，而 <span class="math inline">\((4,25)=1\)</span>，则 <span
+class="math inline">\(a^{20}\equiv 1(\bmod 100)\)</span></p>
+<p><span class="math inline">\((2)\)</span> 由 <span
+class="math inline">\(3^{193}\equiv 3^{160}\cdot 3^{33}\equiv
+27^{11}\equiv 2^{11}\equiv 23(\bmod 25)\)</span>，且 <span
+class="math inline">\(3^{193}\equiv (-1)^{193}\equiv 3(\bmod
+4)\)</span>，</p>
+<p>从而最后两位为 <span class="math inline">\(23\)</span></p>
+<h2 id="习题2.3.3">习题2.3.3</h2>
+<p><span class="math inline">\((1)\)</span> 设 <span
+class="math inline">\(a, b \in \mathbf{Z}, n \geqslant 1, p\)</span>
+为素数。如果 <span class="math inline">\(a \equiv b\left(\bmod
+p^{n}\right)\)</span>，证明：对每个整数 <span class="math inline">\(k
+\geqslant 0\)</span>，</p>
+<p><span class="math display">\[a^{p^{k}} \equiv b^{p^{k}}\left(\bmod
+p^{n+k}\right)\]</span> <span class="math inline">\((2)\)</span> 证明:
+对每个奇数 <span class="math inline">\(a\)</span> 和 <span
+class="math inline">\(k \geqslant 1, a^{2^{k}} \equiv 1\left(\bmod
+2^{k+2}\right)\)</span>.</p>
+<hr />
+<p>证明：<span class="math inline">\((1)\)</span> 令 <span
+class="math inline">\(b=a+x\cdot p^{n},x\in
+Z\)</span>，代入使用二项式展开有 <span
+class="math display">\[b^{p^{k}}-a^{p^{k}}=(a+x\cdot
+p^{n})^{p^{k}}-a^{p^{k}}=\displaystyle
+\sum_{i=1}^{k}C_{p^{k}}^{i}b^{i}(x\cdot p^{n})^{p^{k}-i}\]</span> 其中
+<span class="math inline">\(p^{k}\mid C_{p^{k}}^{i}\)</span>，且有 <span
+class="math inline">\(p^{n}\mid (x\cdot p^{n})^{p^{k}-i}\)</span>，从而
+<span class="math inline">\(a^{p^{k}} \equiv b^{p^{k}}\left(\bmod
+p^{n+k}\right)\)</span></p>
+<p><span class="math inline">\((2)\)</span> 由 <span
+class="math inline">\(a\)</span> 为奇数，令 <span
+class="math inline">\(a=2i+1\)</span>，则 <span
+class="math inline">\(a^{2}=4i(i+1)+1\)</span>，且 <span
+class="math inline">\(i\)</span> 和 <span
+class="math inline">\(i+1\)</span> 一奇一偶，从而</p>
+<p><span class="math inline">\(a^{2}\equiv 1(\bmod 2^{3})\)</span>，代入
+<span class="math inline">\(\small (1)\)</span> 中结论有 <span
+class="math inline">\((a^2)^{2^k}\equiv 1(\bmod 2^{3+k})\)</span>，令
+<span class="math inline">\(k&#39;=k+1\geq 1\)</span> 则有</p>
+<p><span class="math inline">\(k&#39; \geqslant 1, a^{2^{k&#39;}} \equiv
+1\left(\bmod 2^{k&#39;+2}\right)\)</span>，得证</p>
+
+              
+            </div>
+            <nav class="assignment-navigation" aria-label="作业切换">
+  
+    <a class="assignment-previous" href="/notes/elementary-number-theory/2/" rel="prev"><span>← 上一次</span><strong>第 2 次作业</strong></a>
+  
+  <a class="assignment-directory-link" href="/2022/06/17/%E6%95%B0%E7%90%86%E5%9F%BA%E7%A1%80/%E5%88%9D%E7%AD%89%E6%95%B0%E8%AE%BA%E4%BD%9C%E4%B8%9A%E5%90%88%E9%9B%86%EF%BC%881-15%EF%BC%89/"><strong>作业目录</strong><span>3 / 15</span></a>
+  
+    <a class="assignment-next" href="/notes/elementary-number-theory/4/" rel="next"><span>下一次 →</span><strong>第 4 次作业</strong></a>
+  
+</nav>
+
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>鲁睿 Rui Lu</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年6月17日</div>
+        </div>
+      
+      
+      <div class="license-meta-item">
+        <div>许可协议</div>
+        <div>
+          
+            
+            
+              <a target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+              <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                <i class="iconfont icon-by"></i>
+              </span>
+              </a>
+            
+          
+        </div>
+      </div>
+    </div>
+    
+  </div>
+
+
+
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header"><i class="iconfont icon-list"></i>&nbsp;目录</p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+  
+  
+  
+  
+  
+
+
+
+
+  <script>
+  Fluid.utils.createScript('/lib/mermaid/mermaid.min.js', function() {
+    mermaid.initialize({"theme":"forest"});
+  });
+</script>
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      
+<div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="ModalLabel" class="modal-title">搜索</h2>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="关闭搜索">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="site-search-field">
+        <label class="sr-only" for="local-search-input">搜索论文和文章</label>
+        <input type="search" id="local-search-input" class="form-control" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200"
+          aria-controls="local-search-result" aria-describedby="local-search-status" placeholder="论文、文章、关键词">
+      </div>
+      <div class="modal-body site-search-body">
+        <p id="local-search-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        <button id="local-search-retry" type="button" hidden>重试</button>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+      <p class="site-search-help">↑ ↓ 选择 · Enter 打开 · Esc 关闭</p>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    
+<div class="footer-inner">
+  <div class="footer-content">
+    <span class="footer-copyright">© 2026 <span data-edit-field="profile:name">鲁睿</span></span>
+    <a href="/atom.xml" type="application/atom+xml" title="通过 RSS 阅读器订阅文章"><span data-edit-field="interface:subscribe_articles.zh">订阅文章（RSS）</span></a>
+  </div>
+  <div class="statistics" data-site-statistics data-statistics-src="https://busuanzi.ibruce.info/busuanzi/2.3//busuanzi.pure.mini.js">
+  <span id="busuanzi_container_site_pv" style="display:none"><span id="busuanzi_value_site_pv"></span> <span data-edit-field="interface:views.zh">次访问</span></span>
+  <span id="busuanzi_container_site_uv" style="display:none"><span id="busuanzi_value_site_uv"></span> <span data-edit-field="interface:visitors.zh">位访客</span></span>
+  <span data-preview-statistics hidden><span data-edit-field="interface:preview_stats.zh">访问统计在正式站点显示</span></span>
+</div>
+
+  
+</div>
+
+  </footer>
+
+  <script type="application/json" id="profile-layout">{"groups":{"home":["opening","benchmarks","education","research","honors","citations","notes"]},"styles":{}}</script>
+  <!-- Scripts -->
+  
+  <script  src="/lib/nprogress/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="/lib/nprogress/nprogress.min.css" />
+
+  <script>
+    (() => {
+      NProgress.configure({"showSpinner":false,"trickleSpeed":180,"minimum":0.08});
+      let finished = false;
+      // Fast pages need no flash; background resources do not hold this open.
+      const showTimer = setTimeout(() => {
+        if (!finished && document.readyState === 'loading') NProgress.start();
+      }, 150);
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        clearTimeout(showTimer);
+        NProgress.done();
+      };
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', finish, { once: true });
+      } else {
+        finish();
+      }
+      window.addEventListener('pagehide', finish, { once: true });
+      window.addEventListener('pageshow', event => {
+        if (event.persisted) { finish(); NProgress.remove(); }
+      });
+    })();
+  </script>
+
+
+
+<script  src="/lib/jquery/jquery.min.js" ></script>
+<script  src="/lib/bootstrap/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js?v=8af92dde78f7" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  
+    
+  
+
+
+
+
+
+
+  
+    <!-- Baidu Analytics -->
+    <script>
+      var _hmt = _hmt || [];
+      (function () {
+        function loadAnalytics() {
+          var host = location.hostname;
+          var preview = document.getElementById('review-bootstrap') ||
+            ['localhost', '127.0.0.1', '[::1]'].includes(host) ||
+            /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host);
+          if (preview) return;
+          var hm = document.createElement('script');
+          hm.async = true;
+          hm.src = 'https://hm.baidu.com/hm.js?2d5b78dfbf046ab610d306e42da0ed37';
+          document.head.appendChild(hm);
+        }
+        // Statistics load after the readable page, and only on the public site.
+        if (document.readyState === 'complete') loadAnalytics();
+        else window.addEventListener('load', loadAnalytics, { once: true });
+      })();
+    </script>
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('/lib/tocbot/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      headingSelector : CONFIG.toc.headingSelector || 'h1,h2,h3,h4,h5,h6',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      collapseDepth   : CONFIG.toc.collapseDepth || 0,
+      scrollSmooth    : true,
+      headingsOffset  : -boardTop
+    });
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+  });
+</script>
+
+
+  <script>
+  (function() {
+    var enableLang = CONFIG.code_language.enable && CONFIG.code_language.default;
+    var enableCopy = CONFIG.copy_btn;
+    if (!enableLang && !enableCopy) {
+      return;
+    }
+
+    function getBgClass(ele) {
+      return Fluid.utils.getBackgroundLightness(ele) >= 0 ? 'code-widget-light' : 'code-widget-dark';
+    }
+
+    var copyTmpl = '';
+    copyTmpl += '<div class="code-widget">';
+    copyTmpl += 'LANG';
+    copyTmpl += '</div>';
+    jQuery('.markdown-body pre').each(function() {
+      var $pre = jQuery(this);
+      if ($pre.find('code.mermaid').length > 0) {
+        return;
+      }
+      if ($pre.find('span.line').length > 0) {
+        return;
+      }
+
+      var lang = '';
+
+      if (enableLang) {
+        lang = CONFIG.code_language.default;
+        if ($pre[0].children.length > 0 && $pre[0].children[0].classList.length >= 2 && $pre.children().hasClass('hljs')) {
+          lang = $pre[0].children[0].classList[1];
+        } else if ($pre[0].getAttribute('data-language')) {
+          lang = $pre[0].getAttribute('data-language');
+        } else if ($pre.parent().hasClass('sourceCode') && $pre[0].children.length > 0 && $pre[0].children[0].classList.length >= 2) {
+          lang = $pre[0].children[0].classList[1];
+          $pre.parent().addClass('code-wrapper');
+        } else if ($pre.parent().hasClass('markdown-body') && $pre[0].classList.length === 0) {
+          $pre.wrap('<div class="code-wrapper"></div>');
+        }
+        lang = lang.toUpperCase().replace('NONE', CONFIG.code_language.default);
+      }
+      $pre.append(copyTmpl.replace('LANG', lang).replace('code-widget">',
+        getBgClass($pre[0]) + (enableCopy ? ' code-widget copy-btn" data-clipboard-snippet><i class="iconfont icon-copy"></i>' : ' code-widget">')));
+
+      if (enableCopy) {
+        Fluid.utils.createScript('/lib/clipboard/clipboard.min.js', function() {
+          var clipboard = new window.ClipboardJS('.copy-btn', {
+            target: function(trigger) {
+              var nodes = trigger.parentNode.childNodes;
+              for (var i = 0; i < nodes.length; i++) {
+                if (nodes[i].tagName === 'CODE') {
+                  return nodes[i];
+                }
+              }
+            }
+          });
+          clipboard.on('success', function(e) {
+            e.clearSelection();
+            e.trigger.innerHTML = e.trigger.innerHTML.replace('icon-copy', 'icon-success');
+            setTimeout(function() {
+              e.trigger.innerHTML = e.trigger.innerHTML.replace('icon-success', 'icon-copy');
+            }, 2000);
+          });
+        });
+      }
+    });
+  })();
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/lib/anchor-js/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/lib/fancybox/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/lib/katex/katex.min.js" ></script>
+
+  <script  src="/lib/katex/auto-render.min.js" ></script>
+
+  
+      <script>
+        (function () {
+          function typeset() {
+            renderMathInElement(document.body, {
+              delimiters: [
+                { left: '\\[', right: '\\]', display: true },
+                { left: '\\(', right: '\\)', display: false }
+              ],
+              ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'option'],
+              macros: { '\\mbox': '\\text' },
+              throwOnError: false,
+              strict: false
+            });
+          }
+          if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', typeset);
+          } else {
+            typeset();
+          }
+        })();
+      </script>
+    
+
+  <script  src="/js/local-search.js?v=35940c49e979" ></script>
+
+
+
+
+  <script  src="/js/citation-curve.js?v=ae107c49dc33" ></script><script  src="/js/academic.js?v=246f81ea12ae" ></script><script  src="/js/live-data.js?v=4d7adf75ebd7" ></script><script  src="/js/figure-viewer.js?v=714fa22616e5" ></script><script  src="/js/institution-marks.js?v=e1e22540a237" ></script><script  src="/js/scroll-reveal.js" ></script>
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
