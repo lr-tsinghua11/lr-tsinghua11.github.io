@@ -648,7 +648,11 @@
     };
     surface.addEventListener('pointermove', inspect);
     surface.addEventListener('pointerdown', inspect);
-    surface.addEventListener('click', () => surface.focus({preventScroll: true}));
+    surface.addEventListener('click', event => {
+      surface.focus({preventScroll: true});
+      // Touch can leave the surface before click; restore the tapped position.
+      if (event.detail > 0) inspect(event);
+    });
     surface.addEventListener('pointerleave', () => { if (document.activeElement !== surface) reset(); });
     surface.addEventListener('focus', () => show(index));
     surface.addEventListener('blur', reset);
