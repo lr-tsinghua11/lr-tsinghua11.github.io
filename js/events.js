@@ -106,44 +106,26 @@ Fluid.events = {
   },
 
   registerScrollTopArrowEvent: function() {
-    var topArrow = jQuery('#scroll-top-button');
-    if (topArrow.length === 0) {
-      return;
-    }
-    var board = jQuery('#board');
-    if (board.length === 0) {
-      return;
-    }
-    var posDisplay = false;
-    var scrollDisplay = false;
-    // Position
-    var setTopArrowPos = function() {
-      var boardRight = board[0].getClientRects()[0].right;
-      var bodyWidth = document.body.offsetWidth;
-      var right = bodyWidth - boardRight;
-      posDisplay = right >= 50;
-      topArrow.css({
-        'bottom': posDisplay && scrollDisplay ? '20px' : '-60px',
-        'right' : right - 64 + 'px'
-      });
+    var topArrow = document.getElementById('scroll-top-button');
+    var board = document.getElementById('board');
+    if (!topArrow || !board) return;
+    var updateVisibility = function() {
+      topArrow.hidden = window.scrollY < Math.min(480, window.innerHeight * 0.6);
     };
-    setTopArrowPos();
-    jQuery(window).resize(setTopArrowPos);
-    // Display
-    var headerHeight = board.offset().top;
-    Fluid.utils.listenScroll(function() {
-      var scrollHeight = document.body.scrollTop + document.documentElement.scrollTop;
-      scrollDisplay = scrollHeight >= headerHeight;
-      topArrow.css({
-        'bottom': posDisplay && scrollDisplay ? '20px' : '-60px'
-      });
-    });
-    // Click
-    topArrow.on('click', function() {
-      jQuery('body,html').animate({
-        scrollTop: 0,
-        easing   : 'swing'
-      });
+    var position = function() {
+      var gutter = document.documentElement.clientWidth - board.getBoundingClientRect().right;
+      topArrow.style.right = 'max(' + (gutter >= 64 ? gutter - 56 : 16) + 'px, env(safe-area-inset-right))';
+      updateVisibility();
+    };
+    position();
+    window.addEventListener('resize', position);
+    window.addEventListener('pageshow', position);
+    Fluid.utils.listenScroll(updateVisibility);
+    topArrow.addEventListener('click', function() {
+      window.scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+      updateVisibility();
+      var content = document.getElementById('main-content');
+      if (content) content.focus({preventScroll: true});
     });
   },
 
