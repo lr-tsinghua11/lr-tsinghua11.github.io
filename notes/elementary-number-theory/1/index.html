@@ -87,7 +87,7 @@
 
 
   
-  <link  rel="stylesheet" href="/css/site.e4d7d8b8c1e5.css" />
+  <link  rel="stylesheet" href="/css/site.c5216948300f.css" />
   
 
 
@@ -97,7 +97,7 @@
   </script>
   
   <script  src="/js/utils.js" ></script>
-  <script  src="/js/color-schema.js" ></script>
+  <script  src="/js/color-schema.js?v=5038e456489b" ></script>
 
   
 <meta name="generator" content="Hexo 5.4.1"></head>
@@ -176,8 +176,8 @@
         
         
           <li class="nav-item" id="color-toggle-btn">
-            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">&nbsp;<i
-                class="iconfont icon-dark" id="color-toggle-icon"></i>&nbsp;</a>
+            <button class="nav-link nav-action" type="button" aria-label="切换显示模式"><i
+                class="iconfont icon-dark" id="color-toggle-icon" aria-hidden="true"></i></button>
           </li>
         
       </ul>
@@ -223,6 +223,12 @@
   
 </nav>
 
+            
+            <details class="reading-toc-mobile" data-reading-toc>
+              <summary><span data-edit-field="interface:article_toc.zh">文章目录</span></summary>
+              <nav aria-label="文章目录"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E4%B9%A0%E9%A2%98-1.1.1"><span class="reading-toc-text">习题 1.1.1</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E4%B9%A0%E9%A2%981.1.2"><span class="reading-toc-text">习题1.1.2</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E4%B9%A0%E9%A2%981.1.3"><span class="reading-toc-text">习题1.1.3</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E4%B9%A0%E9%A2%981.1.4"><span class="reading-toc-text">习题1.1.4</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E4%B9%A0%E9%A2%981.1.5"><span class="reading-toc-text">习题1.1.5</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E4%B9%A0%E9%A2%981.1.11"><span class="reading-toc-text">习题1.1.11</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E4%B9%A0%E9%A2%981.1.12"><span class="reading-toc-text">习题1.1.12</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E4%B9%A0%E9%A2%981.2.1"><span class="reading-toc-text">习题1.2.1</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E4%B9%A0%E9%A2%981.2.2"><span class="reading-toc-text">习题1.2.2</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E4%B9%A0%E9%A2%981.2.3"><span class="reading-toc-text">习题1.2.3</span></a></li></ol></nav>
+            </details>
+            
             <div class="markdown-body">
               
               
@@ -551,11 +557,6 @@ class="math inline">\(a^{n}-1\)</span> 的最大公因数</p>
 
 
 
-  <script>
-  Fluid.utils.createScript('/lib/mermaid/mermaid.min.js', function() {
-    mermaid.initialize({"theme":"forest"});
-  });
-</script>
 
 
 
@@ -564,9 +565,9 @@ class="math inline">\(a^{n}-1\)</span> 的最大公因数</p>
     
 
     
-      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+      <button id="scroll-top-button" type="button" aria-label="返回顶部" title="返回顶部" hidden>
         <i class="iconfont icon-arrowup" aria-hidden="true"></i>
-      </a>
+      </button>
     
 
     
@@ -663,7 +664,7 @@ class="math inline">\(a^{n}-1\)</span> 的最大公因数</p>
 
 <script  src="/lib/jquery/jquery.min.js" ></script>
 <script  src="/lib/bootstrap/js/bootstrap.min.js" ></script>
-<script  src="/js/events.js?v=8af92dde78f7" ></script>
+<script  src="/js/events.js?v=73597b08f5bb" ></script>
 <script  src="/js/plugins.js" ></script>
 
 
@@ -717,7 +718,12 @@ class="math inline">\(a^{n}-1\)</span> 的最大公因数</p>
 
   
 <script>
-  Fluid.utils.createScript('/lib/tocbot/tocbot.min.js', function() {
+  var tocDesktop = matchMedia('(min-width:992px)');
+  var tocLoaded = false;
+  function loadDesktopToc() {
+    if (!tocDesktop.matches || tocLoaded) return;
+    tocLoaded = true;
+    Fluid.utils.createScript('/lib/tocbot/tocbot.min.js', function() {
     var toc = jQuery('#toc');
     if (toc.length === 0 || !window.tocbot) { return; }
     var boardCtn = jQuery('#board-ctn');
@@ -733,13 +739,18 @@ class="math inline">\(a^{n}-1\)</span> 的最大公因数</p>
       isCollapsedClass: 'tocbot-is-collapsed',
       collapsibleClass: 'tocbot-is-collapsible',
       collapseDepth   : CONFIG.toc.collapseDepth || 0,
-      scrollSmooth    : true,
+      scrollSmooth    : !matchMedia('(prefers-reduced-motion: reduce)').matches,
+      scrollSmoothOffset: -96,
       headingsOffset  : -boardTop
     });
     if (toc.find('.toc-list-item').length > 0) {
       toc.css('visibility', 'visible');
     }
-  });
+    });
+  }
+  if (tocDesktop.addEventListener) tocDesktop.addEventListener('change', loadDesktopToc);
+  else tocDesktop.addListener(loadDesktopToc);
+  loadDesktopToc();
 </script>
 
 
@@ -874,12 +885,14 @@ class="math inline">\(a^{n}-1\)</span> 的最大公因数</p>
       </script>
     
 
+  <script  src="/js/reading-navigation.js?v=3f48828cfe35" ></script>
+
   <script  src="/js/local-search.js?v=35940c49e979" ></script>
 
 
 
 
-  <script  src="/js/citation-curve.js?v=ae107c49dc33" ></script><script  src="/js/academic.js?v=18e05199c05b" ></script><script  src="/js/live-data.js?v=4d7adf75ebd7" ></script><script  src="/js/figure-viewer.js?v=714fa22616e5" ></script><script  src="/js/institution-marks.js?v=e1e22540a237" ></script><script  src="/js/scroll-reveal.js" ></script>
+  <script  src="/js/academic.js?v=18e05199c05b" ></script>
 
 
 <!-- 主题的启动项，将它保持在最底部 -->

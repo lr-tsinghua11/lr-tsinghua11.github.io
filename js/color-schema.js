@@ -144,6 +144,15 @@
   }
 
   function setButtonIcon(schema) {
+    var control = document.querySelector('#color-toggle-btn .nav-link');
+    if (control && validColorSchemaKeys[schema]) {
+      var english = document.documentElement.lang.indexOf('en') === 0;
+      var label = schema === 'dark'
+        ? (english ? 'Switch to light mode' : '切换到浅色模式')
+        : (english ? 'Switch to dark mode' : '切换到深色模式');
+      control.setAttribute('aria-label', label);
+      control.setAttribute('title', label);
+    }
     if (validColorSchemaKeys[schema]) {
       // 切换图标
       var icon = getIconClass('dark');
