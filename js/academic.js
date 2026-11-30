@@ -141,11 +141,13 @@
       const order = layout.groups?.[group.dataset.reviewGroup] || defaults[group.dataset.reviewGroup];
       if (!Array.isArray(order)) return;
       const blocks = Array.from(group.children).filter(node=>node.hasAttribute('data-review-block'));
+      const rank = node => {const index=order.indexOf(node.dataset.reviewBlock);return index<0?999:index;};
+      const ordered=blocks.slice().sort((a,b)=>rank(a)-rank(b));
+      if (ordered.every((block,index)=>block===blocks[index])) return;
       const anchor = document.createComment('review order');
       if (!blocks.length) return;
       group.insertBefore(anchor,blocks[0]);
-      const rank = node => {const index=order.indexOf(node.dataset.reviewBlock);return index<0?999:index;};
-      blocks.sort((a,b)=>rank(a)-rank(b)).forEach(block=>group.insertBefore(block,anchor));
+      ordered.forEach(block=>group.insertBefore(block,anchor));
       anchor.remove();
     });
     allBlocks().forEach(block => {
@@ -448,7 +450,9 @@
     return node;
   };
 
-  document.querySelectorAll('[data-citation-chart]').forEach(figure => {
+  const initChart = figure => {
+    if (figure.dataset.citationInitialized) return;
+    figure.dataset.citationInitialized='true';
     const hindex=figure.dataset.citationMetric==='hindex';
     const section=figure.closest('.citations-section');
     const basis=section.dataset.citationBasis || 'scholar';
@@ -462,7 +466,7 @@
     const surface = figure.querySelector('[data-citation-surface]');
     const cursor = figure.querySelector('[data-citation-cursor]');
     const output = figure.querySelector('[data-citation-value]');
-    let data = JSON.parse(figure.querySelector('[data-citation-data]').textContent);
+    let data = window.LRCitationCurve.expandDaily(JSON.parse(figure.querySelector('[data-citation-data]').textContent));
     if (!data.length || !svg || !surface || !cursor || !output) return;
     let times = data.map(point => Date.parse(point.date + 'T00:00:00Z'));
     let start=Date.parse(section.dataset.citationStart+'T00:00:00Z');
@@ -699,7 +703,24 @@
       inView = readyToReveal = true;
       syncVisibility();
     }
-  });
+  };
+  const figures=[...document.querySelectorAll('[data-citation-chart]')];
+  if ('IntersectionObserver' in window) {
+    const initializer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if (!entry.isIntersecting) return;
+        initChart(entry.target);
+        initializer.unobserve(entry.target);
+      });
+    },{rootMargin:'600px 0px'});
+    figures.forEach(figure=>{
+      initializer.observe(figure);
+      figure.addEventListener('focus',()=>initChart(figure),{capture:true,once:true});
+      figure.addEventListener('pointerenter',()=>initChart(figure),{once:true});
+    });
+  } else figures.forEach(initChart);
+  window.addEventListener('beforeprint',()=>figures.forEach(initChart));
+  document.addEventListener('lr:review-mode',event=>{if(event.detail?.active)figures.forEach(initChart);});
   document.querySelectorAll('[data-publication-series]').forEach(script => {
     const section=script.closest('.citations-section');
     const ledger=JSON.parse(script.textContent);
@@ -716,6 +737,7 @@
       section.querySelector('[data-citation-mode-summary]').textContent=ledger.summaries[mode];
       section.querySelector('[data-citation-daily-download]').href=ledger.series[mode].csv;
       section.querySelectorAll('[data-citation-chart]').forEach(figure => {
+        initChart(figure);
         figure.dispatchEvent(new CustomEvent('lr:citations-updated',{detail:series[figure.dataset.citationMetric]}));
       });
     };

@@ -123,6 +123,37 @@
       hindex:daily.map(row=>({date:row.date,value:row.h,kind:'publication'}))
     };
   }
+  // Store only daily changes. Repeated dates and values are restored exactly on demand.
+  function compactDaily(points) {
+    if (!points.length || points.some(point=>point.kind!=='publication')) return points;
+    const start=Date.parse(points[0].date+'T00:00:00Z'),changes=[];
+    for (let i=0;i<points.length;i++) {
+      const point=points[i];
+      if (point.date!==new Date(start+i*86400000).toISOString().slice(0,10) || !Number.isSafeInteger(point.value) || point.value<0) return points;
+      if (!i || point.value!==points[i-1].value) changes.push([i,point.value]);
+    }
+    return {format:'daily-changes-v1',start:points[0].date,days:points.length,changes};
+  }
+  function expandDaily(payload) {
+    if (Array.isArray(payload)) return payload;
+    if (!payload || payload.format!=='daily-changes-v1' || !Number.isSafeInteger(payload.days) ||
+        payload.days<1 || payload.days>36600 || !/^\d{4}-\d{2}-\d{2}$/.test(payload.start) ||
+        !Array.isArray(payload.changes) || !payload.changes.length) throw new TypeError('Invalid daily citation data');
+    const start=Date.parse(payload.start+'T00:00:00Z');
+    if (!Number.isFinite(start) || new Date(start).toISOString().slice(0,10)!==payload.start) throw new TypeError('Invalid citation date');
+    let previous=-1;
+    for (const change of payload.changes) {
+      if (!Array.isArray(change) || change.length!==2 || !Number.isSafeInteger(change[0]) ||
+          change[0]<=previous || change[0]>=payload.days || (previous===-1 && change[0]!==0) ||
+          !Number.isSafeInteger(change[1]) || change[1]<0) throw new TypeError('Invalid citation change');
+      previous=change[0];
+    }
+    let cursor=0;
+    return Array.from({length:payload.days},(_,day)=>{
+      if (payload.changes[cursor+1]?.[0]===day) cursor++;
+      return {date:new Date(start+day*86400000).toISOString().slice(0,10),value:payload.changes[cursor][1],kind:'publication'};
+    });
+  }
   function publicationSummary(ledger,mode,en=false) {
     const coverage=ledger.coverage,format=value=>value.toLocaleString('en-US');
     if (mode==='estimated') {
@@ -147,5 +178,5 @@
       ? value+'. Saved Google Scholar observations. Dates without an observation have no recorded value. Use the arrow keys to inspect the saved records.'
       : value+'。Google Scholar 已保存的记录。没有采集的日期保留为空。用左右方向键查看各次记录。';
   }
-  return {segments,paths,steps,timeTicks,readout,publicationCopy,publicationBreakdown,publicationSeries,publicationSummary,description};
+  return {segments,paths,steps,timeTicks,readout,publicationCopy,publicationBreakdown,publicationSeries,compactDaily,expandDaily,publicationSummary,description};
 });

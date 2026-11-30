@@ -235,14 +235,45 @@
       finally {busy=false;}
     };
     document.addEventListener('lr:review-mode',() => apply(pending));
-    projectJobs.push(refresh);
+    projectJobs.push({nodes,refresh});
   }
+  const visibleProjects=new Set();
+  let projectsRunning=false,projectsPending=false;
   const refreshProjects = async () => {
-    const queue=[...projectJobs];
-    await Promise.all(Array.from({length:Math.min(3,queue.length)},async () => {
-      while (queue.length) await queue.shift()();
-    }));
+    projectsPending=true;
+    if (projectsRunning) return;
+    projectsRunning=true;
+    try {
+      while (projectsPending) {
+        projectsPending=false;
+        const queue=[...visibleProjects];
+        await Promise.all(Array.from({length:Math.min(3,queue.length)},async () => {
+          while (queue.length) await queue.shift().refresh();
+        }));
+      }
+    } finally { projectsRunning=false; }
   };
+  const scheduleProjects=()=>{
+    if ('requestIdleCallback' in window) requestIdleCallback(refreshProjects,{timeout:1500});
+    else setTimeout(refreshProjects,100);
+  };
+  if ('IntersectionObserver' in window) {
+    const jobsByNode=new Map();
+    const observer=new IntersectionObserver(entries=>{
+      let added=false;
+      entries.forEach(entry=>{
+        if (!entry.isIntersecting) return;
+        const job=jobsByNode.get(entry.target);
+        if (visibleProjects.has(job)) return;
+        visibleProjects.add(job);added=true;
+        job.nodes.forEach(node=>observer.unobserve(node));
+      });
+      if (added) scheduleProjects();
+    },{rootMargin:'250px 0px'});
+    projectJobs.forEach(job=>job.nodes.forEach(node=>{jobsByNode.set(node,job);observer.observe(node);}));
+  } else {
+    projectJobs.forEach(job=>visibleProjects.add(job));
+  }
   refreshers.push(refreshProjects);
   const refreshAll = () => refreshers.forEach(refresh => {void refresh();});
   refreshAll();
