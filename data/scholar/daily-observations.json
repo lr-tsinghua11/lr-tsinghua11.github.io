@@ -687,7 +687,7 @@
     },
     {
       "date": "2026-11-29",
-      "total": 4658,
+      "total": 4696,
       "h": 14
     }
   ],
@@ -705,16 +705,16 @@
     },
     "2026-11-29": {
       "source": "Google Scholar profile",
-      "url": "https://scholar.google.com/citations?user=-MGuqDcAAAAJ&hl=en&pagesize=100",
-      "retrieved_at": "2026-11-28T17:01:53.686017+00:00",
+      "url": "https://scholar.google.com/citations?user=-MGuqDcAAAAJ&hl=en&pagesize=100&cstart=0",
+      "retrieved_at": "2026-11-29T07:43:36.187652+00:00",
       "timezone": "Asia/Shanghai",
       "profile_entries": 17,
       "reconciliation": {
-        "total": 4658,
+        "total": 4696,
         "h": 14,
-        "i10": 14
+        "i10": 15
       },
-      "sha256": "fc0f09bdbece7d16ec08d202bc3db1321218b03cef6c712b2400d1c1b4eaa1c5"
+      "sha256": "0a825d817ce4f8230fff28d66506b8c08dc8918201220a18f48e4f90b087f991"
     }
   }
 }
