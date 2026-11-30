@@ -80,6 +80,37 @@
       : point.value.toLocaleString('en-US')+(en ? ' citations' : ' 次引用');
     return point.date+' · '+value;
   }
+  const publicationText={
+    zh:{
+      modeLabel:'含估算',
+      axis:'日期（UTC）',
+      sourceName:'出版信息提交时间（Crossref，估算）',
+      note:'图表按已保存的引用记录回溯计算，不是 Google Scholar 当天显示的数值。已核实部分采用引用论文的发表日；缺少具体日期时，“含估算”会使用论文网页或文件的修改时间，或出版信息提交给 Crossref 的时间。这些时间可能早于或晚于发表，不代表新增引用发生在当天。',
+      breakdown:'估算中，{resource} 条采用网页或文件的修改时间，{metadata} 条采用 Crossref 记录的最近一次出版信息提交时间。出版信息可能被重新提交，因此这个时间不一定对应论文或网页的修改。',
+      ariaNote:'按引用论文已核实的发表日回溯统计。“含估算”还会使用网页或文件的修改时间，以及出版信息提交给 Crossref 的时间。这些估算不是发表日或 Scholar 收录日。用左右方向键查看每天的数值。',
+      knownMonthNote:'只有年份或月份时，不将其补成某个发表日。'
+    },
+    en:{
+      modeLabel:'With estimates',
+      axis:'Date (UTC)',
+      sourceName:'Publication details submitted to Crossref (estimate)',
+      note:'These charts are reconstructed from saved citation records, not historical daily Google Scholar totals. Verified dates are citing papers’ publication dates. For papers without a verified publication day, “With estimates” uses webpage or file modification dates, or dates when publication details were last submitted to Crossref. These dates can fall before or after publication and do not establish when a citation was added.',
+      breakdown:'Of the estimates, {resource} use webpage or file modification dates and {metadata} use the last recorded submission of publication details to Crossref. Submitting this information does not necessarily mean the paper or its webpage changed.',
+      ariaNote:'Counts use citing papers’ verified publication dates. “With estimates” also uses webpage or file modification dates and dates when publication details were last submitted to Crossref. Estimates are not publication or Scholar indexing dates. Use the left and right arrow keys to inspect each day.',
+      knownMonthNote:'Records with only a year or month are not assigned an arbitrary publication day.'
+    }
+  };
+  function publicationCopy(en=false) {
+    return publicationText[en ? 'en' : 'zh'];
+  }
+  function publicationBreakdown(ledger,en=false) {
+    const coverage=ledger.coverage;
+    const metadata=coverage.metadata_estimated_citations ?? 0;
+    const resource=coverage.resource_estimated_citations ?? coverage.estimated_citations-metadata;
+    return publicationCopy(en).breakdown
+      .replace('{resource}',resource.toLocaleString('en-US'))
+      .replace('{metadata}',metadata.toLocaleString('en-US'));
+  }
   function publicationSeries(ledger,mode=ledger.default_series || 'verified') {
     const daily=ledger.series?.[mode]?.daily || ledger.daily || [];
     return {
@@ -98,9 +129,7 @@
   }
   function description(point,metric,en=false,basis='scholar',mode='verified') {
     const value=readout(point,metric,en);
-    if (basis==='publication' && mode==='estimated') return en
-      ? value+'. Retrospective counts using verified publication dates, with resource modification dates where publication dates are unavailable. Modification dates are estimates, not publication or Scholar indexing dates. Use the arrow keys to inspect each day.'
-      : value+'。按已核实的发表日期回溯统计；尚无发表日期的记录可使用资源修改日期估算。修改日期不是发表日期，也不是 Scholar 收录日期。用左右方向键查看每天的数值。';
+    if (basis==='publication' && mode==='estimated') return value+(en ? '. ' : '。')+publicationCopy(en).ariaNote;
     if (basis==='publication') return en
       ? value+'. Retrospective counts from saved citation records with verified publication dates. Use the arrow keys to inspect each day.'
       : value+'。仅使用已核实的发表日期，回溯统计已保存的引用记录。用左右方向键查看每天的数值。';
@@ -108,5 +137,5 @@
       ? value+'. Saved Google Scholar observations. Dates without an observation have no recorded value. Use the arrow keys to inspect the saved records.'
       : value+'。Google Scholar 已保存的记录。没有采集的日期保留为空。用左右方向键查看各次记录。';
   }
-  return {segments,paths,steps,timeTicks,readout,publicationSeries,publicationSummary,description};
+  return {segments,paths,steps,timeTicks,readout,publicationCopy,publicationBreakdown,publicationSeries,publicationSummary,description};
 });
