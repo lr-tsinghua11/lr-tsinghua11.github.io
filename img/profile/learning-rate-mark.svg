@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="learning-rate-mark" viewBox="0 0 46 38" width="46" height="38" fill="none" color="#6785bd" role="img" aria-label="Learning_rate">
+<path class="learning-rate-axis" d="M5 5v27h35" stroke="currentColor" stroke-opacity=".34" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="learning-rate-curve" d="M9 27L17 8C26 8 26 27 39 27" pathLength="1" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle class="learning-rate-end" cx="39" cy="27" r="2.2" fill="currentColor"/>
+</svg>
