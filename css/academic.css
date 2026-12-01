@@ -1173,9 +1173,9 @@ html[lang="en"] .education-description .education-detail { grid-column:2; line-h
 .reading-site .markdown-body :is(p,li,figcaption) a:not(.research-note-image):not(.assignment-index-link) { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.18em; }
 .reading-site .license-box { --sec-text-color:var(--profile-muted); }
 html:not([data-user-color-scheme="dark"]) .honor-distinction { color:#7352b3; }
-.reading-toc-mobile { display:none; }
+.reading-toc-mobile { display:none; font-family:var(--ui-font); }
 @media (max-width:991px) {
-  .reading-toc-mobile { display:block; margin:0 0 24px; border-block:1px solid var(--profile-line); font-family:var(--ui-font); }
+  .reading-toc-mobile { display:block; margin:0 0 24px; border-block:1px solid var(--profile-line); }
   .reading-toc-mobile > summary { display:flex; align-items:center; justify-content:space-between; min-height:48px; padding:10px 4px; color:var(--profile-text); font-size:16px; line-height:1.65; list-style:none; cursor:pointer; }
   .reading-toc-mobile > summary::-webkit-details-marker { display:none; }
   .reading-toc-mobile > summary::after { content:""; width:8px; height:8px; margin-right:4px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:rotate(45deg); transition:transform .15s ease; }
