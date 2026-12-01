@@ -86,7 +86,7 @@
       axis:'日期（UTC）',
       sourceName:'出版信息提交时间（Crossref，估算）',
       note:"图表根据已保存的引用记录回溯计算，不是 Google Scholar 当天显示的数值。“仅已核实”按引用论文的发表日期计算；“含估算”还会参考网页、文件、出版信息和论文库记录中的日期。估算日期不表示论文在当天发表，也不表示当天新增了引用。",
-      breakdown:'估算来源：网页或文件修改 {resource} 条 · 出版信息提交 {metadata} 条 · 上线、入库、录用等日期 {event} 条 · 仅知年月 {interval} 条 · 首次存档 {observed} 条。',
+      breakdown:'估算来源：网页或文件修改 {resource} 条 · 出版信息提交 {metadata} 条 · 上线、入库、录用等日期 {event} 条 · 仅知年月 {interval} 条 · 首次存档 {observed} 条 · 时间顺序校正 {chronology} 条。',
       precisionNote:"如果原始记录只写了年份或月份，就按这段时间的中点估算。没有可用日期时，按这批存档中最早保存到该记录的日期计入；这只说明最迟在那天已能看到记录。",
       ariaNote:"按已保存的引用记录回溯统计。“含估算”还参考来源日期、年份或月份的中点，以及这批存档中最早保存记录的日期。存档日期只说明最迟那天已能看到记录。估算不是发表日或 Scholar 收录日。用左右方向键查看每天的数值。",
       knownMonthNote:"CSV 将发表日与估算日分开列出，同时保留原始日期、能确认到的年、月或日、日期范围和估算方法。出版信息可能被重新提交到 Crossref，因此提交日期不一定表示论文或网页在当天修改。"
@@ -96,7 +96,7 @@
       axis:'Date (UTC)',
       sourceName:'Publication details submitted to Crossref (estimate)',
       note:"These charts are calculated from the citation records we have saved. They do not show Google Scholar’s totals on those dates. “Verified dates only” uses citing papers’ publication dates. “With estimates” also uses dates from webpages, files, publication records and research repositories. An estimated date does not establish when a paper was published or when a citation was added.",
-      breakdown:'Estimate sources: {resource} webpage or file changes · {metadata} Crossref submissions · {event} online, repository and other recorded dates · {interval} year or month only · {observed} first saved observations.',
+      breakdown:'Estimate sources: {resource} webpage or file changes · {metadata} Crossref submissions · {event} online, repository and other recorded dates · {interval} year or month only · {observed} first saved observations · {chronology} chronology corrections.',
       precisionNote:"When the source record gives only a year or month, we use the midpoint of that period as an estimate. If no usable date is available, we use the date of the earliest saved copy of that record in this archive. This only shows that the record was visible by then.",
       ariaNote:"Retrospective counts from saved citation records. “With estimates” also uses source dates, year or month midpoints, and dates of the earliest saved copies in this archive. A saved copy only shows that the record was visible by that date. Estimates are not publication dates or Scholar indexing dates. Use the left and right arrow keys to inspect each day.",
       knownMonthNote:"The CSV keeps publication dates separate from estimates, with the original date, whether it is known to the year, month or day, its range and the estimation method. Publication details may be resubmitted to Crossref, so a submission date does not necessarily mean the paper or its webpage changed."
@@ -114,7 +114,8 @@
       .replace('{metadata}',metadata.toLocaleString('en-US'))
       .replace('{event}',(coverage.source_event_estimated_citations ?? 0).toLocaleString('en-US'))
       .replace('{interval}',(coverage.interval_estimated_citations ?? 0).toLocaleString('en-US'))
-      .replace('{observed}',(coverage.observation_bound_citations ?? 0).toLocaleString('en-US'));
+      .replace('{observed}',(coverage.observation_bound_citations ?? 0).toLocaleString('en-US'))
+      .replace('{chronology}',(coverage.chronology_estimated_citations ?? 0).toLocaleString('en-US'));
   }
   function publicationSeries(ledger,mode=ledger.default_series || 'verified') {
     const daily=ledger.series?.[mode]?.daily || ledger.daily || [];
