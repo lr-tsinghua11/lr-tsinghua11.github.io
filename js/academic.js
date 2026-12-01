@@ -1,4 +1,31 @@
 /* Persisted review layouts are ordinary source data, also used by the live site. */
+/* Keep the current section when switching between matching translated pages. */
+(() => {
+  const normalize = path => path.replace(/^\/en(?=\/)/, '').replace(/index\.html$/, '').replace(/\/$/, '') || '/';
+  const switches = [...document.querySelectorAll('[data-language-switch]')].map(link => ({link, base: new URL(link.href)}));
+  const update = () => {
+    for (const {link, base} of switches) {
+      const target = new URL(base.href);
+      if (target.origin === location.origin && normalize(target.pathname) === normalize(location.pathname)) {
+        let section;
+        try { section = decodeURIComponent(location.hash.slice(1)); } catch (_) {}
+        if (section && (document.getElementById(section) ||
+            (section === 'all' && document.querySelector('[data-notes-filters]')))) target.hash = location.hash;
+      }
+      link.href = target.href;
+    }
+  };
+  window.addEventListener('hashchange', update);
+  window.addEventListener('pageshow', update);
+  for (const {link} of switches) {
+    // Also catch history.pushState() navigation and opening a link in a new tab.
+    link.addEventListener('pointerdown', update);
+    link.addEventListener('focus', update);
+    link.addEventListener('click', update);
+  }
+  update();
+})();
+
 /* Copy also works on the development machine's plain HTTP address. */
 (() => {
   const copyText = async value => {
