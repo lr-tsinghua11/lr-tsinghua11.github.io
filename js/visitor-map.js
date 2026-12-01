@@ -1,17 +1,26 @@
-/* Read the provider's coordinate data as text and render our own SVG. */
+/* Validate the worker's coordinate data and render our own SVG. */
 (() => {
   'use strict';
   const MAX_POINTS=2000;
+  const REQUEST_ALPHABET='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+  const validRequest=value=>typeof value==='string' && /^[a-zA-Z0-9]{50}$/.test(value);
   const validSession=value=>typeof value==='string' && /^[a-zA-Z0-9,-]{16,128}$/.test(value);
   const project=(latitude,longitude)=>({x:(longitude+180)*3,y:(85-latitude)*3});
 
-  // The widget endpoint wraps JSON in an assignment. Extract JSON without ever
-  // evaluating the response or loading the provider's advertising/widget code.
+  // PulseMaps silently returns an empty packet for request IDs of other lengths,
+  // even with HTTP 200. Match the 50-character format used by its official widget.
+  function createRequestId(random=globalThis.crypto){
+    const bytes=new Uint8Array(50);random.getRandomValues(bytes);
+    return [...bytes].map(byte=>REQUEST_ALPHABET[byte%REQUEST_ALPHABET.length]).join('');
+  }
+
+  // Accept JSON from the isolated loader, or a saved provider response. Never
+  // evaluate provider code in the page's main JavaScript context.
   function readPacket(text,requestId){
+    if(!validRequest(requestId))throw new Error('Invalid map request');
     if(typeof text!=='string' || text.length>262144)throw new Error('Invalid map response');
     const input=text.trim();
     if(input.startsWith('{'))return JSON.parse(input);
-    if(!/^[a-zA-Z0-9]{8,80}$/.test(requestId))throw new Error('Invalid map request');
     const prefix=new RegExp('^var\\s+LTF_PM_'+requestId+'\\s*=\\s*').exec(input);
     if(!prefix || input[prefix[0].length]!=='{')throw new Error('Unexpected map response');
     const start=prefix[0].length;
@@ -34,6 +43,8 @@
     if(!packet || typeof packet!=='object' || Array.isArray(packet))throw new Error('Invalid map packet');
     const data=typeof packet.a==='string' ? JSON.parse(packet.a) : packet.a;
     if(!data || !Array.isArray(data.hot) || !Array.isArray(data.rec) || data.hot.length+data.rec.length>MAX_POINTS)throw new Error('Invalid map locations');
+    // Rejected requests also return HTTP 200, with this sentinel and empty data.
+    if(packet.c==='01' && !data.hot.length && !data.rec.length)throw new Error('Map request was not accepted');
     const point=value=>{
       if(!value || !Number.isFinite(value.lat) || Math.abs(value.lat)>90 || !Number.isFinite(value.lon) || Math.abs(value.lon)>180)return null;
       return {...project(value.lat,value.lon),key:value.lat+','+value.lon,
@@ -52,7 +63,7 @@
   }
 
   // The parser is also exercised by the Node tests; it does not depend on the DOM.
-  if(typeof module==='object' && module.exports)module.exports={parseWidgetPayload,project};
+  if(typeof module==='object' && module.exports)module.exports={parseWidgetPayload,project,createRequestId};
   if(typeof document==='undefined')return;
   const map=document.querySelector('[data-visitor-map]');
   if(!map || map.dataset.mapInitialized)return;
@@ -62,6 +73,7 @@
   const en=document.documentElement.lang.startsWith('en');
   const domain=map.dataset.mapDomain;
   const svgNS='http://www.w3.org/2000/svg';
+  const workerSource=new URL('visitor-map-worker.js?v=d54ca1d3fef2',document.currentScript.src);
 
   // The detailed vector geometry is visual only; load it as the footer approaches.
   const showLand=()=>map.querySelectorAll('[data-visitor-land]').forEach(use=>use.setAttribute('href',map.dataset.mapLandSrc));
@@ -110,30 +122,51 @@
     map.dataset.state=data.dots.length ? 'ready' : 'empty';
   }
 
+  function loadPacket(url,requestId){
+    return new Promise((resolve,reject)=>{
+      // The provider rejects fetch/XHR (Sec-Fetch-Dest: empty). A classic worker
+      // imports the data assignment as a script, retaining the site's referrer
+      // without giving the response access to the page or its localStorage.
+      const worker=new Worker(workerSource,{name:'visitor-map-data'});
+      const finish=(error,payload)=>{
+        clearTimeout(timer);worker.terminate();
+        worker.onmessage=worker.onerror=worker.onmessageerror=null;
+        if(error)reject(error);else resolve(payload);
+      };
+      const timer=setTimeout(()=>finish(new Error('Map service timed out')),10000);
+      worker.onmessage=event=>{
+        const reply=event.data;
+        if(!reply || reply.requestId!==requestId || typeof reply.payload!=='string'){
+          finish(new Error('Invalid map reply'));return;
+        }
+        finish(null,reply.payload);
+      };
+      worker.onerror=event=>{event.preventDefault();finish(new Error('Map service unavailable'));};
+      worker.onmessageerror=()=>finish(new Error('Invalid map reply'));
+      try{worker.postMessage({url:url.href,requestId});}
+      catch(error){finish(error);}
+    });
+  }
+
   const load=async()=>{
     if(map.dataset.state)return;
     map.dataset.state='loading';
     caption.textContent=en ? 'Loading visitor locations' : '正在加载访客分布';
-    const controller=new AbortController();
-    const timer=setTimeout(()=>controller.abort(),10000);
     try{
-      const bytes=new Uint8Array(16);crypto.getRandomValues(bytes);
-      const requestId=[...bytes].map(byte=>byte.toString(16).padStart(2,'0')).join('');
+      const requestId=createRequestId();
       const sessionKey='visitor-map-session:'+domain;
       let session='';try{session=sessionStorage.getItem(sessionKey) || '';}catch(_){}
       const url=new URL(map.dataset.mapEndpoint);
       url.search=new URLSearchParams({ranid:requestId,cookie_id:validSession(session) ? session : '',
         link:'https://'+domain+'/',title:document.title.slice(0,80),referrer:'',root:'1',ignore:'0',consent:'',
         clientwidth:String(innerWidth),clientheight:String(innerHeight),tp:String(navigator.maxTouchPoints || 0)});
-      const response=await fetch(url,{mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'origin',signal:controller.signal});
-      if(!response.ok)throw new Error('Map service unavailable');
-      const data=parseWidgetPayload(await response.text(),requestId);
+      const data=parseWidgetPayload(await loadPacket(url,requestId),requestId);
       if(data.session)try{sessionStorage.setItem(sessionKey,data.session);}catch(_){}
       draw(data);
     }catch(_){
       caption.textContent=en ? 'Visitor locations are temporarily unavailable.' : '暂时无法加载访客分布';
       map.dataset.state='unavailable';
-    }finally{clearTimeout(timer);}
+    }
   };
   // One asynchronous geography request per homepage, independent of scrolling.
   const schedule=()=>{
