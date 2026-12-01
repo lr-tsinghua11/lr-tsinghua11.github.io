@@ -1,0 +1,48 @@
+/* Learning_rate: the same small schedule on the site and exported artwork. */
+.learning-rate-mark { display:block; flex:none; width:36px; height:auto; overflow:visible; color:#6785bd; }
+.learning-rate-curve { stroke-dasharray:1; stroke-dashoffset:0; }
+.academic-site #navbar .navbar-brand { display:inline-flex; align-items:center; gap:10px; }
+.academic-site #navbar .navbar-brand .learning-rate-mark { width:34px; }
+.identity-motion:focus-visible { outline:2px solid var(--profile-accent,#6785bd); outline-offset:5px; border-radius:4px; }
+.identity-signature { display:inline-flex; align-items:center; gap:14px; max-width:100%; color:var(--profile-text,#263653); text-decoration:none; }
+.identity-signature:hover { color:var(--profile-text,#263653); text-decoration:none; }
+.identity-avatar { display:block; flex:none; width:56px; height:56px; margin:0; border:3px solid #e5ecf6; border-radius:50%; object-fit:cover; }
+.identity-copy { display:flex; flex-direction:column; gap:5px; min-width:0; }
+.identity-name { display:flex; align-items:center; gap:8px; font-family:var(--english-font,Helvetica,Arial,sans-serif); font-size:20px; font-weight:550; line-height:1.25; letter-spacing:-.02em; white-space:nowrap; }
+.identity-name .learning-rate-mark { width:27px; }
+.identity-owner { padding-left:35px; color:var(--profile-muted,#617696); font-family:var(--ui-font,Helvetica,Arial,sans-serif); font-size:14px; line-height:1.5; }
+.license-box .identity-signature { position:relative; z-index:1; margin:0 0 18px; }
+.reading-site .identity-license { padding:22px 24px; background:var(--profile-bg,#fafbfe); border:1px solid var(--profile-line,#d3dce9); border-radius:8px; }
+.identity-license .license-icon { display:none; }
+.identity-license .license-title { margin:0 0 14px; font-size:15px; line-height:1.6; font-weight:400; }
+.identity-license .license-title a { text-underline-offset:4px; }
+.identity-license .license-title a:hover { text-decoration:underline; }
+.identity-license .license-meta { display:flex; flex-direction:row; justify-content:flex-start; align-items:center; flex-wrap:wrap; gap:10px 24px; }
+.identity-license .license-meta-item { display:flex; align-items:center; gap:8px; margin:0; font-size:13px; line-height:1.6; }
+.identity-license .license-meta-item > div { font-size:13px; line-height:1.6; }
+.identity-license .license-meta-item > div:first-child { margin:0; color:var(--profile-muted,#617696); }
+html[data-user-color-scheme="dark"] .learning-rate-mark { color:#a8c3ed; }
+html[data-user-color-scheme="dark"] .identity-avatar { border-color:#354863; }
+@keyframes learning-rate-draw { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+@keyframes learning-rate-point { 0%,65% { opacity:0; } 100% { opacity:1; } }
+/* One deliberate redraw, with no timers, idle animation, or touch-only hover. */
+@media (prefers-reduced-motion:no-preference) {
+  .identity-motion:focus-visible .learning-rate-curve { animation:learning-rate-draw .7s cubic-bezier(.25,.1,.25,1) both; }
+  .identity-motion:focus-visible .learning-rate-end { animation:learning-rate-point .7s ease both; }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .identity-motion:hover .learning-rate-curve { animation:learning-rate-draw .7s cubic-bezier(.25,.1,.25,1) both; }
+  .identity-motion:hover .learning-rate-end { animation:learning-rate-point .7s ease both; }
+}
+@media (max-width:991px) {
+  .academic-site #navbar .navbar-brand { gap:8px; font-size:20px; }
+  .academic-site #navbar .navbar-brand .learning-rate-mark { width:29px; }
+}
+@media (max-width:380px) {
+  .academic-site #navbar .navbar-brand { gap:6px; font-size:18px; }
+  .academic-site #navbar .navbar-brand .learning-rate-mark { width:25px; }
+  .identity-signature { gap:10px; }
+  .identity-avatar { width:48px; height:48px; }
+  .identity-name { font-size:18px; }
+  .reading-site .identity-license { padding:18px; }
+}
