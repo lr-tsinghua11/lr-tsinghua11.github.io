@@ -244,8 +244,8 @@
         script.addEventListener('error',()=>{clearTimeout(timeout);showSnapshot();observer.disconnect();},{once:true});
         document.body.append(script);
       };
-      if(document.readyState==='complete')loadStatistics();
-      else window.addEventListener('load',loadStatistics,{once:true});
+      if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',loadStatistics,{once:true});
+      else loadStatistics();
     }
   }
 })();

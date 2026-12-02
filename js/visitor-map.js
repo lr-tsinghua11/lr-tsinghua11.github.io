@@ -1,4 +1,4 @@
-/* Validate the worker's coordinate data and render our own SVG. */
+/* Collect visits across the site; render validated coordinates on the homepage. */
 (() => {
   'use strict';
   const MAX_POINTS=2000;
@@ -65,34 +65,43 @@
   // The parser is also exercised by the Node tests; it does not depend on the DOM.
   if(typeof module==='object' && module.exports)module.exports={parseWidgetPayload,project,createRequestId};
   if(typeof document==='undefined')return;
+  const script=document.currentScript;
+  const page=document.documentElement;
   const map=document.querySelector('[data-visitor-map]');
-  if(!map || map.dataset.mapInitialized)return;
-  map.dataset.mapInitialized='true';
-  const caption=map.querySelector('[data-visitor-map-caption]');
-  const description=map.querySelector('[data-visitor-map-description]');
-  const en=document.documentElement.lang.startsWith('en');
-  const domain=map.dataset.mapDomain;
+  // Map attributes also support cached homepage HTML from before sitewide tracking.
+  const domain=script?.dataset.mapDomain || map?.dataset.mapDomain;
+  const endpoint=script?.dataset.mapEndpoint || map?.dataset.mapEndpoint;
+  if(!domain || !endpoint || page.dataset.visitorTracking)return;
+  page.dataset.visitorTracking='pending';
+  const caption=map?.querySelector('[data-visitor-map-caption]');
+  const description=map?.querySelector('[data-visitor-map-description]');
+  const en=page.lang.startsWith('en');
   const svgNS='http://www.w3.org/2000/svg';
-  const workerSource=new URL('visitor-map-worker.js?v=d54ca1d3fef2',document.currentScript.src);
+  const workerSource=new URL('visitor-map-worker.js?v=d54ca1d3fef2',script.src);
+  const setState=(state,message)=>{
+    page.dataset.visitorTracking=state;
+    if(map)map.dataset.state=state;
+    if(caption && message)caption.textContent=message;
+  };
 
   // The detailed vector geometry is visual only; load it as the footer approaches.
-  const showLand=()=>map.querySelectorAll('[data-visitor-land]').forEach(use=>use.setAttribute('href',map.dataset.mapLandSrc));
-  if(typeof IntersectionObserver==='function'){
-    const observer=new IntersectionObserver(entries=>{
-      if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();showLand();}
-    },{rootMargin:'600px'});
-    observer.observe(map);
-  }else showLand();
+  if(map){
+    const showLand=()=>map.querySelectorAll('[data-visitor-land]').forEach(use=>use.setAttribute('href',map.dataset.mapLandSrc));
+    if(typeof IntersectionObserver==='function'){
+      const observer=new IntersectionObserver(entries=>{
+        if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();showLand();}
+      },{rootMargin:'600px'});
+      observer.observe(map);
+    }else showLand();
+  }
 
   const publicHost=location.hostname===domain || location.hostname==='www.'+domain;
   if(!publicHost || document.getElementById('review-bootstrap')){
-    caption.textContent=en ? 'Visitor locations are shown on the live site.' : '访客分布在正式站点显示';
-    map.dataset.state='preview';
+    setState('preview',en ? 'Visitor locations are shown on the live site.' : '访客分布在正式站点显示');
     return;
   }
   if(navigator.globalPrivacyControl===true || navigator.doNotTrack==='1' || window.doNotTrack==='1'){
-    caption.textContent=en ? 'Visitor map disabled by your browser privacy preference.' : '已按浏览器隐私设置关闭访客地图';
-    map.dataset.state='disabled';
+    setState('disabled',en ? 'Visitor map disabled by your browser privacy preference.' : '已按浏览器隐私设置关闭访客地图');
     return;
   }
 
@@ -117,9 +126,7 @@
     map.querySelector('[data-visitor-heat]').replaceChildren(heat);
     map.querySelector('[data-visitor-dots]').replaceChildren(dots);
     const names=[...new Set(data.dots.map(point=>point.label).filter(Boolean))].slice(0,12);
-    if(names.length)description.textContent=en ? 'Recent visitor locations include '+names.join(', ')+'.' : '近期访客来自'+names.join('、')+'等地区。';
-    caption.textContent=data.dots.length ? (en ? 'Recent homepage visitors' : '近期首页访客分布') : (en ? 'No recent visitor locations yet.' : '还没有近期访客地区记录');
-    map.dataset.state=data.dots.length ? 'ready' : 'empty';
+    if(names.length && description)description.textContent=en ? 'Recent visitor locations include '+names.join(', ')+'.' : '近期访客来自'+names.join('、')+'等地区。';
   }
 
   function loadPacket(url,requestId){
@@ -149,30 +156,31 @@
   }
 
   const load=async()=>{
-    if(map.dataset.state)return;
-    map.dataset.state='loading';
-    caption.textContent=en ? 'Loading visitor locations' : '正在加载访客分布';
+    if(page.dataset.visitorTracking!=='pending')return;
+    setState('loading',en ? 'Loading visitor locations' : '正在加载访客分布');
     try{
       const requestId=createRequestId();
       const sessionKey='visitor-map-session:'+domain;
       let session='';try{session=sessionStorage.getItem(sessionKey) || '';}catch(_){}
-      const url=new URL(map.dataset.mapEndpoint);
+      // Keep the actual page path, without query parameters or fragments. root=1
+      // aggregates these visits under one site instead of separate article maps.
+      const pageUrl=new URL('https://'+domain+'/');
+      pageUrl.pathname=location.pathname;
+      const url=new URL(endpoint);
       url.search=new URLSearchParams({ranid:requestId,cookie_id:validSession(session) ? session : '',
-        link:'https://'+domain+'/',title:document.title.slice(0,80),referrer:'',root:'1',ignore:'0',consent:'',
+        link:pageUrl.href,title:document.title.slice(0,80),referrer:'',root:'1',ignore:'0',consent:'',
         clientwidth:String(innerWidth),clientheight:String(innerHeight),tp:String(navigator.maxTouchPoints || 0)});
       const data=parseWidgetPayload(await loadPacket(url,requestId),requestId);
       if(data.session)try{sessionStorage.setItem(sessionKey,data.session);}catch(_){}
-      draw(data);
+      if(map)draw(data);
+      setState(data.dots.length ? 'ready' : 'empty',data.dots.length ?
+        (en ? 'Recent visitor locations' : '近期访客分布') :
+        (en ? 'No recent visitor locations yet.' : '还没有近期访客地区记录'));
     }catch(_){
-      caption.textContent=en ? 'Visitor locations are temporarily unavailable.' : '暂时无法加载访客分布';
-      map.dataset.state='unavailable';
+      setState('unavailable',en ? 'Visitor locations are temporarily unavailable.' : '暂时无法加载访客分布');
     }
   };
-  // One asynchronous geography request per homepage, independent of scrolling.
-  const schedule=()=>{
-    if(typeof requestIdleCallback==='function')requestIdleCallback(load,{timeout:2000});
-    else setTimeout(load,500);
-  };
-  if(document.readyState==='complete')schedule();
-  else window.addEventListener('load',schedule,{once:true});
+  // One request per public page. Slow images must not delay short visits.
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load,{once:true});
+  else load();
 })();
