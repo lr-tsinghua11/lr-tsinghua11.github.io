@@ -1,11 +1,18 @@
 name: scholar-stats
-# Daily Google Scholar citation snapshot -> scholar-data branch.
+# A daily observation, with later retries only when today's record is missing.
 # This workflow file is generated from the Hexo blog source (source/.github/)
 # and is published together with the generated site on main.
 on:
   schedule:
-    - cron: '23 0 * * *'   # 00:23 UTC = 08:23 Beijing
+    - cron: '23 0,4,12 * * *'   # 08:23 Beijing; retry at 12:23 and 20:23
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/scholar-stats.yml'
+      - '.github/scripts/scholar_crawl.py'
+      - '.github/scripts/scholar_sync.py'
+      - 'data/scholar/history-base.json'
 
 permissions:
   contents: write
@@ -13,24 +20,18 @@ permissions:
 jobs:
   snapshot:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     concurrency:
       group: scholar-data
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
         with:
           ref: scholar-data
           path: data-branch
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
-      - run: python .github/scripts/scholar_crawl.py data-branch/citations.json
-      - name: commit & push
-        run: |
-          cd data-branch
-          git config user.name "scholar-stats-bot"
-          git config user.email "actions@users.noreply.github.com"
-          git add citations.json profiles/
-          git diff --cached --quiet || { git commit -m "snapshot $(TZ=Asia/Shanghai date +%F)"; git push; }
+      - name: Collect, validate and publish daily data
+        run: python .github/scripts/scholar_sync.py --repository data-branch --history-base data/scholar/history-base.json --attempts 3

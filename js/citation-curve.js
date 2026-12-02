@@ -126,6 +126,11 @@
   }
   // Store only daily changes. Repeated dates and values are restored exactly on demand.
   function compactDaily(points) {
+    const split=points.findIndex(point=>point.kind!=='publication');
+    if (split>0 && points.slice(split).every(point=>point.kind==='snapshot')) {
+      const history=compactDaily(points.slice(0,split));
+      return history.format==='daily-changes-v1' ? {format:'citation-history-v1',history,observations:points.slice(split)} : points;
+    }
     if (!points.length || points.some(point=>point.kind!=='publication')) return points;
     const start=Date.parse(points[0].date+'T00:00:00Z'),changes=[];
     for (let i=0;i<points.length;i++) {
@@ -137,6 +142,18 @@
   }
   function expandDaily(payload) {
     if (Array.isArray(payload)) return payload;
+    if (payload?.format==='citation-history-v1') {
+      if (payload.history?.format!=='daily-changes-v1' || !Array.isArray(payload.observations)) throw new TypeError('Invalid citation history');
+      const history=expandDaily(payload.history);
+      let previous=history.at(-1).date;
+      for (const row of payload.observations) {
+        if (row?.kind!=='snapshot' || !/^\d{4}-\d{2}-\d{2}$/.test(row.date) ||
+            !Number.isFinite(Date.parse(row.date)) || new Date(row.date).toISOString().slice(0,10)!==row.date ||
+            row.date<=previous || !Number.isSafeInteger(row.value) || row.value<0) throw new TypeError('Invalid citation observation');
+        previous=row.date;
+      }
+      return [...history,...payload.observations];
+    }
     if (!payload || payload.format!=='daily-changes-v1' || !Number.isSafeInteger(payload.days) ||
         payload.days<1 || payload.days>36600 || !/^\d{4}-\d{2}-\d{2}$/.test(payload.start) ||
         !Array.isArray(payload.changes) || !payload.changes.length) throw new TypeError('Invalid daily citation data');
@@ -171,6 +188,9 @@
   }
   function description(point,metric,en=false,basis='scholar',mode='verified') {
     const value=readout(point,metric,en);
+    if (basis==='daily') return value+(en
+      ? '. Earlier dates use saved citation records; recent values are daily Google Scholar observations. Use the arrow keys to explore.'
+      : '。早期按引用记录回溯，近期从 Google Scholar 每日更新。用左右方向键查看各次记录。');
     if (basis==='publication' && mode==='estimated') return value+(en ? '. ' : '。')+publicationCopy(en).ariaNote;
     if (basis==='publication') return en
       ? value+'. Retrospective counts from saved citation records with verified publication dates. Use the arrow keys to inspect each day.'

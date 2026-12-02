@@ -184,7 +184,8 @@ def fetch_profile(user=USER):
     pages, evidence = [], []
     for start in range(0, 10000, 100):
         url = profile_url(user, start)
-        request = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept-Language': 'en'})
+        request = urllib.request.Request(url, headers={
+            'User-Agent': UA, 'Accept-Language': 'en', 'Cache-Control': 'no-cache'})
         try:
             with urllib.request.urlopen(request, timeout=35) as response:
                 raw = response.read()
@@ -200,6 +201,22 @@ def fetch_profile(user=USER):
             return reconcile(pages), evidence, observed_at
         time.sleep(3)
     raise InvalidProfile('Profile pagination limit reached')
+
+
+def fetch_with_retries(user=USER, attempts=3, delays=(20, 60)):
+    """Retry a whole observation; never combine pages from separate attempts."""
+    if not 1 <= attempts <= 5:
+        raise ValueError('Expected between one and five attempts')
+    for attempt in range(attempts):
+        try:
+            return fetch_profile(user)
+        except (InvalidProfile, OSError, urllib.error.URLError) as exc:
+            if attempt + 1 == attempts:
+                raise
+            delay = delays[min(attempt, len(delays) - 1)]
+            print(f'Scholar attempt {attempt + 1} failed: {exc}; retrying in {delay}s',
+                  file=sys.stderr, flush=True)
+            time.sleep(delay)
 
 
 def compatibility_counts(publications):
@@ -255,6 +272,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
     parser.add_argument('--user', default=USER)
+    parser.add_argument('--attempts', type=int, default=3)
     parser.add_argument('--profile-html', type=Path, action='append', default=[])
     parser.add_argument('--profile-url', action='append', default=[], help='Actual request URL, in the same order as --profile-html')
     parser.add_argument('--observed-at', help='Actual retrieval timestamp for saved HTML, including timezone')
@@ -275,7 +293,7 @@ def main():
                 parser.error('--observed-at is only valid with --profile-html')
             if args.profile_url:
                 parser.error('--profile-url is only valid with --profile-html')
-            data, evidence, observed = fetch_profile(args.user)
+            data, evidence, observed = fetch_with_retries(args.user, args.attempts)
         snap = save_observation(args.output, data, evidence, observed, args.user)
         print(f"Recorded {snap['d']}: {snap['paper_count']} papers, "
               f"{snap['total']} citations, h-index {snap['h']}, i10-index {snap['i10']}; all reconciled")

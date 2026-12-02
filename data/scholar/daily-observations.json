@@ -689,6 +689,21 @@
       "date": "2026-11-29",
       "total": 4696,
       "h": 14
+    },
+    {
+      "date": "2026-11-30",
+      "total": null,
+      "h": null
+    },
+    {
+      "date": "2026-12-01",
+      "total": null,
+      "h": null
+    },
+    {
+      "date": "2026-12-02",
+      "total": 4708,
+      "h": 14
     }
   ],
   "provenance": {
@@ -715,6 +730,19 @@
         "i10": 15
       },
       "sha256": "0a825d817ce4f8230fff28d66506b8c08dc8918201220a18f48e4f90b087f991"
+    },
+    "2026-12-02": {
+      "source": "Google Scholar profile",
+      "url": "https://scholar.google.com/citations?user=-MGuqDcAAAAJ&hl=en&pagesize=100&cstart=0",
+      "retrieved_at": "2026-12-02T06:47:49.034954+00:00",
+      "timezone": "Asia/Shanghai",
+      "profile_entries": 17,
+      "reconciliation": {
+        "total": 4708,
+        "h": 14,
+        "i10": 15
+      },
+      "sha256": "fdfcf638b8342b9234bba08dc61d179735b04eb9b01680b23968e221628555d5"
     }
   }
 }
