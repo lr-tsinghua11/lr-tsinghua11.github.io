@@ -666,7 +666,7 @@
       svg.querySelector('[data-citation-xaxis]').replaceChildren(...xaxis);
 
       const last = points.at(-1);
-      const line=hindex || basis==='publication' ? window.LRCitationCurve.steps(points) : window.LRCitationCurve.paths(points).line;
+      const line=hindex || basis==='publication' || basis==='daily' ? window.LRCitationCurve.steps(points) : window.LRCitationCurve.paths(points).line;
       svg.querySelector('.citation-area').setAttribute('d',line+` L${last.x},${base} L${points[0].x},${base} Z`);
       svg.querySelector('.citation-series').setAttribute('d',line);
       svg.querySelector('[data-citation-dots]').replaceChildren(...[last].flatMap(point => {
@@ -702,7 +702,7 @@
         if (points[mid].x < position.x) low = mid + 1;
         else high = mid;
       }
-      show(hindex || basis==='publication' ? (low>0 && points[low].x>position.x ? low-1 : low)
+      show(hindex || basis==='publication' || basis==='daily' ? (low>0 && points[low].x>position.x ? low-1 : low)
         : low>0 && Math.abs(points[low-1].x-position.x)<Math.abs(points[low].x-position.x) ? low-1 : low);
     };
     surface.addEventListener('pointermove', inspect);

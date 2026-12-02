@@ -12,8 +12,10 @@
     Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
   const formatMetric = value => Intl.NumberFormat('en-US', value < 1_000_000 ? {} : {notation:'compact', maximumFractionDigits:1}).format(value);
   const snapshotsFrom = (rows, through=today()) => Array.isArray(rows) ? rows.filter(row =>
-    row && dateIsValid(row.d) && row.d <= through && integer(row.total) && integer(row.h)
-  ).map(row => ({d:row.d, total:row.total, h:row.h})).sort((a,b) => a.d.localeCompare(b.d)) : [];
+    row && dateIsValid(row.d) && row.d <= through && integer(row.total) && integer(row.h) &&
+    (!row.observed_at || (Number.isFinite(Date.parse(row.observed_at)) && Date.parse(row.observed_at)<=Date.now()+5*60*1000 && calendarDay(Date.parse(row.observed_at))===row.d))
+  ).map(row => ({d:row.d, total:row.total, h:row.h,...(row.observed_at ? {observed_at:row.observed_at} : {})}))
+    .sort((a,b) => a.d.localeCompare(b.d)) : [];
   function recordedPoints(rows=[]) {
     const valid=Array.isArray(rows) ? rows.filter(row =>
       Array.isArray(row) && dateIsValid(row[0]) && row[0]<=today() && integer(row[1])
@@ -43,6 +45,62 @@
     const data=seriesWithHistory(points.filter(p=>p.kind==='history').map(p=>[p.date,p.value]),[...recorded]);
     const hindex=seriesWithHistory(hindexPoints.filter(p=>p.kind==='partial').map(p=>[p.date,p.value]),[...hRecorded],'partial');
     return {data, latest, hindex};
+  }
+  function mergeDailyScholar(points, baseline, snapshots=[], hindexPoints=[], cutoff) {
+    if (!dateIsValid(cutoff)) throw new TypeError('Missing citation history cutoff');
+    const hByDay=new Map(hindexPoints.filter(p=>p.kind==='snapshot').map(p=>[p.date,p.value]));
+    const saved=points.filter(p=>p.kind==='snapshot' && hByDay.has(p.date))
+      .map(p=>({d:p.date,total:p.value,h:hByDay.get(p.date)}));
+    const byDay=new Map(snapshotsFrom(saved).filter(row=>row.d>=cutoff).map(row=>[row.d,row]));
+    const base={d:baseline.date,total:baseline.total,h:baseline.h,...(baseline.observed_at ? {observed_at:baseline.observed_at} : {})};
+    if (snapshotsFrom([base]).length && base.d>=cutoff) byDay.set(base.d,base);
+    for (const row of snapshotsFrom(snapshots)) {
+      if (row.d<cutoff) continue;
+      const prior=byDay.get(row.d);
+      // A newer timestamp can replace a same-day value, including a downward correction.
+      if (prior && (!row.observed_at || (prior.observed_at && Date.parse(row.observed_at)<=Date.parse(prior.observed_at)))) continue;
+      byDay.set(row.d,row);
+    }
+    const observations=[...byDay.values()].sort((a,b)=>a.d.localeCompare(b.d));
+    const early=rows=>rows.filter(p=>p.kind==='publication' && p.date<cutoff);
+    const last=observations.at(-1);
+    return {
+      data:[...early(points),...observations.map(row=>({date:row.d,value:row.total,kind:'snapshot'}))],
+      hindex:[...early(hindexPoints),...observations.map(row=>({date:row.d,value:row.h,kind:'snapshot'}))],
+      latest:last ? {date:last.d,total:last.total,h:last.h,...(last.observed_at ? {observed_at:last.observed_at} : {})} : {...baseline}
+    };
+  }
+  function scholarPayload(payload) {
+    if (Array.isArray(payload)) {
+      const snapshots=snapshotsFrom(payload);
+      return snapshots.length ? {snapshots} : null;
+    }
+    if (payload?.schema_version!==1 || payload.user!=='-MGuqDcAAAAJ' || !payload.latest) return null;
+    const snapshots=snapshotsFrom(payload.snapshots),last=snapshots.at(-1);
+    if (!last || ['d','total','h','observed_at'].some(key=>last[key]!==payload.latest[key])) return null;
+    if (!/^profiles\/\d{4}-\d{2}-\d{2}\/\d{8}T\d{12}Z\.json$/.test(payload.profile_path || '')) return null;
+    return {snapshots,latest:payload.latest,profile_path:payload.profile_path};
+  }
+  function scholarCacheFresh(cache, now=Date.now()) {
+    if (!cache || !Number.isFinite(cache.checkedAt) || cache.checkedAt<=0 || cache.checkedAt>now ||
+        calendarDay(cache.checkedAt)!==calendarDay(now)) return false;
+    const latest=snapshotsFrom(cache.payload?.snapshots,calendarDay(now)).at(-1);
+    const interval=latest?.d===calendarDay(now) ? 60*60*1000 : 15*60*1000;
+    return now-cache.checkedAt<interval;
+  }
+  function validScholarProfile(profile, latest) {
+    if (profile?.schema_version!==2 || profile.user!=='-MGuqDcAAAAJ' || !Array.isArray(profile.publications) ||
+        !latest || !snapshotsFrom([profile]).length || ['d','observed_at','total','h','i10','paper_count'].some(key=>profile[key]!==latest[key])) return false;
+    const papers=profile.publications;
+    if (papers.length!==profile.paper_count || new Set(papers.map(p=>p.id)).size!==papers.length ||
+        papers.some(p=>!p.id || typeof p.title!=='string' || !integer(p.citations))) return false;
+    try {
+      if (papers.some(p=>[p.detail_url,...(p.cited_by_url ? [p.cited_by_url] : [])].some(url=>
+        new URL(url).origin!=='https://scholar.google.com'))) return false;
+    } catch (_) {return false;}
+    const counts=papers.map(p=>p.citations).sort((a,b)=>b-a);
+    return counts.reduce((a,b)=>a+b,0)===profile.total && counts.filter((n,i)=>n>=i+1).length===profile.h &&
+      counts.filter(n=>n>=10).length===profile.i10;
   }
   function metricFrom(provider, payload, date=today()) {
     if (!payload || !dateIsValid(date)) return null;
@@ -83,7 +141,7 @@
       ? `GitHub · ${exact(metric.stars)} stars · ${en ? 'as of' : '截至'} ${metric.date}`
       : `Hugging Face · ${exact(metric.downloads)} ${en ? 'total downloads' : '累计下载'} · ${en ? 'as of' : '截至'} ${metric.date}`;
   }
-  if (typeof module !== 'undefined' && module.exports) module.exports = {snapshotsFrom,recordedPoints,seriesWithHistory,mergeScholar,metricFrom,modelSeriesFrom,metricDescription,formatMetric,calendarDay};
+  if (typeof module !== 'undefined' && module.exports) module.exports = {snapshotsFrom,recordedPoints,seriesWithHistory,mergeScholar,mergeDailyScholar,scholarPayload,scholarCacheFresh,validScholarProfile,metricFrom,modelSeriesFrom,metricDescription,formatMetric,calendarDay};
   if (typeof document === 'undefined') return;
 
   const en=document.documentElement.lang.startsWith('en');
@@ -95,7 +153,7 @@
   const fetchJSON = async (url,withLinks=false) => {
     const controller=new AbortController(), timer=setTimeout(() => controller.abort(),5500);
     try {
-      const response=await fetch(url,{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+      const response=await fetch(url,{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-cache'});
       if (!response.ok) throw Error('Public data unavailable');
       const data=await response.json();
       return withLinks ? {data,links:response.headers.get('Link') || ''} : data;
@@ -123,9 +181,47 @@
     const fallback=url.replace('https://raw.githubusercontent.com/lr-tsinghua11/lr-tsinghua11.github.io/scholar-data/',
       'https://cdn.jsdelivr.net/gh/lr-tsinghua11/lr-tsinghua11.github.io@scholar-data/');
     for (const source of new Set([url,fallback])) {
-      try {const data=parse(await fetchJSON(source)); if (data.length) return data;} catch (_) {}
+      try {const data=parse(await fetchJSON(source)); if (data && (!Array.isArray(data) || data.length)) return data;} catch (_) {}
     }
     throw Error('No valid Scholar records');
+  };
+
+  const profileRequests=new Map();
+  const refreshRecordDetails = async (payload,config) => {
+    const records=document.querySelector('[data-scholar-records]');
+    if (!records || !payload.profile_path || !payload.latest) return;
+    const cacheKey='rui-profile:scholar-profile:v1';
+    let profile=readCache(cacheKey);
+    if (!validScholarProfile(profile,payload.latest)) {
+      const url=config.sources.snapshots.replace(/[^/]+$/,payload.profile_path);
+      if (!profileRequests.has(url)) profileRequests.set(url,getFeed(url,value=>validScholarProfile(value,payload.latest) ? value : null));
+      try {profile=await profileRequests.get(url);writeCache(cacheKey,profile);}
+      catch (_) {return;}
+      finally {profileRequests.delete(url);}
+    }
+    if (editing() || Date.parse(profile.observed_at)<Date.parse(records.dataset.scholarObserved)) return;
+    records.dataset.scholarObserved=profile.observed_at;
+    records.querySelectorAll('[data-scholar-record-value]').forEach(node=>{
+      node.textContent=profile[node.dataset.scholarRecordValue].toLocaleString('en-US');
+    });
+    const time=records.querySelector('[data-scholar-observed]');
+    time.dateTime=profile.observed_at;
+    time.textContent=new Intl.DateTimeFormat(en ? 'en-GB' : 'zh-CN',{
+      timeZone:'Asia/Shanghai',dateStyle:'medium',timeStyle:'short'}).format(new Date(profile.observed_at));
+    const rows=profile.publications.map(paper=>{
+      const row=document.createElement('tr'),title=document.createElement('td'),count=document.createElement('td');
+      const link=document.createElement('a');
+      link.href=paper.detail_url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=paper.title;
+      title.append(link);
+      if (paper.cited_by_url) {
+        const cited=document.createElement('a');
+        cited.href=paper.cited_by_url;cited.target='_blank';cited.rel='noopener noreferrer';
+        cited.setAttribute('aria-label',(en ? 'Papers citing: ' : '查看引用论文：')+paper.title);
+        cited.textContent=paper.citations.toLocaleString('en-US');count.append(cited);
+      } else count.textContent=paper.citations.toLocaleString('en-US');
+      row.append(title,count);return row;
+    });
+    records.querySelector('[data-scholar-papers]').replaceChildren(...rows);
   };
 
   const refreshers=[];
@@ -133,9 +229,9 @@
     const config=JSON.parse(node.textContent), section=node.closest('.citations-section');
     const figure=section.querySelector('[data-citation-metric="citations"]');
     const hFigure=section.querySelector('[data-citation-metric="hindex"]');
-    const original=JSON.parse(figure.querySelector('[data-citation-data]').textContent);
-    const originalH=hFigure ? JSON.parse(hFigure.querySelector('[data-citation-data]').textContent) : [];
-    const key='rui-profile:scholar:v1', status=section.querySelector('[data-scholar-status]');
+    const original=window.LRCitationCurve.expandDaily(JSON.parse(figure.querySelector('[data-citation-data]').textContent));
+    const originalH=hFigure ? window.LRCitationCurve.expandDaily(JSON.parse(hFigure.querySelector('[data-citation-data]').textContent)) : [];
+    const key='rui-profile:scholar:v2', status=section.querySelector('[data-scholar-status]');
     let cached=readCache(key), busy=false, pending=null;
     const apply = () => {
       if (!pending || editing()) return;
@@ -147,13 +243,20 @@
       const dates=[...data,...hindex].map(point=>point.date).sort();
       section.dataset.citationStart=dates[0];
       section.dataset.citationEnd=dates.at(-1);
-      figure.dispatchEvent(new CustomEvent('lr:citations-updated',{detail:data}));
-      hFigure?.dispatchEvent(new CustomEvent('lr:citations-updated',{detail:hindex}));
+      for (const [chart,values,metric] of [[figure,data,'citations'],[hFigure,hindex,'hindex']]) {
+        if (!chart) continue;
+        // Charts initialize on scroll. Persist the payload before dispatching the update.
+        chart.querySelector('[data-citation-data]').textContent=JSON.stringify(window.LRCitationCurve.compactDaily(values));
+        chart.querySelector('desc').textContent=window.LRCitationCurve.description(values.at(-1),metric,en,section.dataset.citationBasis);
+        chart.dispatchEvent(new CustomEvent('lr:citations-updated',{detail:values}));
+      }
+      void refreshRecordDetails(cached?.payload || {},config);
     };
     const accept = payload => {
       if (!payload || !Array.isArray(payload.snapshots)) return;
-      // Keep the site's labelled history; cached history cannot replace it or the snapshots.
-      pending=mergeScholar(original,config.snapshot,payload.snapshots,originalH);
+      // The retrospective prefix stays unchanged; only real later observations extend it.
+      pending=config.cutoff ? mergeDailyScholar(original,config.snapshot,payload.snapshots,originalH,config.cutoff)
+        : mergeScholar(original,config.snapshot,payload.snapshots,originalH);
       apply();
     };
     const checked = (date, latest) => {
@@ -163,13 +266,14 @@
     accept(cached?.payload);
     if (Number.isFinite(cached?.checkedAt) && cached.checkedAt > 0 && cached.checkedAt <= Date.now()) checked(calendarDay(cached.checkedAt),pending?.latest.date || config.snapshot.date);
     const refresh = async () => {
-      if (busy || fresh(cached)) return;
+      if (busy || scholarCacheFresh(cached)) return;
       busy=true;
       try {
-        const payload={snapshots:await getFeed(config.sources.snapshots,snapshotsFrom)};
+        const payload=await getFeed(config.sources.snapshots,scholarPayload);
+        if (!payload.snapshots.length) throw Error('No Scholar observations');
         cached={checkedAt:Date.now(),payload};writeCache(key,cached);accept(payload);
         checked(today(),pending.latest.date);
-        status.dataset.refreshState='checked';
+        status.dataset.refreshState=pending.latest.date===today() ? 'checked' : 'stale';
       } catch (_) {
         status.dataset.refreshState='offline';
         status.title=en ? 'Citations could not be updated. Showing the latest saved record.' : '引用数据暂时无法更新，当前显示最近保存的记录。';
@@ -278,5 +382,5 @@
   const refreshAll = () => refreshers.forEach(refresh => {void refresh();});
   refreshAll();
   document.addEventListener('visibilitychange',() => {if (!document.hidden) refreshAll();});
-  setInterval(() => {if (!document.hidden) refreshAll();},60*60*1000);
+  setInterval(() => {if (!document.hidden) refreshAll();},15*60*1000);
 })();
