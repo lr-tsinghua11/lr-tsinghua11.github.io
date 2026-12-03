@@ -54,6 +54,7 @@ I am a second-year Ph.D. student in the Knowledge Engineering Group (KEG), Depar
 - [李宏毅机器学习笔记](https://learningrate1.com/2023/02/21/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%A7%91%E5%AD%A6/%E6%9D%8E%E5%AE%8F%E6%AF%85%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/): 李宏毅机器学习课程笔记，整理模型偏差与优化问题、鞍点、batch size、Momentum、Adagrad、RMSProp、Adam、学习率调度、warm-up 和过拟合。
 - [初等数论作业合集（1-15）](https://learningrate1.com/2022/06/17/%E6%95%B0%E7%90%86%E5%9F%BA%E7%A1%80/%E5%88%9D%E7%AD%89%E6%95%B0%E8%AE%BA%E4%BD%9C%E4%B8%9A%E5%90%88%E9%9B%86%EF%BC%881-15%EF%BC%89/): 初等数论的 15 次作业，按次数查看题目与解答，也可下载完整 PDF。
 - [Rust 课堂笔记：所有权、借用与并发](https://learningrate1.com/2022/09/11/%E7%BC%96%E7%A8%8B/Rust%20%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1%E8%AF%BE%E5%A0%82%E7%AC%94%E8%AE%B0/): Rust 程序设计课堂笔记，整理所有权与借用、模式匹配、错误处理、泛型与 trait、生命周期、智能指针，以及线程、互斥锁和通道的用法。
+- [高等代数选讲作业：线性空间、Jordan 标准形与张量](https://learningrate1.com/2022/03/16/%E6%95%B0%E7%90%86%E5%9F%BA%E7%A1%80/%E9%AB%98%E4%BB%A3%E9%80%89%E8%AE%B2%E9%83%A8%E5%88%86%E4%BD%9C%E4%B8%9A/): 高等代数选讲的课程作业与个人解答，内容包括线性空间、Jordan 标准形、Vandermonde 矩阵、对偶空间和张量。保留原题、证明与计算过程。
 - [实验数据线性拟合](https://learningrate1.com/tools/linear-fit/): 粘贴两列数据，计算拟合参数并导出 SVG 图。
 
 ## Profiles

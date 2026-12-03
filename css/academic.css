@@ -433,6 +433,14 @@ html[data-user-color-scheme="dark"] [data-topic="life"] { --topic-ink:#dab5c5; -
 
 .archive-year { font-family:var(--english-font); font-size:25px; color:var(--profile-iris); font-weight:400; margin:33px 0 20px; }
 .archive-directory .pagination { margin-top:34px; }
+.reading-breadcrumbs.collection-breadcrumbs ol { justify-content:flex-start; }
+.collection-intro { color:var(--profile-muted); }
+.collection-guide { margin:14px 0 34px; padding:22px 0; border-block:1px solid var(--profile-line); }
+.collection-guide h2 { margin:0 0 17px; font-size:20px; font-weight:550; }
+.collection-guide ul { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:18px 28px; list-style:none; padding:0; margin:0; }
+.collection-guide li { min-width:0; }
+.collection-guide a { font-size:17px; font-weight:550; line-height:1.65; color:var(--profile-accent); overflow-wrap:anywhere; }
+.collection-guide p { margin:7px 0 0; color:var(--profile-muted); font-size:15px; line-height:1.8; }
 .archive-by-year .directory-heading { padding-bottom:0; }
 .archive-by-year .directory-heading > p:last-child { margin-bottom:0; }
 .archive-filter { margin-top:18px; padding:10px 0 14px; }
