@@ -35,7 +35,7 @@ Fluid.plugins = {
 
     jQuery(selector || '.markdown-body :not(a) > img, .markdown-body > img').each(function() {
       var $image = jQuery(this);
-      var imageUrl = $image.attr('data-src') || $image.attr('src') || '';
+      var imageUrl = $image.attr('data-original-src') || $image.attr('data-src') || $image.attr('src') || '';
       if (CONFIG.image_zoom.img_url_replace) {
         var rep = CONFIG.image_zoom.img_url_replace;
         var r1 = rep[0] || '';
@@ -85,6 +85,9 @@ Fluid.plugins = {
     jQuery(selector || `.markdown-body > p > img, .markdown-body > figure > img,
       .markdown-body > p > a.fancybox, .markdown-body > figure > a.fancybox`).each(function() {
       var $target = jQuery(this);
+      var $captionImage = $target.is('img') ? $target : $target.find('img').first();
+      // Accessible descriptions should not add duplicate visible captions to older articles.
+      if ($captionImage.is('[data-reviewed-alt]')) { return; }
       var $figcaption = $target.next('figcaption');
       if ($figcaption.length !== 0) {
         $figcaption.addClass('image-caption');

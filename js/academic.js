@@ -468,13 +468,19 @@
       return {left, right: left + renderedWidth};
     };
     const align = () => {
-      steps.forEach(step => {
-        const left = imageEdges(step.previousElementSibling?.querySelector('.benchmark-figure img'));
-        const right = imageEdges(step.nextElementSibling?.querySelector('.benchmark-figure img'));
+      const bounds = new Map(images.map(image => [image, imageEdges(image)]));
+      const offsets = steps.map(step => {
+        const left = bounds.get(step.previousElementSibling?.querySelector('.benchmark-figure img'));
+        const right = bounds.get(step.nextElementSibling?.querySelector('.benchmark-figure img'));
         if (!left || !right) return;
         const box = step.getBoundingClientRect();
         const offset = (left.right + right.left) / 2 - (box.left + box.width / 2);
-        step.style.setProperty('--benchmark-step-offset', offset.toFixed(2) + 'px');
+        return offset.toFixed(2) + 'px';
+      });
+      steps.forEach((step, index) => {
+        if (offsets[index] && step.style.getPropertyValue('--benchmark-step-offset') !== offsets[index]) {
+          step.style.setProperty('--benchmark-step-offset', offsets[index]);
+        }
       });
     };
     let frame = null;
@@ -482,14 +488,30 @@
       if (frame !== null) return;
       frame = requestAnimationFrame(() => { frame = null; align(); });
     };
-    if ('ResizeObserver' in window) {
-      const observer = new ResizeObserver(schedule);
+    let initialized = false;
+    const initialize = () => {
+      if (initialized) return;
+      initialized = true;
+      if ('ResizeObserver' in window) {
+        const observer = new ResizeObserver(schedule);
+        observer.observe(row);
+        images.forEach(image => observer.observe(image));
+      } else window.addEventListener('resize', schedule);
+      images.forEach(image => image.addEventListener('load', schedule));
+      document.fonts?.ready.then(schedule);
+      schedule();
+    };
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        observer.disconnect();
+        initialize();
+      }, {rootMargin:'320px'});
       observer.observe(row);
-      images.forEach(image => observer.observe(image));
-    } else window.addEventListener('resize', schedule);
-    images.forEach(image => image.addEventListener('load', schedule));
-    document.fonts?.ready.then(schedule);
-    align();
+    } else initialize();
+    row.addEventListener('focusin', initialize, {once:true});
+    window.addEventListener('beforeprint', () => { initialize(); align(); });
+    document.addEventListener('lr:review-mode', event => { if (event.detail?.active) initialize(); });
   });
 })();
 

@@ -53,6 +53,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://learningrate1.com/#rui-lu","name":"Rui Lu","alternateName":["鲁睿","Learning_rate"],"url":"https://learningrate1.com/","image":"https://learningrate1.com/img/profile/avatar.webp","email":"lu-r21@mails.tsinghua.edu.cn","sameAs":["https://scholar.google.com/citations?user=-MGuqDcAAAAJ","https://github.com/lr-tsinghua11","https://twitter.com/lru43402768","https://www.zhihu.com/people/er-ji-yi-4"],"jobTitle":"Ph.D. student in Computer Science","affiliation":[{"@type":"CollegeOrUniversity","name":"Tsinghua University","url":"https://www.tsinghua.edu.cn/"},{"@type":"Organization","name":"Knowledge Engineering Group (KEG), Tsinghua University","url":"https://keg.cs.tsinghua.edu.cn/"}],"alumniOf":{"@type":"CollegeOrUniversity","name":"Tsinghua University"},"hasCredential":{"@type":"EducationalOccupationalCredential","name":"Bachelor of Science in Mathematics and Physics; Bachelor of Engineering in Software Engineering","credentialCategory":"Bachelor's degree","recognizedBy":{"@type":"CollegeOrUniversity","name":"Tsinghua University"}},"knowsAbout":["Deep Search","Multi-turn agentic reinforcement learning","Multi-agent collaboration","Terminal agents","AI for Science"],"description":"我是清华大学计算机系 KEG 实验室的直博二年级学生，自 2023 年起在智谱从事大模型训练工作。作为 GLM-4.5 / GLM-5 的核心贡献者，我负责优化基座模型的深度搜索（Deep Search）能力。我主要研究多轮强化学习与多智能体协作（Multi-turn Agentic RL & Multi-Agent Collaboration），近期在研究终端智能体（Terminal Agent），对大模型在科学研究中的应用（AI for Science）也很感兴趣。欢迎添加微信（微信号：learning_rate）和我交流！"},{"@type":"WebSite","@id":"https://learningrate1.com/#website","url":"https://learningrate1.com/","name":"鲁睿 Rui Lu · Learning_rate","alternateName":"Learning_rate","inLanguage":["zh-CN","en"],"author":{"@id":"https://learningrate1.com/#rui-lu"}},{"@type":"BreadcrumbList","@id":"https://learningrate1.com/notes/llm-reasoning/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"个人简介","item":"https://learningrate1.com/"},{"@type":"ListItem","position":2,"name":"文章","item":"https://learningrate1.com/notes/"},{"@type":"ListItem","position":3,"name":"研究笔记","item":"https://learningrate1.com/notes/#research"}]},{"@type":"BlogPosting","@id":"https://learningrate1.com/notes/llm-reasoning/#article","url":"https://learningrate1.com/notes/llm-reasoning/","mainEntityOfPage":{"@id":"https://learningrate1.com/notes/llm-reasoning/#page"},"headline":"大模型推理论文笔记：强化学习、熵与推理时计算","description":"大模型推理论文阅读笔记，记录强化学习中的熵变化、PPO 与 GRPO、过程奖励，以及推理时计算和工具使用。按阅读月份整理方法、公式与原论文图表。","image":"https://learningrate1.com/img/social/9f784f40cc570e2c2395.png","inLanguage":"zh-CN","author":{"@id":"https://learningrate1.com/#rui-lu"},"articleSection":"研究笔记","datePublished":"2025-07-23T03:56:22.000Z","dateModified":"2026-11-26T16:00:00.000Z","isPartOf":{"@id":"https://learningrate1.com/#website"}},{"@type":"WebPage","@id":"https://learningrate1.com/notes/llm-reasoning/#page","url":"https://learningrate1.com/notes/llm-reasoning/","name":"大模型推理论文笔记：强化学习、熵与推理时计算 | 鲁睿 Rui Lu","description":"大模型推理论文阅读笔记，记录强化学习中的熵变化、PPO 与 GRPO、过程奖励，以及推理时计算和工具使用。按阅读月份整理方法、公式与原论文图表。","inLanguage":"zh-CN","dateModified":"2026-11-26T16:00:00.000Z","isPartOf":{"@id":"https://learningrate1.com/#website"},"breadcrumb":{"@id":"https://learningrate1.com/notes/llm-reasoning/#breadcrumb"},"mainEntity":{"@id":"https://learningrate1.com/notes/llm-reasoning/#article"}}]}</script>
   <title>大模型推理论文笔记：强化学习、熵与推理时计算 | 鲁睿 Rui Lu</title>
 
+  <link rel="preload" href="/fonts/reading/wenkai.56b277961585.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/reading/wenkai.052cb8e05143.woff2" as="font" type="font/woff2" crossorigin>
   <link  rel="stylesheet" href="/lib/bootstrap/css/bootstrap.min.css" />
 
 
@@ -87,14 +88,14 @@
 
 
   
-  <link  rel="stylesheet" href="/css/site.0b776a0ddccf.css" />
+  <link  rel="stylesheet" href="/css/site.74dd7f32aeef.css" />
   
 
 
-  <style data-reading-fonts>@font-face{font-family:"LR WenKai";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/reading/wenkai.bb97e8c8a4ab.woff2") format("woff2");unicode-range:U+2014,U+201C-201D,U+2197,U+3001-3002,U+4E00,U+4E09-4E0B,U+4E0D-4E0E,U+4E14,U+4E1A,U+4E24-4E25,U+4E2A,U+4E2D,U+4E3A-4E3B,U+4E48-4E49,U+4E4B,U+4E58,U+4E5F-4E60,U+4E86,U+4E8B-4E8C,U+4E8E,U+4E92,U+4E9B,U+4EA4,U+4EBA,U+4EC5,U+4ECB,U+4ECE,U+4EE3-4EE5,U+4EEC,U+4EF6-4EF7,U+4EFB,U+4EFD,U+4F18,U+4F1A,U+4F20,U+4F3C,U+4F46,U+4F4D,U+4F53,U+4F55,U+4F59,U+4F5C,U+4F7F,U+4F8B,U+4F9D,U+4FBF,U+4FDD,U+4FE1,U+5019,U+503C,U+5047,U+504F,U+505A,U+5076,U+50CF,U+5143,U+5145,U+5148,U+5165,U+5168,U+516C,U+5171,U+5173,U+5176-5177,U+5185,U+518D,U+5199,U+51B3,U+51B5,U+51C6,U+51CF,U+51E0,U+51FA,U+51FD,U+5206-5207,U+5217,U+5219,U+521D,U+5224,U+5229,U+522B,U+5230,U+5236,U+524D,U+5269,U+529B,U+529F-52A1,U+52A8,U+5305,U+5316,U+533A,U+534A,U+534F,U+5355,U+5373,U+5377,U+539F,U+53BB,U+53C2,U+53C8,U+53CA,U+53CC-53CD,U+53D1,U+53D6-53D8,U+53E3,U+53E5-53E6,U+53EA,U+53EF,U+53F3,U+53F7,U+5404,U+5408,U+540C-540E,U+5411,U+5426,U+544A,U+5468,U+548C,U+552F,U+5668,U+56DB,U+56DE,U+56E0,U+56F4,U+56FE,U+5728,U+5730,U+5747,U+578B,U+57DF,U+57FA,U+5883,U+589E,U+5904,U+590D,U+5916,U+591A,U+591F,U+5927,U+5934,U+5947,U+597D,U+5982,U+59CB,U+5B50,U+5B57-5B58,U+5B66,U+5B8C,U+5B9A,U+5B9E,U+5BB9,U+5BF9,U+5BFC,U+5C06,U+5C0F,U+5C11,U+5C14,U+5C31,U+5C3D,U+5C42,U+5C55,U+5DE5-5DE6,U+5DEE,U+5DF1-5DF2,U+5E03,U+5E26,U+5E38,U+5E73-5E74,U+5E76,U+5E8F,U+5E94,U+5EA6,U+5EFA,U+5F00,U+5F0F,U+5F15,U+5F20,U+5F3A,U+5F52-5F53,U+5F55,U+5F62,U+5F81,U+5F88,U+5F97,U+5FAE,U+5FC3,U+5FC5,U+6001,U+6027,U+603B,U+606F,U+60C5,U+60F3,U+610F,U+611F,U+6210-6211,U+6216,U+6240,U+624B,U+624D,U+6253,U+627E,U+6280,U+628A,U+62A5,U+62DF,U+62E9,U+62FF,U+6301,U+6307,U+6309,U+6362,U+636E,U+63A5,U+63A8,U+63D0,U+641C,U+64CD,U+6536,U+6539,U+653E,U+6545,U+6548,U+6563,U+6570,U+6574,U+6587,U+65AD,U+65B0,U+65B9,U+65E0,U+65E5,U+65F6,U+660E,U+662F,U+663E,U+66F2,U+66F4,U+66FF-6700,U+6708-6709,U+671B,U+671F,U+672A-672C,U+672F,U+673A,U+6742-6743,U+6761,U+6765,U+6784,U+6790,U+679C,U+67B6,U+67D0,U+67E5,U+6807,U+6837,U+6839,U+683C,U+68AF,U+68C0,U+6982,U+6A21,U+6B21,U+6B63-6B65,U+6BB5,U+6BCF,U+6BD4,U+6C42,U+6CA1,U+6CD5,U+6CE8,U+6D3B,U+6D41,U+6D4B,U+6D88,U+6E90,U+6EE1,U+70B9,U+7136,U+7167,U+7269,U+7279,U+72B6,U+7387,U+73AF-73B0,U+7406,U+751F,U+7528,U+7531,U+7535,U+754C,U+7559,U+7684,U+76EE,U+76F4,U+76F8,U+76FE,U+770B,U+771F,U+7740,U+777F,U+77DB,U+77E5,U+77E9,U+7801,U+7814,U+7840,U+786E,U+793A,U+79BB,U+79CD,U+79D1,U+79EF-79F0,U+79FB,U+7A0B,U+7A76,U+7A7A,U+7ACB,U+7AE0,U+7AEF,U+7B14,U+7B26,U+7B2C,U+7B49,U+7B54,U+7B80,U+7B97,U+7BC7,U+7C7B,U+7CFB,U+7D20,U+7D22,U+7EA6-7EA7,U+7EBF,U+7EC3-7EC4,U+7EC8,U+7ECF,U+7ED3,U+7ED9,U+7EDC,U+7EDF,U+7EE7,U+7EED,U+7EF4,U+7F16,U+7F29,U+7F51,U+7F6E,U+7FA4,U+8003,U+8005,U+800C,U+8054,U+80FD,U+81EA,U+81F3,U+822C,U+8282,U+82E5,U+8303,U+83B7,U+8651,U+884C,U+8868,U+88AB,U+8981,U+89C1-89C2,U+89C4,U+89E3,U+8A00,U+8BA1-8BA2,U+8BA8-8BA9,U+8BAD-8BAE,U+8BB0,U+8BB2,U+8BB8,U+8BBA,U+8BBE,U+8BC1,U+8BC6,U+8BD5,U+8BDD,U+8BE5,U+8BED,U+8BEF,U+8BF4,U+8BFB,U+8BFE,U+8C03,U+8C61,U+8D1F,U+8D28,U+8D77,U+8D85,U+8DB3,U+8DEF,U+8DF3,U+8F6C,U+8F83,U+8F93,U+8FB9,U+8FBE,U+8FC7,U+8FD0-8FD1,U+8FD8-8FD9,U+8FDB,U+8FDE,U+8FF0,U+9009,U+9012,U+901A,U+901F-9020,U+9053,U+90A3,U+90E8,U+90FD,U+914D,U+91CC-91CD,U+91CF,U+9488,U+9519,U+957F,U+95E8,U+95EE,U+95F4,U+9605,U+9635-9636,U+9645,U+9650,U+9664,U+968F,U+96BE,U+96C6,U+9700,U+975E,U+9762,U+9879,U+9884,U+9898,U+9996,U+9A6C,U+9A8C,U+9AD8,U+9C81,U+FF08-FF09,U+FF0C,U+FF1A-FF1B,U+FF1F;}
-@font-face{font-family:"LR WenKai";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/reading/wenkai.d3e6dba68bb5.woff2") format("woff2");unicode-range:U+2019,U+4E71,U+4E88,U+4EA7,U+4EC0,U+4F30,U+4F4E,U+4F73,U+4FC3,U+500D,U+501F,U+51F8,U+5220,U+52A9,U+52B1,U+52BF,U+5300,U+5347,U+5410,U+5417,U+541E,U+5458,U+54CD,U+56FA,U+5757,U+5931,U+5956,U+5B88,U+5BC6,U+5C1D,U+5C3E,U+5E0C,U+5F02,U+5F71,U+5FC6,U+5FEB,U+601D,U+60E9,U+622A,U+6269,U+6270,U+6279,U+6291,U+6295,U+62C6,U+62FC,U+6311,U+635F,U+6389,U+6392,U+63A2,U+63D2,U+655B,U+675F,U+6846,U+6848,U+6CDB,U+6DF7,U+6DFB,U+6E29,U+6EE4,U+6F02,U+71B5,U+72EC,U+7403,U+7565,U+76CA,U+76D1,U+7763,U+795E,U+7968,U+7A81,U+7A97,U+7B56,U+7B7E,U+7ECD,U+7F5A,U+8001,U+805A,U+80CC,U+81C2,U+81F4,U+8499,U+84DD,U+864E,U+8BA4,U+8BC4,U+8BCD,U+8BE2,U+8D4B,U+8D8A,U+8F6E,U+8FDC-8FDD,U+8FED,U+9002,U+904D,U+91C7,U+952E,U+9632,U+964D,U+9669,U+9875,U+98CE,U+9AA4,U+9F13,U+FF0D,U+FF0F;}
-@font-face{font-family:"LR Academic Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url("/fonts/reading/ui.d3b94901c0ac.woff2") format("woff2");unicode-range:U+2190-2193,U+4E00,U+4E0A-4E0B,U+4E0D,U+4E1A,U+4E2A,U+4E60,U+4EBA,U+4ECB,U+4F4D,U+4F5C,U+5165,U+5173,U+5206,U+5316,U+53CB,U+548C,U+5730,U+591A,U+5B50,U+5B66,U+5B9E,U+5BA2,U+5EA6,U+5F00,U+5F0F,U+5F55,U+6253,U+62E9,U+636E,U+6570,U+6587,U+6700,U+672C,U+6784,U+6A21,U+6B21,U+6CD5,U+7406,U+7528,U+7684,U+76EE,U+7A0B,U+7AE0,U+7B2C,U+7B80,U+7B97,U+89C8,U+8BA1,U+8BB0,U+8BBA,U+8BBF,U+8FD1,U+9009,U+91CF,U+94FE,U+95ED-95EE,U+9884,U+9898,U+FF08-FF09;}
-@font-face{font-family:"LR Academic Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url("/fonts/reading/ui.1e18bb135d0f.woff2") format("woff2");unicode-range:U+4E8E,U+534A,U+5E94,U+601D,U+60F3,U+6708,U+76D1,U+7763;}</style>
+  <style data-reading-fonts>@font-face{font-family:"LR WenKai";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/reading/wenkai.56b277961585.woff2") format("woff2");unicode-range:U+2014,U+2197,U+3001-3002,U+4E00,U+4E09-4E0B,U+4E0D-4E0E,U+4E14,U+4E1A,U+4E24,U+4E2A,U+4E2D,U+4E3A-4E3B,U+4E49,U+4E4B,U+4E5F-4E60,U+4E86,U+4E8C,U+4E8E,U+4E9B,U+4EA4,U+4EBA,U+4ECB,U+4ECE,U+4EE3-4EE5,U+4EF6,U+4EFB,U+4F1A,U+4F4D,U+4F53,U+4F55,U+4F5C,U+4F7F,U+4F8B,U+4FDD,U+503C,U+5143,U+5165,U+5168,U+516C,U+5171,U+5173,U+5176-5177,U+5185,U+5199,U+51C6,U+51E0,U+51FA,U+5206,U+5217,U+5219,U+521D,U+522B,U+5230,U+524D,U+52A0,U+52A8,U+5316,U+534F,U+5373,U+539F,U+53C2,U+53CA,U+53CD,U+53D1,U+53D6,U+53D8,U+53EA,U+53EF,U+5408,U+540C,U+540E,U+5411,U+544A,U+548C,U+5668,U+56DB,U+56DE,U+56E0,U+56ED,U+56FE,U+5728,U+5730,U+5747,U+578B,U+57FA,U+5904,U+590D,U+591A,U+5927,U+597D,U+5982,U+59CB,U+5B50,U+5B58,U+5B66,U+5B8C,U+5B9A,U+5B9E,U+5BB9,U+5BF9,U+5BFC,U+5C0F,U+5DEE,U+5E03,U+5E73-5E74,U+5E76,U+5E8F,U+5E94,U+5EA6,U+5F00,U+5F0F,U+5F3A,U+5F53,U+5F55,U+5F62,U+5F97,U+5FAE,U+6027,U+603B,U+610F,U+6210-6211,U+6216,U+6240,U+62A5,U+62DF,U+6309,U+6362,U+636E,U+63A5,U+63A8,U+63D0,U+641C,U+6570,U+6574,U+6587,U+65B0,U+65B9,U+65E0,U+65E5,U+65F6,U+660E,U+662F,U+66F4,U+6700,U+6708-6709,U+671F,U+672B-672C,U+673A,U+6761,U+6765,U+6784,U+679C,U+67E5,U+6807,U+6821,U+6837,U+6A21,U+6B21,U+6B63-6B64,U+6BCF,U+6BD4,U+6C42,U+6CD5,U+6CE8,U+6D3B,U+6D4F,U+70B9,U+7136,U+7269,U+7279,U+7387,U+7406,U+751F,U+7528,U+7531,U+7559,U+7684,U+76EE,U+76F4,U+76F8,U+770B,U+777F,U+77E5,U+77E9,U+7801,U+7814,U+7840,U+793A,U+79CD,U+79D1,U+79EF,U+7A0B,U+7A76,U+7A7A,U+7AE0,U+7B14,U+7B2C,U+7B49,U+7B54,U+7B80,U+7B97,U+7BC7,U+7C7B,U+7CFB,U+7D22,U+7EBF,U+7EC3-7EC4,U+7ECF,U+7ED3,U+7EE7,U+7EED,U+7F16,U+7F51,U+8003,U+8005,U+800C,U+80FD,U+81EA,U+884C,U+8868,U+8981,U+89C8,U+89E3,U+8BA1-8BA2,U+8BA8-8BA9,U+8BAD-8BAE,U+8BB0,U+8BB2,U+8BB8,U+8BBA,U+8BBE,U+8BC1,U+8BD5,U+8BE5,U+8BFB,U+8BFE,U+8C03,U+8DF3,U+8DF5,U+8F6C,U+8FC7,U+8FD9,U+8FDB,U+9009,U+901A,U+90E8,U+90FD,U+91CC-91CD,U+91CF,U+95EE,U+95F4,U+9605,U+9635-9636,U+96C6,U+9700,U+9762,U+9879,U+9884,U+9898,U+9A8C,U+9AD8,U+9C81,U+FF08-FF09,U+FF0C,U+FF1A;}
+@font-face{font-family:"LR WenKai";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/reading/wenkai.052cb8e05143.woff2") format("woff2");unicode-range:U+2019,U+201C-201D,U+4E48,U+4E71,U+4E88,U+4E8B,U+4EA7,U+4EC0,U+4EC5,U+4EF7,U+4EFD,U+4F18,U+4F30,U+4F3C,U+4F46,U+4F4E,U+4F73,U+4FBF,U+4FC3,U+4FE1,U+500D,U+5019,U+501F,U+504F,U+505A,U+5148,U+518D,U+51CF,U+51F8,U+51FD,U+5207,U+5220,U+5236,U+52A1,U+52A9,U+52B1,U+52BF,U+5300,U+533A,U+5347,U+534A,U+5355,U+53BB,U+53E3,U+53F7,U+540D,U+5410,U+5417,U+541E,U+5426,U+5458,U+54CD,U+552F,U+56FA,U+5757,U+589E,U+5931,U+5934,U+5956,U+5B88,U+5BC6,U+5C06,U+5C11,U+5C1D,U+5C31,U+5C3E,U+5C42,U+5DE5,U+5E0C,U+5EFA,U+5F02,U+5F52,U+5F71,U+5F88,U+5FC6,U+5FEB,U+6001,U+601D,U+606F,U+60E9,U+60F3,U+622A,U+624B,U+6253,U+6269,U+6270,U+6279,U+627E,U+628A,U+6291,U+6295,U+62C6,U+62E9,U+62FC,U+6301,U+6307,U+6311,U+635F,U+6389,U+6392,U+63A2,U+63D2,U+6536,U+6539,U+653E,U+6548,U+655B,U+6563,U+65AD,U+66FF,U+671B,U+6743,U+675F,U+6790,U+67B6,U+67D0,U+683C,U+6846,U+6848,U+68AF,U+6982,U+6B65,U+6BB5,U+6CA1,U+6CDB,U+6D4B,U+6DF7,U+6DFB,U+6E29,U+6E90,U+6EE1,U+6EE4,U+6F02,U+7167,U+71B5,U+72B6,U+72EC,U+7403,U+754C,U+7565,U+76CA,U+76D1,U+771F,U+7763,U+786E,U+795E,U+7968,U+79BB,U+79FB,U+7A81,U+7A97,U+7ACB,U+7AEF,U+7B56,U+7B7E,U+7EA6,U+7EC8,U+7ECD,U+7ED9,U+7EDF,U+7F5A,U+7F6E,U+8001,U+805A,U+80CC,U+81C2,U+81F4,U+8499,U+84DD,U+864E,U+8651,U+8A00,U+8BA4,U+8BC4,U+8BCD,U+8BDD,U+8BE2,U+8BED,U+8BEF,U+8BF4,U+8D1F,U+8D28,U+8D4B,U+8D77,U+8D8A,U+8DEF,U+8F6E,U+8F83,U+8F93,U+8FBE,U+8FD0,U+8FD8,U+8FDC-8FDD,U+8FED,U+8FF0,U+9002,U+9012,U+901F,U+904D,U+9053,U+90A3,U+914D,U+91C7,U+9488,U+9519,U+952E,U+957F,U+9632,U+9645,U+964D,U+9669,U+968F,U+96BE,U+9875,U+98CE,U+9AA4,U+9F13,U+FF0D,U+FF0F,U+FF1B,U+FF1F;}
+@font-face{font-family:"LR Academic Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url("/fonts/reading/ui.048b3f55be9d.woff2") format("woff2");unicode-range:U+2191,U+2193,U+4E00,U+4E0D,U+4E2A,U+4EBA,U+4ECB,U+4F4D,U+5165,U+5173,U+53CB,U+5730,U+5BA2,U+5F00,U+5F55,U+6253,U+62E9,U+6587,U+6700,U+672C,U+6B21,U+76EE,U+777F,U+7AE0,U+7B80,U+89C8,U+8BA1,U+8BB0,U+8BBF,U+8FD1,U+9009,U+91CF,U+94FE,U+95ED-95EE,U+9884,U+9C81;}
+@font-face{font-family:"LR Academic Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url("/fonts/reading/ui.683ca17acaa5.woff2") format("woff2");unicode-range:U+4E60,U+4E8E,U+534A,U+5B66,U+5E94,U+601D,U+60F3,U+6708,U+7528,U+76D1,U+7763;}</style>
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     var CONFIG = {"hostname":"learningrate1.com","root":"/","version":"1.8.14","typing":{"enable":false,"typeSpeed":80,"cursorChar":".","loop":true,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":2,"color":"#718dcc","options":{"showSpinner":false,"trickleSpeed":180,"minimum":0.08}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":true,"offset_factor":2},"web_analytics":{"enable":true,"baidu":"2d5b78dfbf046ab610d306e42da0ed37","google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml"};
@@ -274,7 +275,7 @@ class="math inline">\(A\)</span>
 </ul>
 <figure class="research-note-figure">
 <a class="research-note-image" href="/img/posts/reason-paper/entropy-covariance.svg" target="_blank" rel="noopener noreferrer">
-<img src="/img/posts/reason-paper/entropy-covariance.svg" alt="策略熵的变化与协方差，以及不同问题组的协方差差异" width="648" height="214" loading="lazy" decoding="async">
+<img src="/img/posts/reason-paper/entropy-covariance.svg" alt="策略熵的变化与协方差，以及不同问题组的协方差差异" width="648" height="214" loading="lazy" decoding="async" data-article-image="">
 </a>
 <figcaption>
 来源：<a href="https://arxiv.org/pdf/2505.22617v1#page=10" target="_blank" rel="noopener noreferrer">Entropy
@@ -428,7 +429,7 @@ o_{&lt;i}\right)\right)\)</span></li>
 </ul>
 <figure class="research-note-figure">
 <a class="research-note-image" href="/img/posts/reason-paper/self-certainty-distributions.svg" target="_blank" rel="noopener noreferrer">
-<img src="/img/posts/reason-paper/self-certainty-distributions.svg" alt="正确、错误与无答案输出的 self-certainty 和负困惑度分布" width="415" height="158" loading="lazy" decoding="async">
+<img src="/img/posts/reason-paper/self-certainty-distributions.svg" alt="正确、错误与无答案输出的 self-certainty 和负困惑度分布" width="415" height="158" loading="lazy" decoding="async" data-article-image="">
 </a>
 <figcaption>
 来源：<a href="https://arxiv.org/pdf/2502.18581v1#page=1" target="_blank" rel="noopener noreferrer">Self-Certainty
@@ -443,7 +444,7 @@ class="math display">\[p=1\]</span>分别是 6, 5, 4, 3, 2, 1
 </ul>
 <figure class="research-note-figure">
 <a class="research-note-image" href="/img/posts/reason-paper/borda-voting-example.svg" target="_blank" rel="noopener noreferrer">
-<img src="/img/posts/reason-paper/borda-voting-example.svg" alt="结合置信度排序和答案频次的 Borda Voting 示例" width="837" height="156" loading="lazy" decoding="async">
+<img src="/img/posts/reason-paper/borda-voting-example.svg" alt="结合置信度排序和答案频次的 Borda Voting 示例" width="837" height="156" loading="lazy" decoding="async" data-article-image="">
 </a>
 <figcaption>
 来源：<a href="https://arxiv.org/pdf/2502.18581v1#page=5" target="_blank" rel="noopener noreferrer">Self-Certainty
@@ -455,7 +456,7 @@ class="math display">\[p=1\]</span>分别是 6, 5, 4, 3, 2, 1
 </ul>
 <figure class="research-note-figure">
 <a class="research-note-image" href="/img/posts/reason-paper/borda-voting-results.svg" target="_blank" rel="noopener noreferrer">
-<img src="/img/posts/reason-paper/borda-voting-results.svg" alt="Self-certainty、多数投票与 Borda Voting 的准确率对比" width="268" height="128" loading="lazy" decoding="async">
+<img src="/img/posts/reason-paper/borda-voting-results.svg" alt="Self-certainty、多数投票与 Borda Voting 的准确率对比" width="268" height="128" loading="lazy" decoding="async" data-article-image="">
 </a>
 <figcaption>
 来源：<a href="https://arxiv.org/pdf/2502.18581v1#page=7" target="_blank" rel="noopener noreferrer">Self-Certainty
@@ -473,7 +474,7 @@ class="math display">\[p=1\]</span>分别是 6, 5, 4, 3, 2, 1
 </ul>
 <figure class="research-note-figure">
 <a class="research-note-image" href="/img/posts/reason-paper/hot-fact-highlights.svg" target="_blank" rel="noopener noreferrer">
-<img src="/img/posts/reason-paper/hot-fact-highlights.svg" alt="HoT 用 XML 标签标出输入中的事实，并将标签呈现为高亮" width="858" height="284" loading="lazy" decoding="async">
+<img src="/img/posts/reason-paper/hot-fact-highlights.svg" alt="HoT 用 XML 标签标出输入中的事实，并将标签呈现为高亮" width="858" height="284" loading="lazy" decoding="async" data-article-image="">
 </a>
 <figcaption>
 来源：<a href="https://arxiv.org/pdf/2503.02003v1#page=4" target="_blank" rel="noopener noreferrer">HoT
@@ -490,7 +491,7 @@ Reasoning via Autoregressive Search</h3>
 </ul>
 <figure class="research-note-figure">
 <a class="research-note-image" href="/img/posts/reason-paper/satori-training.svg" target="_blank" rel="noopener noreferrer">
-<img src="/img/posts/reason-paper/satori-training.svg" alt="Satori 的格式学习与强化学习自我改进框架" width="859" height="178" loading="lazy" decoding="async">
+<img src="/img/posts/reason-paper/satori-training.svg" alt="Satori 的格式学习与强化学习自我改进框架" width="859" height="178" loading="lazy" decoding="async" data-article-image="">
 </a>
 <figcaption>
 来源：<a href="https://arxiv.org/pdf/2502.02508v1#page=3" target="_blank" rel="noopener noreferrer">Satori
@@ -499,7 +500,7 @@ Reasoning via Autoregressive Search</h3>
 </figure>
 <figure class="research-note-figure">
 <a class="research-note-image" href="/img/posts/reason-paper/satori-reflection-bonus.svg" target="_blank" rel="noopener noreferrer">
-<img src="/img/posts/reason-paper/satori-reflection-bonus.svg" alt="Satori 中鼓励纠正错误、避免改错正确答案的反思奖励" width="422" height="341" loading="lazy" decoding="async">
+<img src="/img/posts/reason-paper/satori-reflection-bonus.svg" alt="Satori 中鼓励纠正错误、避免改错正确答案的反思奖励" width="422" height="341" loading="lazy" decoding="async" data-article-image="">
 </a>
 <figcaption>
 来源：<a href="https://arxiv.org/pdf/2502.02508v1#page=5" target="_blank" rel="noopener noreferrer">Satori
@@ -513,7 +514,7 @@ baseline，当前这步直接 rollout 减去 baseline 作为 progress reward</li
 </ul>
 <figure class="research-note-figure">
 <a class="research-note-image" href="/img/posts/reason-paper/mrt-progress-rewards.svg" target="_blank" rel="noopener noreferrer">
-<img src="/img/posts/reason-paper/mrt-progress-rewards.svg" alt="MRT 的中间进展奖励与仅使用最终结果奖励的对比" width="848" height="255" loading="lazy" decoding="async">
+<img src="/img/posts/reason-paper/mrt-progress-rewards.svg" alt="MRT 的中间进展奖励与仅使用最终结果奖励的对比" width="848" height="255" loading="lazy" decoding="async" data-article-image="">
 </a>
 <figcaption>
 来源：<a href="https://arxiv.org/pdf/2503.07572v1#page=1" target="_blank" rel="noopener noreferrer">MRT
@@ -544,7 +545,7 @@ Compute: Beyond Inference Scaling at Test-time</h3>
 </ul>
 <figure class="research-note-figure">
 <a class="research-note-image" href="/img/posts/reason-paper/sleep-time-memory-prompt.svg" target="_blank" rel="noopener noreferrer">
-<img src="/img/posts/reason-paper/sleep-time-memory-prompt.svg" alt="Sleep-time Compute 在离线阶段整理记忆的系统提示" width="830" height="598" loading="lazy" decoding="async">
+<img src="/img/posts/reason-paper/sleep-time-memory-prompt.svg" alt="Sleep-time Compute 在离线阶段整理记忆的系统提示" width="830" height="598" loading="lazy" decoding="async" data-article-image="">
 </a>
 <figcaption>
 来源：<a href="https://arxiv.org/pdf/2504.13171v1#page=18" target="_blank" rel="noopener noreferrer">Sleep-time
@@ -553,7 +554,7 @@ Compute · 图 17</a>
 </figure>
 <figure class="research-note-figure">
 <a class="research-note-image" href="/img/posts/reason-paper/sleep-time-example.svg" target="_blank" rel="noopener noreferrer">
-<img src="/img/posts/reason-paper/sleep-time-example.svg" alt="Sleep-time Compute 先处理上下文，再复用结果回答相关问题的示例" width="810" height="494" loading="lazy" decoding="async">
+<img src="/img/posts/reason-paper/sleep-time-example.svg" alt="Sleep-time Compute 先处理上下文，再复用结果回答相关问题的示例" width="810" height="494" loading="lazy" decoding="async" data-article-image="">
 </a>
 <figcaption>
 来源：<a href="https://arxiv.org/pdf/2504.13171v1#page=2" target="_blank" rel="noopener noreferrer">Sleep-time
@@ -563,7 +564,7 @@ Compute · 图 1</a>
 <h3 id="retool">ReTool</h3>
 <figure class="research-note-figure">
 <a class="research-note-image" href="/img/posts/reason-paper/retool-training.svg" target="_blank" rel="noopener noreferrer">
-<img src="/img/posts/reason-paper/retool-training.svg" alt="ReTool 将代码执行交织到强化学习 rollout 中的训练流程" width="740" height="388" loading="lazy" decoding="async">
+<img src="/img/posts/reason-paper/retool-training.svg" alt="ReTool 将代码执行交织到强化学习 rollout 中的训练流程" width="740" height="388" loading="lazy" decoding="async" data-article-image="">
 </a>
 <figcaption>
 来源：<a href="https://arxiv.org/pdf/2504.11536v1#page=4" target="_blank" rel="noopener noreferrer">ReTool
@@ -572,7 +573,7 @@ Compute · 图 1</a>
 </figure>
 <figure class="research-note-figure">
 <a class="research-note-image" href="/img/posts/reason-paper/retool-tool-use.svg" target="_blank" rel="noopener noreferrer">
-<img src="/img/posts/reason-paper/retool-tool-use.svg" alt="ReTool 训练中回答长度、代码调用与执行反馈的变化" width="823" height="378" loading="lazy" decoding="async">
+<img src="/img/posts/reason-paper/retool-tool-use.svg" alt="ReTool 训练中回答长度、代码调用与执行反馈的变化" width="823" height="378" loading="lazy" decoding="async" data-article-image="">
 </a>
 <figcaption>
 来源：<a href="https://arxiv.org/pdf/2504.11536v1#page=7" target="_blank" rel="noopener noreferrer">ReTool
@@ -595,7 +596,7 @@ Code</h3>
 </ul>
 <figure class="research-note-figure">
 <a class="research-note-image" href="/img/posts/reason-paper/sstar-generation-selection.svg" target="_blank" rel="noopener noreferrer">
-<img src="/img/posts/reason-paper/sstar-generation-selection.svg" alt="S* 通过迭代调试生成代码，再用区分性测试选择候选程序" width="800" height="260" loading="lazy" decoding="async">
+<img src="/img/posts/reason-paper/sstar-generation-selection.svg" alt="S* 通过迭代调试生成代码，再用区分性测试选择候选程序" width="800" height="260" loading="lazy" decoding="async" data-article-image="">
 </a>
 <figcaption>
 来源：<a href="https://arxiv.org/pdf/2502.14382v1#page=2" target="_blank" rel="noopener noreferrer">S*
@@ -611,7 +612,7 @@ Detection 统计学方法找到突变位置</li>
 </ul>
 <figure class="research-note-figure">
 <a class="research-note-image" href="/img/posts/reason-paper/forking-change-point.svg" target="_blank" rel="noopener noreferrer">
-<img src="/img/posts/reason-paper/forking-change-point.svg" alt="生成序列中的关键 token 与答案分布的突变点" width="708" height="281" loading="lazy" decoding="async">
+<img src="/img/posts/reason-paper/forking-change-point.svg" alt="生成序列中的关键 token 与答案分布的突变点" width="708" height="281" loading="lazy" decoding="async" data-article-image="">
 </a>
 <figcaption>
 来源：<a href="https://arxiv.org/pdf/2412.07961v1#page=6" target="_blank" rel="noopener noreferrer">Forking
@@ -625,7 +626,7 @@ Paths · 图 4</a>
 </ul>
 <figure class="research-note-figure">
 <a class="research-note-image" href="/img/posts/reason-paper/forking-sampling.svg" target="_blank" rel="noopener noreferrer">
-<img src="/img/posts/reason-paper/forking-sampling.svg" alt="从不同 token 分叉采样，并提取加权答案分布的流程" width="688" height="373" loading="lazy" decoding="async">
+<img src="/img/posts/reason-paper/forking-sampling.svg" alt="从不同 token 分叉采样，并提取加权答案分布的流程" width="688" height="373" loading="lazy" decoding="async" data-article-image="">
 </a>
 <figcaption>
 来源：<a href="https://arxiv.org/pdf/2412.07961v1#page=4" target="_blank" rel="noopener noreferrer">Forking
@@ -680,7 +681,7 @@ Small LLMs Can Master Math Reasoning with Self-Evolved Deep
 Thinking</h3>
 <figure class="research-note-figure">
 <a class="research-note-image" href="/img/posts/reason-paper/rstar-math-overview.svg" target="_blank" rel="noopener noreferrer">
-<img src="/img/posts/reason-paper/rstar-math-overview.svg" alt="rStar-Math 的蒙特卡洛树搜索、过程偏好数据与多轮自我改进" width="699" height="208" loading="lazy" decoding="async">
+<img src="/img/posts/reason-paper/rstar-math-overview.svg" alt="rStar-Math 的蒙特卡洛树搜索、过程偏好数据与多轮自我改进" width="699" height="208" loading="lazy" decoding="async" data-article-image="">
 </a>
 <figcaption>
 来源：<a href="https://arxiv.org/pdf/2501.04519v1#page=2" target="_blank" rel="noopener noreferrer">rStar-Math
@@ -705,7 +706,7 @@ Supervision-Guided Policy Optimization for Code Generation</h3>
 </ul>
 <figure class="research-note-figure">
 <a class="research-note-image" href="/img/posts/reason-paper/process-code-overview.svg" target="_blank" rel="noopener noreferrer">
-<img src="/img/posts/reason-paper/process-code-overview.svg" alt="用二分查找标注代码前缀，并将过程奖励模型用于策略优化" width="682" height="230" loading="lazy" decoding="async">
+<img src="/img/posts/reason-paper/process-code-overview.svg" alt="用二分查找标注代码前缀，并将过程奖励模型用于策略优化" width="682" height="230" loading="lazy" decoding="async" data-article-image="">
 </a>
 <figcaption>
 来源：<a href="https://arxiv.org/pdf/2410.17621v1#page=3" target="_blank" rel="noopener noreferrer">Process
@@ -723,7 +724,7 @@ class="math inline">\(\sum p_i r_i\)</span> 增加到 Hard-Label <span
 class="math inline">\(\max_i(r_i)\)</span></p>
 <figure class="research-note-figure">
 <a class="research-note-image" href="/img/posts/reason-paper/entropy-prm-eta.svg" target="_blank" rel="noopener noreferrer">
-<img src="/img/posts/reason-paper/entropy-prm-eta.svg" alt="ER-PRM 在 GSM8K 与 MATH500 上使用不同熵正则系数的结果" width="746" height="290" loading="lazy" decoding="async">
+<img src="/img/posts/reason-paper/entropy-prm-eta.svg" alt="ER-PRM 在 GSM8K 与 MATH500 上使用不同熵正则系数的结果" width="746" height="290" loading="lazy" decoding="async" data-article-image="">
 </a>
 <figcaption>
 来源：<a href="https://arxiv.org/pdf/2412.11006v1#page=8" target="_blank" rel="noopener noreferrer">ER-PRM
@@ -804,7 +805,7 @@ critique 下 reward 预测</li>
 </ul>
 <figure class="research-note-figure">
 <a class="research-note-image" href="/img/posts/reason-paper/critic-rm-overview.svg" target="_blank" rel="noopener noreferrer">
-<img src="/img/posts/reason-paper/critic-rm-overview.svg" alt="Critic-RM 生成、筛选和改进 critique，并训练奖励模型的流程" width="634" height="409" loading="lazy" decoding="async">
+<img src="/img/posts/reason-paper/critic-rm-overview.svg" alt="Critic-RM 生成、筛选和改进 critique，并训练奖励模型的流程" width="634" height="409" loading="lazy" decoding="async" data-article-image="">
 </a>
 <figcaption>
 来源：<a href="https://arxiv.org/pdf/2411.16646v1#page=4" target="_blank" rel="noopener noreferrer">Critic-RM
@@ -820,7 +821,7 @@ On the Benefits of Weight Averaged Rewarded Policies</h3>
 </ul>
 <figure class="research-note-figure">
 <a class="research-note-image" href="/img/posts/reason-paper/warp-overview.svg" target="_blank" rel="noopener noreferrer">
-<img src="/img/posts/reason-paper/warp-overview.svg" alt="WARP 结合 EMA、球面插值与线性插值的三个阶段" width="819" height="302" loading="lazy" decoding="async">
+<img src="/img/posts/reason-paper/warp-overview.svg" alt="WARP 结合 EMA、球面插值与线性插值的三个阶段" width="819" height="302" loading="lazy" decoding="async" data-article-image="">
 </a>
 <figcaption>
 来源：<a href="https://arxiv.org/pdf/2406.16768v1#page=2" target="_blank" rel="noopener noreferrer">WARP
@@ -833,7 +834,7 @@ On the Benefits of Weight Averaged Rewarded Policies</h3>
 </ul>
 <figure class="research-note-figure">
 <a class="research-note-image" href="/img/posts/reason-paper/warp-kl-reward.svg" target="_blank" rel="noopener noreferrer">
-<img src="/img/posts/reason-paper/warp-kl-reward.svg" alt="不同 KL 正则强度、参考策略与插值方法下的奖励表现" width="825" height="259" loading="lazy" decoding="async">
+<img src="/img/posts/reason-paper/warp-kl-reward.svg" alt="不同 KL 正则强度、参考策略与插值方法下的奖励表现" width="825" height="259" loading="lazy" decoding="async" data-article-image="">
 </a>
 <figcaption>
 来源：<a href="https://arxiv.org/pdf/2406.16768v1#page=7" target="_blank" rel="noopener noreferrer">WARP
@@ -850,7 +851,7 @@ rule-RM 以及 format-RM 两个奖励函数</li>
 </ul>
 <figure class="research-note-figure">
 <a class="research-note-image" href="/img/posts/reason-paper/deepseek-r1-zero-template.svg" target="_blank" rel="noopener noreferrer">
-<img src="/img/posts/reason-paper/deepseek-r1-zero-template.svg" alt="DeepSeek-R1-Zero 使用 think 和 answer 标签的训练提示模板" width="780" height="125" loading="lazy" decoding="async">
+<img src="/img/posts/reason-paper/deepseek-r1-zero-template.svg" alt="DeepSeek-R1-Zero 使用 think 和 answer 标签的训练提示模板" width="780" height="125" loading="lazy" decoding="async" data-article-image="">
 </a>
 <figcaption>
 来源：<a href="https://arxiv.org/pdf/2501.12948v1#page=6" target="_blank" rel="noopener noreferrer">DeepSeek-R1
@@ -866,7 +867,7 @@ rule-RM 以及 format-RM 两个奖励函数</li>
 </ul>
 <figure class="research-note-figure">
 <a class="research-note-image" href="/img/posts/reason-paper/s1-budget-forcing.svg" target="_blank" rel="noopener noreferrer">
-<img src="/img/posts/reason-paper/s1-budget-forcing.svg" alt="s1 追加 Wait、延长思考并让模型纠正答案的 budget forcing 示例" width="414" height="301" loading="lazy" decoding="async">
+<img src="/img/posts/reason-paper/s1-budget-forcing.svg" alt="s1 追加 Wait、延长思考并让模型纠正答案的 budget forcing 示例" width="414" height="301" loading="lazy" decoding="async" data-article-image="">
 </a>
 <figcaption>
 来源：<a href="https://arxiv.org/pdf/2501.19393v1#page=4" target="_blank" rel="noopener noreferrer">s1
@@ -1186,7 +1187,7 @@ rule-RM 以及 format-RM 两个奖励函数</li>
 <script  src="/lib/jquery/jquery.min.js" ></script>
 <script  src="/lib/bootstrap/js/bootstrap.min.js" ></script>
 <script  src="/js/events.js?v=73597b08f5bb" ></script>
-<script  src="/js/plugins.js" ></script>
+<script  src="/js/plugins.js?v=c0ee3416a87f" ></script>
 
 
   
@@ -1415,7 +1416,7 @@ rule-RM 以及 format-RM 两个奖励函数</li>
 
 
 
-  <script  src="/js/academic.js?v=840cbae551b4" ></script>
+  <script  src="/js/academic.js?v=e5a18d4ce4b6" ></script>
 
 
 

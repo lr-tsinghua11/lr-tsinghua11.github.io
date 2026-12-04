@@ -16,6 +16,7 @@
       '.service-list > article', '.topic-grid', '.note-entry', '.profile-updated'
     ].join(','))];
     const seen = new Set();
+    const initial = new Set();
     const running = new Map();
     let observer;
     let printing = false;
@@ -66,6 +67,12 @@
 
     function onIntersection(entries) {
       if (blocked()) { suspend(); return; }
+      // The observer already has layout boxes; asking for each box while setting
+      // attributes forces repeated layouts, including off-screen publications.
+      entries.forEach(entry => {
+        if (!initial.delete(entry.target)) return;
+        if (entry.boundingClientRect.top < innerHeight + 24) settle(entry.target);
+      });
       const groups = new Map();
       entries.filter(entry => entry.isIntersecting && !seen.has(entry.target))
         .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
@@ -102,14 +109,13 @@
       root.dataset.scrollMotion = 'ready';
       observer = new IntersectionObserver(onIntersection, { rootMargin: '0px 0px 24px 0px', threshold: 0 });
       revealHash();
+      initial.clear();
       targets.forEach(target => {
         if (seen.has(target)) return;
         // Never fade out the first screen, restored scroll position, or content already passed.
-        if (target.getBoundingClientRect().top < innerHeight + 24) settle(target);
-        else {
-          target.dataset.scrollReveal = 'waiting';
-          observer.observe(target);
-        }
+        initial.add(target);
+        target.dataset.scrollReveal = 'waiting';
+        observer.observe(target);
       });
     }
 
