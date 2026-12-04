@@ -75,7 +75,7 @@
 
 
   
-  <link  rel="stylesheet" href="/css/site.74dd7f32aeef.css" />
+  <link  rel="stylesheet" href="/css/site.ac5bc5886886.css" />
   
 
 
@@ -99,14 +99,14 @@
     })();
   </script>
   
-  <script defer src="/js/utils.js" ></script>
-  <script defer src="/js/color-schema.js?v=5038e456489b" ></script>
+  <script defer src="/js/utils.js?v=2f3a1d7976b0" ></script>
+  <script defer src="/js/color-schema.js?v=d84df1451ba8" ></script>
 
   
 <meta name="generator" content="Hexo 5.4.1"></head>
 
 
-<body class="academic-site" >
+<body class="academic-site profile-site" >
   <a class="skip-to-content" href="#main-content"><span data-edit-field="interface:skip.zh">跳转到正文</span></a>
   
 
@@ -176,9 +176,9 @@
         <li class="nav-item language-item"><a class="nav-link language-switch" data-language-switch href="/en/notes/" lang="en" hreflang="en" aria-label="Switch to English"><span class="language-mark" aria-hidden="true">文</span>EN</a></li>
         
           <li class="nav-item" id="search-btn">
-            <a class="nav-link" target="_self" href="javascript:;" role="button" data-toggle="modal" data-target="#modalSearch" aria-label="搜索">
-              &nbsp;<i class="iconfont icon-search"></i>&nbsp;
-            </a>
+            <button class="nav-link nav-action" type="button" data-toggle="modal" data-target="#modalSearch" aria-label="搜索">
+              &nbsp;<i class="iconfont icon-search" aria-hidden="true"></i>&nbsp;
+            </button>
           </li>
           
         
@@ -315,7 +315,7 @@
 
     
       
-<div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="ModalLabel"
+<dialog class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="ModalLabel"
      aria-hidden="true">
   <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
     <div class="modal-content">
@@ -338,7 +338,7 @@
       <p class="site-search-help">↑ ↓ 选择 · Enter 打开 · Esc 关闭</p>
     </div>
   </div>
-</div>
+</dialog>
 
     
 
@@ -374,41 +374,9 @@
   <script type="application/json" id="profile-layout">{"groups":{"home":["opening","benchmarks","education","research","honors","citations","notes"]},"styles":{}}</script>
   <!-- Scripts -->
   
-  <script  src="/lib/nprogress/nprogress.min.js" ></script>
-  <link  rel="stylesheet" href="/lib/nprogress/nprogress.min.css" />
 
-  <script>
-    (() => {
-      NProgress.configure({"showSpinner":false,"trickleSpeed":180,"minimum":0.08});
-      let finished = false;
-      // Fast pages need no flash; background resources do not hold this open.
-      const showTimer = setTimeout(() => {
-        if (!finished && document.readyState === 'loading') NProgress.start();
-      }, 150);
-      const finish = () => {
-        if (finished) return;
-        finished = true;
-        clearTimeout(showTimer);
-        NProgress.done();
-      };
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', finish, { once: true });
-      } else {
-        finish();
-      }
-      window.addEventListener('pagehide', finish, { once: true });
-      window.addEventListener('pageshow', event => {
-        if (event.persisted) { finish(); NProgress.remove(); }
-      });
-    })();
-  </script>
+<script defer src="/js/site-shell.js?v=41f547d09036" ></script>
 
-
-
-<script defer src="/lib/jquery/jquery.min.js" ></script>
-<script defer src="/lib/bootstrap/js/bootstrap.min.js" ></script>
-<script defer src="/js/events.js?v=73597b08f5bb" ></script>
-<script defer src="/js/plugins.js?v=c0ee3416a87f" ></script>
 
 
   
@@ -459,7 +427,7 @@
 
 
 
-  <script defer  src="/js/local-search.js?v=35940c49e979" ></script>
+  <script defer  src="/js/local-search.js?v=d574eb753fcf" ></script>
 
 
 
@@ -474,7 +442,7 @@
 
 <!-- 主题的启动项，将它保持在最底部 -->
 <!-- the boot of the theme, keep it at the bottom -->
-<script defer src="/js/boot.js" ></script>
+
 
 
   

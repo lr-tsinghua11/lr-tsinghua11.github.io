@@ -41,6 +41,10 @@
   }
 
   function getSchemaFromCSSMediaQuery() {
+    // Reading the root's computed styles forces a layout during startup.
+    if (typeof window.matchMedia === 'function') {
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
     var res = getComputedStyle(rootElement).getPropertyValue(
       colorSchemaMediaQueryKey
     );
