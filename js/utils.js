@@ -87,6 +87,13 @@ Fluid.utils = {
       return;
     }
 
+    // Deferred scripts usually run after their controls already exist.
+    var existing = document.querySelector(selector);
+    if (existing) {
+      callback(existing);
+      return;
+    }
+
     if ('MutationObserver' in window) {
       var mo = new MutationObserver(function(records, ob) {
         var ele = document.querySelector(selector);

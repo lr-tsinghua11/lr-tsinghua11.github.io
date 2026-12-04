@@ -1,10 +1,18 @@
-/* global CONFIG, jQuery */
+/* global CONFIG */
 (function() {
   'use strict';
-  const modal = jQuery('#modalSearch');
+  const modal = document.getElementById('modalSearch');
   const input = document.getElementById('local-search-input');
   const results = document.getElementById('local-search-result');
-  if (!modal.length || !input || !results) return;
+  if (!modal || !input || !results) return;
+  const nativeModal = modal.tagName === 'DIALOG';
+  const onModal = (name, callback, once = false) => {
+    if (nativeModal) modal.addEventListener(name, callback, {once});
+    else window.jQuery(modal)[once ? 'one' : 'on'](name, callback);
+  };
+  const hideModal = () => nativeModal ? window.LRSiteUI.closeSearch() : window.jQuery(modal).modal('hide');
+  const showModal = () => nativeModal ? window.LRSiteUI.openSearch() : window.jQuery(modal).modal('show');
+  modal.dataset.searchReady = 'true';
   const en = document.documentElement.lang === 'en';
   const words = en ? {
     title: 'Search', idle: 'Search papers and articles by keyword.', loading: 'Loading search…',
@@ -135,10 +143,21 @@
     if (pending) return;
     results.replaceChildren();
     feedback(words.loading, true);
-    pending = jQuery.ajax({url: CONFIG.search_path || '/local-search.xml', dataType: 'xml', timeout: 12000})
-      .done(xml => { records = readRecords(xml); search(); })
-      .fail(() => { feedback(words.error, false, true); })
-      .always(() => { pending = null; });
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 12000);
+    pending = fetch(CONFIG.search_path || '/local-search.xml', {signal:controller.signal, credentials:'same-origin'})
+      .then(response => {
+        if (!response.ok) throw new Error('Search index unavailable');
+        return response.text();
+      })
+      .then(text => {
+        const xml = new DOMParser().parseFromString(text, 'application/xml');
+        if (xml.querySelector('parsererror')) throw new Error('Invalid search index');
+        records = readRecords(xml);
+        search();
+      })
+      .catch(() => { feedback(words.error, false, true); })
+      .finally(() => { clearTimeout(timeout); pending = null; });
   }
   function schedule() {
     clearTimeout(timer);
@@ -174,52 +193,60 @@
     if (!destination) return;
     event.preventDefault();
     returnFocus = destination.querySelector('h3 a') || destination;
-    modal.one('hidden.bs.modal', () => {
+    onModal('hidden.bs.modal', () => {
       if (location.hash !== url.hash) history.pushState(null, '', url.hash);
       destination.scrollIntoView({block: 'start'});
-    });
-    modal.modal('hide');
+    }, true);
+    hideModal();
   });
-  modal.on('show.bs.modal', event => {
+  onModal('show.bs.modal', event => {
     opening = true;
     closeAfterOpen = false;
-    returnFocus = event.relatedTarget || document.activeElement;
-    jQuery('#navbarSupportedContent').collapse('hide');
+    returnFocus = event.relatedTarget || event.detail?.relatedTarget || document.activeElement;
+    if (nativeModal) window.LRSiteUI.closeMenu();
+    else window.jQuery('#navbarSupportedContent').collapse('hide');
     loadIndex();
   });
-  modal.on('shown.bs.modal', () => {
+  onModal('shown.bs.modal', () => {
     opening = false;
-    if (closeAfterOpen) { modal.modal('hide'); return; }
+    if (closeAfterOpen) { hideModal(); return; }
     const alreadyFocused = document.activeElement === input;
     input.focus();
     if (!alreadyFocused && !composing) input.select();
   });
-  modal[0].addEventListener('click', event => {
-    if (opening && (event.target === modal[0] || event.target.closest('[data-dismiss="modal"]'))) closeAfterOpen = true;
+  modal.addEventListener('click', event => {
+    if (opening && (event.target === modal || event.target.closest('[data-dismiss="modal"]'))) closeAfterOpen = true;
   });
-  modal.on('hidden.bs.modal', () => {
+  onModal('hidden.bs.modal', () => {
     opening = closeAfterOpen = composing = false;
     clearTimeout(timer);
     requestAnimationFrame(() => {
+      if (modal.open || modal.classList.contains('show')) return;
       const visible = element => element?.isConnected && element.getClientRects().length;
       const target = visible(returnFocus) ? returnFocus : document.getElementById('navbar-toggler-btn');
       if (visible(target)) target.focus({preventScroll: true});
     });
   });
-  const trigger = document.querySelector('#search-btn a');
+  const trigger = document.querySelector('#search-btn .nav-link');
   if (trigger) {
     trigger.title = words.title + ' (' + (/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl+K') + ')';
     trigger.addEventListener('keydown', event => {
-      if (event.key === ' ') { event.preventDefault(); trigger.click(); }
+      if (event.key === ' ' && trigger.tagName !== 'BUTTON') { event.preventDefault(); trigger.click(); }
     });
   }
-  document.addEventListener('keydown', event => {
+  if (!nativeModal) document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && opening && !event.isComposing) { closeAfterOpen = true; return; }
     if (!(event.metaKey || event.ctrlKey) || event.altKey || event.shiftKey || event.key.toLowerCase() !== 'k' || event.isComposing) return;
     const target = event.target;
     if (target.isContentEditable || target.closest('input, textarea, select') || document.querySelector('dialog[open]')) return;
     if (document.querySelector('.modal.show:not(#modalSearch)')) return;
     event.preventDefault();
-    modal.modal('show');
+    showModal();
   });
+  // The shell may open while the small search module is still downloading.
+  if (nativeModal && modal.open) {
+    returnFocus = window.LRSiteUI.searchTrigger;
+    loadIndex();
+    input.focus({preventScroll:true});
+  }
 })();
