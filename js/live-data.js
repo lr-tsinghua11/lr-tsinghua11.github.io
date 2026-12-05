@@ -128,6 +128,37 @@
     const downloads=Object.values(members).reduce((total,value) => total+value,0);
     return integer(downloads) ? {scope:'series',downloads,date,bases:[...bases],members} : null;
   }
+  function huggingFacePayload(payload,now=Date.now()) {
+    if (payload?.schema_version!==1 || payload.source!=='Hugging Face' || payload.timezone!=='Asia/Shanghai' ||
+      !dateIsValid(payload.date) || payload.date>calendarDay(now) ||
+      typeof payload.observed_at!=='string' || !/(?:Z|[+-]\d{2}:\d{2})$/.test(payload.observed_at) || !Number.isFinite(Date.parse(payload.observed_at)) ||
+      Date.parse(payload.observed_at)>now+5*60*1000 || calendarDay(Date.parse(payload.observed_at))!==payload.date ||
+      !/^[a-f0-9]{64}$/.test(payload.config_sha256 || '') ||
+      !payload.metrics || typeof payload.metrics!=='object' || Array.isArray(payload.metrics) || !Object.keys(payload.metrics).length) return null;
+    if (Object.keys(payload).some(key=>!['schema_version','source','timezone','date','observed_at','config_sha256','metrics'].includes(key))) return null;
+    for (const [project,metric] of Object.entries(payload.metrics)) {
+      if (!/^(models|datasets|series)\/[\w.-]+\/[\w.-]+$/.test(project) || !metric || typeof metric!=='object' ||
+        metric.date!==payload.date || !integer(metric.downloads)) return null;
+      if (project.startsWith('series/')) {
+        if (metric.scope!=='series' || !Array.isArray(metric.bases) || !metric.bases.every(base=>modelId(base) && base.startsWith(project.split('/')[1]+'/')) ||
+          !metric.members || typeof metric.members!=='object' || Array.isArray(metric.members) ||
+          Object.keys(metric).some(key=>!['scope','downloads','date','bases','members'].includes(key))) return null;
+        const rows=Object.entries(metric.members).map(([id,downloadsAllTime])=>({id,downloadsAllTime}));
+        const verified=modelSeriesFrom(rows,metric.bases,metric.date);
+        if (!verified || verified.downloads!==metric.downloads || Object.keys(verified.members).length!==rows.length) return null;
+      } else if (Object.keys(metric).some(key=>!['downloads','date','likes','monthly_downloads'].includes(key)) ||
+        ['likes','monthly_downloads'].some(key=>Object.hasOwn(metric,key) && !integer(metric[key]))) return null;
+    }
+    return payload;
+  }
+  function huggingFaceCacheFresh(cache,now=Date.now()) {
+    if (!cache || !Number.isFinite(cache.checkedAt) || cache.checkedAt<=0 || cache.checkedAt>now ||
+      calendarDay(cache.checkedAt)!==calendarDay(now)) return false;
+    const payload=huggingFacePayload(cache.payload,now);
+    if (!payload) return false;
+    const interval=payload.date===calendarDay(now) ? 60*60*1000 : 15*60*1000;
+    return now-cache.checkedAt<interval;
+  }
   function metricDescription(provider, metric, en=false) {
     const exact=value => value.toLocaleString('en-US');
     if (provider==='huggingface' && metric.scope==='series') {
@@ -141,7 +172,7 @@
       ? `GitHub · ${exact(metric.stars)} stars · ${en ? 'as of' : '截至'} ${metric.date}`
       : `Hugging Face · ${exact(metric.downloads)} ${en ? 'total downloads' : '累计下载'} · ${en ? 'as of' : '截至'} ${metric.date}`;
   }
-  if (typeof module !== 'undefined' && module.exports) module.exports = {snapshotsFrom,recordedPoints,seriesWithHistory,mergeScholar,mergeDailyScholar,scholarPayload,scholarCacheFresh,validScholarProfile,metricFrom,modelSeriesFrom,metricDescription,formatMetric,calendarDay};
+  if (typeof module !== 'undefined' && module.exports) module.exports = {snapshotsFrom,recordedPoints,seriesWithHistory,mergeScholar,mergeDailyScholar,scholarPayload,scholarCacheFresh,validScholarProfile,metricFrom,modelSeriesFrom,huggingFacePayload,huggingFaceCacheFresh,metricDescription,formatMetric,calendarDay};
   if (typeof document === 'undefined') return;
 
   const en=document.documentElement.lang.startsWith('en');
@@ -150,40 +181,43 @@
   const fresh = cached => cached && Number.isFinite(cached.checkedAt) && cached.checkedAt > 0 && cached.checkedAt <= Date.now() &&
     calendarDay(cached.checkedAt) === today();
   const editing = () => document.body.classList.contains('is-reviewing') || new URLSearchParams(location.search).get('edit') === '1';
-  const fetchJSON = async (url,withLinks=false) => {
+  const fetchJSON = async url => {
     const controller=new AbortController(), timer=setTimeout(() => controller.abort(),5500);
     try {
       const response=await fetch(url,{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-cache'});
       if (!response.ok) throw Error('Public data unavailable');
-      const data=await response.json();
-      return withLinks ? {data,links:response.headers.get('Link') || ''} : data;
+      return await response.json();
     } finally {clearTimeout(timer);}
   };
-  const fetchModelSeries = async (project,series) => {
-    const [,owner,name]=project.split('/');
-    let url='https://huggingface.co/api/models?author='+encodeURIComponent(owner)+'&search='+encodeURIComponent(name)+'&expand[]=downloadsAllTime&limit=1000';
-    const visited=new Set(),rows=[];
-    while (url) {
-      const parsed=new URL(url);
-      if (visited.has(url) || visited.size>=10 || parsed.origin!=='https://huggingface.co' || parsed.pathname!=='/api/models' ||
-        parsed.searchParams.get('author')!==owner || parsed.searchParams.get('search')!==name) throw Error('Incomplete model listing');
-      visited.add(url);
-      const page=await fetchJSON(url,true);
-      if (!Array.isArray(page.data)) throw Error('Invalid model listing');
-      rows.push(...page.data);
-      const next=page.links.split(/,(?=\s*<)/).find(link => /;\s*rel\s*=\s*["']?next(?:["';\s]|$)/i.test(link));
-      const target=next?.match(/<([^>]+)>/)?.[1];
-      url=target ? new URL(target,url).href : null;
-    }
-    return modelSeriesFrom(rows,series.bases,today(),series.requiredMembers);
-  };
   const getFeed = async (url, parse) => {
-    const fallback=url.replace('https://raw.githubusercontent.com/lr-tsinghua11/lr-tsinghua11.github.io/scholar-data/',
-      'https://cdn.jsdelivr.net/gh/lr-tsinghua11/lr-tsinghua11.github.io@scholar-data/');
+    const fallback=url.replace(/^https:\/\/raw\.githubusercontent\.com\/lr-tsinghua11\/lr-tsinghua11\.github\.io\/(scholar-data|huggingface-data)\//,
+      'https://cdn.jsdelivr.net/gh/lr-tsinghua11/lr-tsinghua11.github.io@$1/');
     for (const source of new Set([url,fallback])) {
       try {const data=parse(await fetchJSON(source)); if (data && (!Array.isArray(data) || data.length)) return data;} catch (_) {}
     }
-    throw Error('No valid Scholar records');
+    throw Error('No valid public records');
+  };
+
+  const huggingFaceKey='rui-profile:huggingface:v1';
+  let huggingFaceCached=readCache(huggingFaceKey),huggingFaceRequest=null,huggingFaceRetryAfter=0;
+  if (!huggingFacePayload(huggingFaceCached?.payload)) huggingFaceCached=null;
+  const getHuggingFace = async () => {
+    if (huggingFaceCacheFresh(huggingFaceCached)) return huggingFaceCached.payload;
+    if (huggingFaceRequest) return huggingFaceRequest;
+    if (Date.now()<huggingFaceRetryAfter) throw Error('Public download feed is temporarily unavailable');
+    huggingFaceRequest=(async()=>{
+      try {
+        let payload=await getFeed('https://raw.githubusercontent.com/lr-tsinghua11/lr-tsinghua11.github.io/huggingface-data/latest.json',huggingFacePayload);
+        if (huggingFaceCached && Date.parse(huggingFaceCached.payload.observed_at)>Date.parse(payload.observed_at)) payload=huggingFaceCached.payload;
+        huggingFaceCached={checkedAt:Date.now(),payload};
+        writeCache(huggingFaceKey,huggingFaceCached);
+        return payload;
+      } catch (error) {
+        huggingFaceRetryAfter=Date.now()+15*60*1000;
+        throw error;
+      } finally {huggingFaceRequest=null;}
+    })();
+    return huggingFaceRequest;
   };
 
   const profileRequests=new Map();
@@ -304,9 +338,9 @@
   const projectJobs=[];
   for (const [id,{provider,project,series,nodes}] of projects) {
     const key='rui-profile:metric:v1:'+id;
-    let cached=readCache(key),busy=false,pending=null;
+    let cached=provider==='github' ? readCache(key) : null,busy=false,pending=null;
     const validMetric = metric => {
-      if (!metric || !dateIsValid(metric.date)) return false;
+      if (!metric || !dateIsValid(metric.date) || metric.date>today()) return false;
       if (!series) return provider === 'github' ? integer(metric.stars) : integer(metric.downloads);
       if (metric.scope!=='series' || !Array.isArray(metric.bases) || metric.bases.join('|')!==series.bases.join('|') ||
         !metric.members || typeof metric.members!=='object' || Array.isArray(metric.members)) return false;
@@ -320,21 +354,29 @@
       if (editing()) return;
       for (const node of nodes) {
         if (metric.date < node.dataset.metricDate) continue;
+        if (metric.date===node.dataset.metricDate && node.dataset.metricObserved &&
+          (!metric.observed_at || Date.parse(metric.observed_at)<Date.parse(node.dataset.metricObserved))) continue;
         node.querySelectorAll('[data-metric-value]').forEach(value => {value.textContent=formatMetric(metric[value.dataset.metricValue]);});
         node.dataset.metricDate=metric.date;
+        if (metric.observed_at) node.dataset.metricObserved=metric.observed_at;
         node.title=metricDescription(provider,metric,en);
         node.setAttribute('aria-label',node.title);
       }
     };
     apply(cached?.metric);
+    const saved=huggingFaceCached?.payload;
+    if (provider==='huggingface' && saved?.metrics[project]) apply({...saved.metrics[project],observed_at:saved.observed_at});
     const refresh = async () => {
       if (busy || (fresh(cached) && validMetric(cached.metric))) return;
       busy=true;
       try {
-        const url=provider === 'github' ? 'https://api.github.com/repos/'+project
-          : 'https://huggingface.co/api/'+project+'?expand[]=downloadsAllTime';
-        const metric=series ? await fetchModelSeries(project,series) : metricFrom(provider,await fetchJSON(url));
-        if (metric) {cached={checkedAt:Date.now(),metric};writeCache(key,cached);apply(metric);}
+        if (provider==='huggingface') {
+          const payload=await getHuggingFace();
+          if (payload.metrics[project]) apply({...payload.metrics[project],observed_at:payload.observed_at});
+        } else {
+          const metric=metricFrom(provider,await fetchJSON('https://api.github.com/repos/'+project));
+          if (metric) {cached={checkedAt:Date.now(),metric};writeCache(key,cached);apply(metric);}
+        }
       } catch (_) { /* The verified static snapshot stays visible when a service is unavailable. */ }
       finally {busy=false;}
     };

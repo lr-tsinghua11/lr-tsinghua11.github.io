@@ -1,0 +1,46 @@
+name: huggingface-stats
+# Source: source/.github/ in the Hexo workspace. No personal API key is needed.
+on:
+  schedule:
+    - cron: '37 0,4,12 * * *' # 08:37 Beijing; retry at 12:37 and 20:37 if needed
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/huggingface-stats.yml'
+      - '.github/scripts/huggingface_sync.py'
+      - 'data/huggingface/projects.json'
+
+permissions:
+  contents: read
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    concurrency:
+      group: huggingface-data
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: huggingface-data
+          path: data-branch
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Collect, validate and publish public download counts
+        env:
+          HF_REFRESH_REQUESTED: ${{ github.event_name != 'schedule' && '1' || '0' }}
+        run: |
+          options=()
+          if [ "$HF_REFRESH_REQUESTED" = '1' ]; then options+=(--force); fi
+          python .github/scripts/huggingface_sync.py \
+            --repository data-branch \
+            --config data/huggingface/projects.json \
+            --attempts 3 "${options[@]}"
