@@ -82,7 +82,7 @@
 .benchmark-release-key { display:flex; flex:none; justify-content:center; align-items:start; min-width:0; margin:10px -12px 0; }
 .benchmark-aggregate-note { margin:0; color:var(--profile-muted); font-family:var(--ui-font); font-size:calc(14px * var(--type-scale,1)); line-height:1.6; text-align:center; text-wrap:balance; }
 .benchmark-aggregate-note p { margin:0; }
-.benchmark-aggregate-note .benchmark-aggregate-title { margin-bottom:4px; color:var(--profile-text); font-size:calc(15px * var(--type-scale,1)); font-weight:600; }
+.benchmark-aggregate-note .benchmark-aggregate-title { margin-bottom:4px; color:var(--profile-text); font-size:calc(15px * var(--type-scale,1)); font-weight:400; }
 .benchmark-legend { display:flex; flex-wrap:wrap; justify-content:center; gap:5px 8px; padding:0; margin:0; list-style:none; font-family:var(--ui-font); font-size:calc(14px * var(--type-scale,1)); line-height:1.6; }
 .benchmark-legend li { display:inline-flex; align-items:center; gap:5px; white-space:nowrap; }
 .benchmark-swatch { width:10px; height:10px; flex-shrink:0; border:1px solid #00000018; border-radius:2px; background:var(--model-color); }
