@@ -156,7 +156,7 @@
       calendarDay(cache.checkedAt)!==calendarDay(now)) return false;
     const payload=huggingFacePayload(cache.payload,now);
     if (!payload) return false;
-    const interval=payload.date===calendarDay(now) ? 60*60*1000 : 15*60*1000;
+    const interval=payload.date===calendarDay(now) ? 15*60*1000 : 5*60*1000;
     return now-cache.checkedAt<interval;
   }
   function metricDescription(provider, metric, en=false) {
@@ -207,7 +207,8 @@
     if (Date.now()<huggingFaceRetryAfter) throw Error('Public download feed is temporarily unavailable');
     huggingFaceRequest=(async()=>{
       try {
-        let payload=await getFeed('https://raw.githubusercontent.com/lr-tsinghua11/lr-tsinghua11.github.io/huggingface-data/latest.json',huggingFacePayload);
+        const version=Math.floor(Date.now()/(15*60*1000));
+        let payload=await getFeed('https://raw.githubusercontent.com/lr-tsinghua11/lr-tsinghua11.github.io/huggingface-data/latest.json?v='+version,huggingFacePayload);
         if (huggingFaceCached && Date.parse(huggingFaceCached.payload.observed_at)>Date.parse(payload.observed_at)) payload=huggingFaceCached.payload;
         huggingFaceCached={checkedAt:Date.now(),payload};
         writeCache(huggingFaceKey,huggingFaceCached);
