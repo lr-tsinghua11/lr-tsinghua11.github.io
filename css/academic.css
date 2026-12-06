@@ -486,10 +486,26 @@ html[data-user-color-scheme="dark"] [data-topic="life"] { --topic-ink:#dab5c5; -
 .reading-site .markdown-body table { font-size:16px; }
 .reading-site .markdown-body img { border-radius:4px; }
 .reading-site .markdown-body img[data-article-image] { height:auto; }
+/* Reserve the embedded video's frame before playback starts. */
+.reading-site .markdown-body .dplayer { aspect-ratio:16/9; }
 .reading-site .markdown-body mjx-container[display="true"] { overflow-x:auto; overflow-y:hidden; padding:6px 0; }
+/* Keep hidden MathML inside its formula, including within scrolling tables. */
+.reading-site .katex { position:relative; }
+.reading-site .katex-display { max-width:100%; overflow-x:auto; overflow-y:hidden; padding:.25em 0; scrollbar-width:thin; scrollbar-color:var(--profile-muted) transparent; }
+.reading-site .katex-display > .katex { min-width:max-content; white-space:nowrap !important; }
+.reading-site .math.inline .katex, .reading-site .reading-toc-text .katex { display:inline-flex; max-width:100%; overflow-x:auto; overflow-y:hidden; padding:.15em 0; margin:-.15em 0; vertical-align:baseline; scrollbar-width:thin; scrollbar-color:var(--profile-muted) transparent; }
+.reading-site .math.inline .katex > .katex-html, .reading-site .reading-toc-text .katex > .katex-html { flex:0 1 auto; min-width:0; }
+.reading-site .math-scrollable:focus-visible { outline:2px solid var(--profile-accent); outline-offset:3px; }
+.reading-site .markdown-body .report-byline { text-align:center; color:var(--profile-muted); font-size:.9em; }
+@media (max-width:520px) {
+  html[lang="en"] .topic-link strong { font-size:18px; overflow-wrap:normal; word-break:normal; }
+}
 .reading-site .markdown-body a { color:var(--profile-accent); }
 .reading-site .side-col { padding-top:36px; }
 .reading-site #toc { font-size:14px; }
+.reading-site #toc .toc-list-item { white-space:normal; }
+.reading-site #toc .tocbot-link { display:block; padding:3px 0; line-height:1.65; overflow-wrap:anywhere; }
+.reading-site #toc .math.inline:has(.katex), .reading-site .reading-toc-text > span:has(.katex) { display:inline-block; max-width:100%; vertical-align:baseline; }
 .reading-site .post-prevnext,.reading-site .post-metas { font-size:15px; }
 @media(max-width:760px) {
   .reading-masthead { padding:33px 24px 18px; }
@@ -925,10 +941,14 @@ html[data-user-color-scheme="dark"] .publication-authors strong { color:#bed0ff;
   .honors-list .honor-entry { font-size:calc(17px * var(--type-scale,1)); }
   .academic-shell { padding:0 18px; }
   .topic-link { padding-inline:12px; }
-  html[lang="en"] .topic-link strong { font-size:calc(20px * var(--type-scale,1)); }
+  html[lang="en"] .topic-link strong { font-size:18px; }
   .profile-hero h1, html[lang="en"] .profile-hero h1 { font-size:34px; }
   .profile-hero h1 .profile-name-secondary, html[lang="en"] .profile-hero h1 .profile-name-secondary { font-size:29px; }
   .contribution-role .contribution-role-en { font-size:13px; }
+}
+
+@media (max-width:340px) {
+  html[lang="en"] .topic-grid { grid-template-columns:1fr; }
 }
 
 /* A short research summary, framed in pale periwinkle and iris. */

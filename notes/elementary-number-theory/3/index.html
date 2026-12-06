@@ -88,7 +88,7 @@
 
 
   
-  <link  rel="stylesheet" href="/css/site.c86c8be2d2d1.css" />
+  <link  rel="stylesheet" href="/css/site.81e45fc64414.css" />
   
 
 
@@ -257,7 +257,8 @@ class="math inline">\((\bmod m)\)</span> 的任何一个整数解 (即</p>
 \equiv 1(\bmod m)\right)\)</span>. 证明：</p>
 <ol type="1">
 <li><p>若 <span class="math inline">\((a, m)=(b, m)=1\)</span>, 则 <span
-class="math inline">\(a \equiv b(\bmod m)\)</span> $$ <span
+class="math inline">\(a \equiv b(\bmod m)\)</span> <span
+class="math inline">\(\Longleftrightarrow\)</span> <span
 class="math inline">\(a^{-1} \equiv\)</span> <span
 class="math inline">\(b^{-1}(\bmod m)\)</span>；</p></li>
 <li><p>若 <span class="math inline">\(\{r_{1}, r_{2}, \cdots,
@@ -291,8 +292,9 @@ m)\)</span>，若 <span class="math inline">\((r_{i}^{-1},m)\geq
 2\)</span>，与 <span class="math inline">\(r_{i}r_{i}^{-1}\equiv
 1(\mbox{mod}\ m)\)</span></p>
 <p>矛盾，从而所有的 <span class="math inline">\(r_{i}^{-1}\)</span> 与
-<span class="math inline">\(m\)</span> 互素；又若
-$ ij,r_{i}<sup>{-1}=r_{j}</sup>{-1} $，由 <span
+<span class="math inline">\(m\)</span> 互素；又若 <span
+class="math inline">\(\exists\ i\neq
+j,r_{i}^{-1}=r_{j}^{-1}\)</span>，由 <span
 class="math inline">\((1)\)</span> 得 <span
 class="math inline">\(r_{i}=r_{j}\)</span> ，矛盾</p>
 <p>而 <span class="math inline">\(m\)</span> 的缩系有 <span
@@ -334,7 +336,8 @@ class="math inline">\(\varphi(n)\)</span> 为偶数。</p>
 中对奇素数因子 <span
 class="math inline">\((p_{i}^{\alpha_{i}}-p_{i}^{\alpha
 _{i}-1})\)</span></p>
-<p>总为偶数，从而此时 $(n)( 2) $</p>
+<p>总为偶数，从而此时 <span class="math inline">\(\varphi(n)\equiv
+0(\mbox{mod}\ 2)\)</span></p>
 <p><strong>②</strong> 若 <span class="math inline">\(n\)</span>
 没有奇素数因子，由于 <span class="math inline">\(n\geq 3\)</span>，则
 <span class="math inline">\(n=2^{k},k\geq 2\)</span>，此时 <span
@@ -400,24 +403,27 @@ class="math inline">\(m\)</span> 是素数。</p>
 <hr />
 <p>证明：<span class="math inline">\((1)\)</span> 若 <span
 class="math inline">\(\alpha (\neq \overline{0})\)</span>
-是零因子，反证法，若 $$ 可逆，则 <span
-class="math inline">\(\alpha\alpha^{-1}\equiv 1(\mbox{mod}\
-m)\)</span>，两边乘以 <span class="math inline">\(\beta(\neq
-\overline{0})\)</span></p>
+是零因子，反证法，若 <span class="math inline">\(\alpha\)</span>
+可逆，则 <span class="math inline">\(\alpha\alpha^{-1}\equiv
+1(\mbox{mod}\ m)\)</span>，两边乘以 <span
+class="math inline">\(\beta(\neq \overline{0})\)</span></p>
 <p>得 <span class="math inline">\(\alpha \beta \alpha^{-1}\equiv
 \beta(\mbox{mod}\ m)\)</span>，左边为 <span
 class="math inline">\(0\)</span>，右边不为 <span
-class="math inline">\(0\)</span>，矛盾，从而 $$ 不可逆；又若 $$
-不可逆，则有</p>
+class="math inline">\(0\)</span>，矛盾，从而 <span
+class="math inline">\(\alpha\)</span> 不可逆；又若 <span
+class="math inline">\(\alpha\)</span> 不可逆，则有</p>
 <p><span class="math inline">\(\forall \ \beta\neq 0,\alpha \beta\neq
 1\)</span>。则考虑 <span class="math inline">\(\{0,\overline{\alpha
 },\overline{2\alpha},\cdots,\overline{(m-1)\alpha}\}\)</span>
 ，该集合不为模 <span class="math inline">\(m\)</span>
 的同余类，否则一定能</p>
-<p>找到 <span class="math inline">\(\overline{1}\)</span> 与 $$
-不可逆的条件矛盾，则 <span class="math inline">\(\exists\
+<p>找到 <span class="math inline">\(\overline{1}\)</span> 与 <span
+class="math inline">\(\alpha\)</span> 不可逆的条件矛盾，则 <span
+class="math inline">\(\exists\
 i,j\in[1,m-1],\overline{i\alpha}=\overline{j\alpha}\)</span>，从而取
-<span class="math inline">\(\beta=i-j\)</span>，$$ 为零因子</p>
+<span class="math inline">\(\beta=i-j\)</span>，<span
+class="math inline">\(\alpha\)</span> 为零因子</p>
 <p><span class="math inline">\((2)\)</span> 若 <span
 class="math inline">\(m\)</span> 为素数，<span
 class="math inline">\(\varphi(m)=m-1\)</span>，则有 <span
@@ -448,7 +454,8 @@ class="math inline">\(p \mid n\)</span>。</p>
 <hr />
 <p>证明：<span class="math inline">\((1)\)</span> 由 <span
 class="math inline">\(\alpha_{i}=\alpha_{0}+k_{i}\cdot m\)</span>，这些
-<span class="math inline">\(m\)</span> 个 $$ 之和为 <span
+<span class="math inline">\(m\)</span> 个 <span
+class="math inline">\(\alpha\)</span> 之和为 <span
 class="math inline">\(m\alpha_{0}+m\displaystyle
 \sum_{i=1}^{m}k_{i}\)</span>，均模 <span
 class="math inline">\(m\)</span> 余 <span
@@ -461,7 +468,8 @@ class="math inline">\(\alpha_{0}+\displaystyle
 class="math inline">\(\overline{0}\)</span></p>
 <p><span class="math inline">\((2)\)</span> 若 <span
 class="math inline">\(p\mid n\)</span>，有 <span
-class="math inline">\(n\)</span> 个 $$ 相加后模 <span
+class="math inline">\(n\)</span> 个 <span
+class="math inline">\(\alpha\)</span> 相加后模 <span
 class="math inline">\(m\)</span> 为 <span
 class="math inline">\(0\)</span>，则 <span
 class="math inline">\(n\)</span> 个 <span
@@ -839,7 +847,7 @@ class="math inline">\((a^2)^{2^k}\equiv 1(\bmod 2^{3+k})\)</span>，令
 <script  src="/lib/jquery/jquery.min.js" ></script>
 <script  src="/lib/bootstrap/js/bootstrap.min.js" ></script>
 <script  src="/js/events.js?v=73597b08f5bb" ></script>
-<script  src="/js/plugins.js?v=c0ee3416a87f" ></script>
+<script  src="/js/plugins.js?v=ae9abbc15b91" ></script>
 
 
 
@@ -908,6 +916,25 @@ class="math inline">\((a^2)^{2^k}\equiv 1(\bmod 2^{3+k})\)</span>，令
       tocSelector     : '#toc-body',
       contentSelector : '.markdown-body',
       headingSelector : CONFIG.toc.headingSelector || 'h1,h2,h3,h4,h5,h6',
+      includeHtml     : true,
+      headingObjectCallback: function(heading, element) {
+        // Preserve rendered math instead of repeating its MathML and TeX text.
+        var label = element.cloneNode(true);
+        label.querySelectorAll('.anchorjs-link').forEach(function(anchor) { anchor.remove(); });
+        // A contents entry already supplies its own link to the section.
+        label.querySelectorAll('a').forEach(function(anchor) {
+          while (anchor.firstChild) anchor.parentNode.insertBefore(anchor.firstChild, anchor);
+          anchor.remove();
+        });
+        label.querySelectorAll('[id]').forEach(function(node) { node.removeAttribute('id'); });
+        label.querySelectorAll('.math-scrollable').forEach(function(node) {
+          node.classList.remove('math-scrollable');
+          ['tabindex', 'role', 'aria-label'].forEach(function(name) { node.removeAttribute(name); });
+        });
+        Fluid.plugins.readableTocMath(label);
+        heading.childNodes = label.childNodes;
+        return heading;
+      },
       linkClass       : 'tocbot-link',
       activeLinkClass : 'tocbot-active-link',
       listClass       : 'tocbot-list',
@@ -1046,10 +1073,50 @@ class="math inline">\((a^2)^{2^k}\equiv 1(\bmod 2^{3+k})\)</span>，令
                 { left: '\\(', right: '\\)', display: false }
               ],
               ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'option'],
-              macros: { '\\mbox': '\\text' },
+              macros: { '\\mbox': '\\text', '\\tr': '\\operatorname{tr}' },
               throwOnError: false,
               strict: false
             });
+            document.querySelectorAll('.reading-toc-mobile, #toc').forEach(Fluid.plugins.readableTocMath);
+            var formulas = document.querySelectorAll('.markdown-body .katex-display, .markdown-body .math.inline .katex, .reading-toc-text .katex');
+            var queued = false;
+            function markScrollableMath() {
+              queued = false;
+              formulas.forEach(function(formula) {
+                var scrollable = formula.scrollWidth > formula.clientWidth + 2;
+                formula.classList.toggle('math-scrollable', scrollable);
+                if (scrollable) {
+                  formula.setAttribute('tabindex', '0');
+                  formula.setAttribute('role', 'group');
+                  formula.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Formula; scroll horizontally to read more' : '公式，可左右滚动查看');
+                } else {
+                  formula.removeAttribute('tabindex');
+                  formula.removeAttribute('role');
+                  formula.removeAttribute('aria-label');
+                }
+              });
+            }
+            function scheduleMathLayout() {
+              if (queued) return;
+              queued = true;
+              requestAnimationFrame(markScrollableMath);
+            }
+            scheduleMathLayout();
+            if (document.fonts) document.fonts.ready.then(scheduleMathLayout);
+            var outline = document.querySelector('.reading-toc-mobile');
+            if (outline) outline.addEventListener('toggle', scheduleMathLayout);
+            var body = document.querySelector('.markdown-body');
+            if (body && window.ResizeObserver) {
+              var lastWidth = -1;
+              new ResizeObserver(function(entries) {
+                var width = entries[0].contentRect.width;
+                if (width === lastWidth) return;
+                lastWidth = width;
+                scheduleMathLayout();
+              }).observe(body);
+            } else {
+              window.addEventListener('resize', scheduleMathLayout, {passive:true});
+            }
           }
           if (document.readyState === 'loading') {
             document.addEventListener('DOMContentLoaded', typeset);

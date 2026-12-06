@@ -88,7 +88,7 @@
 
 
   
-  <link  rel="stylesheet" href="/css/site.c86c8be2d2d1.css" />
+  <link  rel="stylesheet" href="/css/site.81e45fc64414.css" />
   
 
 
@@ -511,7 +511,8 @@ class="math inline">\(\forall \ C\in\mathbb{D}\)</span>，作连续映射
 \longrightarrow  \mathcal{GL}^{+}(m)\quad
 C\longmapsto(1+(k-1)t)E_iC\]</span> 若 <span
 class="math inline">\(E_i\)</span> 是换行 <span
-class="math inline">\(/\)</span> 换列变换并对其中一行 $/ $ 列乘以 <span
+class="math inline">\(/\)</span> 换列变换并对其中一行 <span
+class="math inline">\(/\)</span> 列乘以 <span
 class="math inline">\(-1\)</span> （保证行列式 <span
 class="math inline">\(&gt;0\)</span>），对改变的两行 <span
 class="math inline">\(/\)</span> 两列有连续复合映射 <span
@@ -686,20 +687,23 @@ class="math inline">\(f\)</span> 不一定为连续函数</p>
 <p><span class="math inline">\((c)\)</span> <strong>证明</strong>：由
 <span class="math inline">\(f\)</span> 满足 <span
 class="math inline">\(f(\cdot ,y_0):[a,b]\to \mathbb{R}\)</span>
-连续，翻译成 $-$ 语言有 <span class="math display">\[\forall \
-y_0\in[c,d],\forall \ \epsilon &gt;0 ,\exists\ \delta_1
-&gt;0,|x-x_0|&lt;\delta_1(\epsilon
-),|f(x_0,y_0)-f(x,y_0)|&lt;\epsilon\]</span> 由 $$ 的任意性，则 <span
+连续，翻译成 <span class="math inline">\(\epsilon -\delta\)</span>
+语言有 <span class="math display">\[\forall \ y_0\in[c,d],\forall \
+\epsilon &gt;0 ,\exists\ \delta_1 &gt;0,|x-x_0|&lt;\delta_1(\epsilon
+),|f(x_0,y_0)-f(x,y_0)|&lt;\epsilon\]</span> 由 <span
+class="math inline">\(\epsilon\)</span> 的任意性，则 <span
 class="math inline">\(\forall \ \epsilon &#39;&gt;0\)</span>，上述取
 <span
 class="math inline">\(\epsilon=\dfrac{1}{2}\epsilon&#39;\)</span>，另一条件为
 <span class="math display">\[\forall\ \epsilon &gt;0,\exists \
 \delta_2&gt;0,\forall \
 x\in[a,b],y\in[c,d],|y-y_0|&lt;\delta_2(\epsilon),|f(x,y)-f(x,y_0)|&lt;\epsilon\]</span>
-由后者条件中 <span class="math inline">\(x\)</span> 的任意性，取 $='
-$，则考虑欧几里得空间中的 <span class="math inline">\(2-\)</span>范数有
-<span class="math display">\[\forall \ \epsilon&#39; &gt;0,\exists \
-\delta =\min(\delta_1,\delta_2)&gt;0,\forall \ x\in[a,b],y\in[c,d]\\
+由后者条件中 <span class="math inline">\(x\)</span> 的任意性，取 <span
+class="math inline">\(\epsilon
+=\dfrac{1}{2}\epsilon&#39;\)</span>，则考虑欧几里得空间中的 <span
+class="math inline">\(2-\)</span>范数有 <span
+class="math display">\[\forall \ \epsilon&#39; &gt;0,\exists \ \delta
+=\min(\delta_1,\delta_2)&gt;0,\forall \ x\in[a,b],y\in[c,d]\\
 \|x-x^*\|=\sqrt{(x-x_0)^2+(y-y_0)^2}&lt;\delta\Longrightarrow
 |x-x_0|&lt;\delta_1 ,|y-y_0|&lt;\delta_2  \\|f(x,y)-f(x_0,y_0)|\leq
 |f(x,y)-f(x,y_0)|+|f(x_0,y_0)-f(x,y_0)|&lt;\dfrac{1}{2}\epsilon&#39;+\dfrac{1}{2}\epsilon
@@ -946,7 +950,8 @@ class="math inline">\(\mathbf{x}_0\)</span> 得到 <span
 class="math inline">\(|\displaystyle \inf _{\mathbf{y} \in
 \Omega}\|\mathbf{y}-\mathbf{x}\|-\displaystyle \inf _{\mathbf{y} \in
 \Omega}\|\mathbf{y}-\mathbf{x}_0\||\leq
-\|\mathbf{x}-\mathbf{x_0}\|\)</span>，则取 $=$，就有 <span
+\|\mathbf{x}-\mathbf{x_0}\|\)</span>，则取 <span
+class="math inline">\(\delta=\epsilon\)</span>，就有 <span
 class="math display">\[\forall \ \epsilon&gt;0,\exists\
 \delta=\epsilon,||\mathbf{x}-\mathbf{x}_0||&lt;\epsilon,|f(\mathbf{x})-f(\mathbf{x}_0)|\leq
 \delta=\epsilon\]</span> 则 <span class="math inline">\(\displaystyle
@@ -1665,7 +1670,8 @@ class="math inline">\(D(\text{tr}(A^{-1}B_1))(B_2)=-\text{tr}(A^{-1}B_2A^{-1}B_1
 <span class="math inline">\(\det A\)</span> 的二阶展开式 <span
 class="math display">\[\partial ^2\det A=\det A\cdot
 (\tr(A^{-1}B_2)\cdot \tr(A^{-1}B_1)-\tr (A^{-1}B_2A^{-1}B_1))\]</span>
-则 $$ 在 <span class="math inline">\(I\)</span> 处的 <span
+则 <span class="math inline">\(\det\)</span> 在 <span
+class="math inline">\(I\)</span> 处的 <span
 class="math inline">\(Taylor\)</span> 展开式有 <span
 class="math inline">\(1+\text{tr}(B)+\dfrac{1}{2}(\text{tr}^2(B)-\text{tr}(B^2))+o(\text{tr}(B^2))\)</span></p>
 <h3 id="讲义2.5.3">讲义2.5.3</h3>
@@ -2464,7 +2470,8 @@ class="math inline">\(d\theta\)</span> 的正交微圆弧，令其长度相同</
 <p><span
 class="math inline">\(d\theta\cdot  R\cos\varphi=Rd\varphi\Longrightarrow
 d\theta=\dfrac{d\varphi}{\cos
-\varphi}\)</span>，该两条圆弧映射后的长度分别为 $Rd$ 和 <span
+\varphi}\)</span>，该两条圆弧映射后的长度分别为 <span
+class="math inline">\(Rd\theta\)</span> 和 <span
 class="math inline">\(dz\)</span></p>
 <p>两者相等有 <span
 class="math inline">\(Rd\theta=dz=R\dfrac{d\varphi}{\cos
@@ -2708,8 +2715,10 @@ x^{2}}{x^{p}} \mathrm{~d} x(0 \leqslant p&lt;+\infty)\)</span>.</p>
 <hr />
 <p>解：<span class="math inline">\((2)\)</span> 由 <span
 class="math inline">\(|\dfrac{\cos yx}{1+x^2}|\leq
-\dfrac{1}{1+x^2}\)</span>，且有
-$<em>{-}<sup>{+}\dfrac{1}{1+x</sup>2}dx=x|</em>{-}^{+}=$</p>
+\dfrac{1}{1+x^2}\)</span>，且有 <span
+class="math inline">\(\displaystyle
+\int_{-\infty}^{+\infty}\dfrac{1}{1+x^2}dx=\arctan x\big
+|_{-\infty}^{+\infty}=\pi\)</span></p>
 <p>对于 <span class="math inline">\(\displaystyle
 \int_{-\infty}^{+\infty}|\dfrac{\cos
 yx}{1+x^2}|dx=2\int_0^{+\infty}|\dfrac{\cos yx}{1+x^2}|dx\)</span>
@@ -3923,10 +3932,14 @@ class="math inline">\(\mathcal{q_1}\)</span> 的点电荷，其周围半径为
 <span class="math inline">\(R\)</span> 的一固定圆环均匀放置</p>
 <p>总电量为 <span class="math inline">\(\mathcal{q}_2\)</span>
 的电荷，两者电荷量 <span class="math inline">\(\to
-0\)</span>，对原始电场分布几乎无影响（以任意 $$ 精度保持解析性）</p>
+0\)</span>，对原始电场分布几乎无影响（以任意 <span
+class="math inline">\(\epsilon\)</span> 精度保持解析性）</p>
 <p>由静电场中的格林互逆定理 <span
 class="math display">\[\sum\varphi(q_1)q_2=\sum\varphi(q_2)q_1\]</span>
-代入静电能 $(q_1)q_2=(_0+K)q_2,(q_2)q_2=Kq_1+() $</p>
+代入静电能 <span class="math inline">\(\displaystyle
+\sum\varphi(q_1)q_2=(\varphi_0+K\dfrac{q_2}{R})q_2,\displaystyle \sum
+\varphi(q_2)q_2=K\dfrac{q_1}{R}\cdot q_1+\int
+\varphi(\theta)\dfrac{Rd\theta}{R}\dfrac{q_2}{2\pi}\)</span></p>
 <p>令 <span class="math inline">\(q_1=q_2\to 0\)</span>，便可以得到
 <span class="math inline">\(\varphi_0=\dfrac{1}{2\pi}\displaystyle
 \int\varphi(\theta)d\theta\)</span></p>
@@ -4224,7 +4237,7 @@ class="math display">\[\sum\varphi(q_1)q_2=\sum\varphi(q_2)q_1\]</span>
 <script  src="/lib/jquery/jquery.min.js" ></script>
 <script  src="/lib/bootstrap/js/bootstrap.min.js" ></script>
 <script  src="/js/events.js?v=73597b08f5bb" ></script>
-<script  src="/js/plugins.js?v=c0ee3416a87f" ></script>
+<script  src="/js/plugins.js?v=ae9abbc15b91" ></script>
 
 
 
@@ -4295,6 +4308,25 @@ class="math display">\[\sum\varphi(q_1)q_2=\sum\varphi(q_2)q_1\]</span>
       tocSelector     : '#toc-body',
       contentSelector : '.markdown-body',
       headingSelector : CONFIG.toc.headingSelector || 'h1,h2,h3,h4,h5,h6',
+      includeHtml     : true,
+      headingObjectCallback: function(heading, element) {
+        // Preserve rendered math instead of repeating its MathML and TeX text.
+        var label = element.cloneNode(true);
+        label.querySelectorAll('.anchorjs-link').forEach(function(anchor) { anchor.remove(); });
+        // A contents entry already supplies its own link to the section.
+        label.querySelectorAll('a').forEach(function(anchor) {
+          while (anchor.firstChild) anchor.parentNode.insertBefore(anchor.firstChild, anchor);
+          anchor.remove();
+        });
+        label.querySelectorAll('[id]').forEach(function(node) { node.removeAttribute('id'); });
+        label.querySelectorAll('.math-scrollable').forEach(function(node) {
+          node.classList.remove('math-scrollable');
+          ['tabindex', 'role', 'aria-label'].forEach(function(name) { node.removeAttribute(name); });
+        });
+        Fluid.plugins.readableTocMath(label);
+        heading.childNodes = label.childNodes;
+        return heading;
+      },
       linkClass       : 'tocbot-link',
       activeLinkClass : 'tocbot-active-link',
       listClass       : 'tocbot-list',
@@ -4433,10 +4465,50 @@ class="math display">\[\sum\varphi(q_1)q_2=\sum\varphi(q_2)q_1\]</span>
                 { left: '\\(', right: '\\)', display: false }
               ],
               ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'option'],
-              macros: { '\\mbox': '\\text' },
+              macros: { '\\mbox': '\\text', '\\tr': '\\operatorname{tr}' },
               throwOnError: false,
               strict: false
             });
+            document.querySelectorAll('.reading-toc-mobile, #toc').forEach(Fluid.plugins.readableTocMath);
+            var formulas = document.querySelectorAll('.markdown-body .katex-display, .markdown-body .math.inline .katex, .reading-toc-text .katex');
+            var queued = false;
+            function markScrollableMath() {
+              queued = false;
+              formulas.forEach(function(formula) {
+                var scrollable = formula.scrollWidth > formula.clientWidth + 2;
+                formula.classList.toggle('math-scrollable', scrollable);
+                if (scrollable) {
+                  formula.setAttribute('tabindex', '0');
+                  formula.setAttribute('role', 'group');
+                  formula.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Formula; scroll horizontally to read more' : '公式，可左右滚动查看');
+                } else {
+                  formula.removeAttribute('tabindex');
+                  formula.removeAttribute('role');
+                  formula.removeAttribute('aria-label');
+                }
+              });
+            }
+            function scheduleMathLayout() {
+              if (queued) return;
+              queued = true;
+              requestAnimationFrame(markScrollableMath);
+            }
+            scheduleMathLayout();
+            if (document.fonts) document.fonts.ready.then(scheduleMathLayout);
+            var outline = document.querySelector('.reading-toc-mobile');
+            if (outline) outline.addEventListener('toggle', scheduleMathLayout);
+            var body = document.querySelector('.markdown-body');
+            if (body && window.ResizeObserver) {
+              var lastWidth = -1;
+              new ResizeObserver(function(entries) {
+                var width = entries[0].contentRect.width;
+                if (width === lastWidth) return;
+                lastWidth = width;
+                scheduleMathLayout();
+              }).observe(body);
+            } else {
+              window.addEventListener('resize', scheduleMathLayout, {passive:true});
+            }
           }
           if (document.readyState === 'loading') {
             document.addEventListener('DOMContentLoaded', typeset);

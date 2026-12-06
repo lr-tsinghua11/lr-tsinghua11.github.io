@@ -84,7 +84,7 @@
 
 
   
-  <link  rel="stylesheet" href="/css/site.c86c8be2d2d1.css" />
+  <link  rel="stylesheet" href="/css/site.81e45fc64414.css" />
   
 
 
@@ -626,7 +626,7 @@ href="/notes/deepdive/">DeepDive</a>；如何从不同解法的结果中学习�
 <script  src="/lib/jquery/jquery.min.js" ></script>
 <script  src="/lib/bootstrap/js/bootstrap.min.js" ></script>
 <script  src="/js/events.js?v=73597b08f5bb" ></script>
-<script  src="/js/plugins.js?v=c0ee3416a87f" ></script>
+<script  src="/js/plugins.js?v=ae9abbc15b91" ></script>
 
 
 
@@ -697,6 +697,25 @@ href="/notes/deepdive/">DeepDive</a>；如何从不同解法的结果中学习�
       tocSelector     : '#toc-body',
       contentSelector : '.markdown-body',
       headingSelector : CONFIG.toc.headingSelector || 'h1,h2,h3,h4,h5,h6',
+      includeHtml     : true,
+      headingObjectCallback: function(heading, element) {
+        // Preserve rendered math instead of repeating its MathML and TeX text.
+        var label = element.cloneNode(true);
+        label.querySelectorAll('.anchorjs-link').forEach(function(anchor) { anchor.remove(); });
+        // A contents entry already supplies its own link to the section.
+        label.querySelectorAll('a').forEach(function(anchor) {
+          while (anchor.firstChild) anchor.parentNode.insertBefore(anchor.firstChild, anchor);
+          anchor.remove();
+        });
+        label.querySelectorAll('[id]').forEach(function(node) { node.removeAttribute('id'); });
+        label.querySelectorAll('.math-scrollable').forEach(function(node) {
+          node.classList.remove('math-scrollable');
+          ['tabindex', 'role', 'aria-label'].forEach(function(name) { node.removeAttribute(name); });
+        });
+        Fluid.plugins.readableTocMath(label);
+        heading.childNodes = label.childNodes;
+        return heading;
+      },
       linkClass       : 'tocbot-link',
       activeLinkClass : 'tocbot-active-link',
       listClass       : 'tocbot-list',

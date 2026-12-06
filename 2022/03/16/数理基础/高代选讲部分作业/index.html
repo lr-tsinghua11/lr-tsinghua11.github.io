@@ -88,7 +88,7 @@
 
 
   
-  <link  rel="stylesheet" href="/css/site.c86c8be2d2d1.css" />
+  <link  rel="stylesheet" href="/css/site.81e45fc64414.css" />
   
 
 
@@ -412,7 +412,7 @@ combinations</p>
 <p>of <span class="math inline">\(\mbox{Ker}(A-\lambda I)^{k}\)</span>
 and <span class="math inline">\(\mbox{Ran}(A-\lambda I)^{k}\)</span> .
 According to the conclusion from <span class="math inline">\(\small
-(1)\)</span> and $(2) $</p>
+(1)\)</span> and <span class="math inline">\(\small (2)\)</span></p>
 <p><span class="math inline">\(A(A-\lambda I)=(A-\lambda I)A,A(A-\lambda
 I)^2=(A-\lambda I)^2A,\cdots ,A(A-\lambda I)^k=(A-\lambda
 I)^kA\)</span></p>
@@ -1449,7 +1449,8 @@ class="math inline">\(M&#39;=M\)</span>, so the equation is proved.</p>
 class="math inline">\(\boldsymbol{v}_{i},\boldsymbol{v}_{j}\)</span> at
 most twice can make <span
 class="math inline">\(\boldsymbol{v}_1,\boldsymbol{v}_2,\boldsymbol{v}_3\)</span>
-$$ <span class="math inline">\(\boldsymbol{v}_{\sigma(1)},
+<span class="math inline">\(\Longrightarrow\)</span> <span
+class="math inline">\(\boldsymbol{v}_{\sigma(1)},
 \boldsymbol{v}_{\sigma(2)}, \boldsymbol{v}_{\sigma(3)}\)</span></p>
 <p>If swap <span
 class="math inline">\(\boldsymbol{v}_{1},\boldsymbol{v}_{2}\)</span>,
@@ -1806,7 +1807,7 @@ class="math inline">\(r\leq 3\)</span></p>
 <script  src="/lib/jquery/jquery.min.js" ></script>
 <script  src="/lib/bootstrap/js/bootstrap.min.js" ></script>
 <script  src="/js/events.js?v=73597b08f5bb" ></script>
-<script  src="/js/plugins.js?v=c0ee3416a87f" ></script>
+<script  src="/js/plugins.js?v=ae9abbc15b91" ></script>
 
 
 
@@ -1877,6 +1878,25 @@ class="math inline">\(r\leq 3\)</span></p>
       tocSelector     : '#toc-body',
       contentSelector : '.markdown-body',
       headingSelector : CONFIG.toc.headingSelector || 'h1,h2,h3,h4,h5,h6',
+      includeHtml     : true,
+      headingObjectCallback: function(heading, element) {
+        // Preserve rendered math instead of repeating its MathML and TeX text.
+        var label = element.cloneNode(true);
+        label.querySelectorAll('.anchorjs-link').forEach(function(anchor) { anchor.remove(); });
+        // A contents entry already supplies its own link to the section.
+        label.querySelectorAll('a').forEach(function(anchor) {
+          while (anchor.firstChild) anchor.parentNode.insertBefore(anchor.firstChild, anchor);
+          anchor.remove();
+        });
+        label.querySelectorAll('[id]').forEach(function(node) { node.removeAttribute('id'); });
+        label.querySelectorAll('.math-scrollable').forEach(function(node) {
+          node.classList.remove('math-scrollable');
+          ['tabindex', 'role', 'aria-label'].forEach(function(name) { node.removeAttribute(name); });
+        });
+        Fluid.plugins.readableTocMath(label);
+        heading.childNodes = label.childNodes;
+        return heading;
+      },
       linkClass       : 'tocbot-link',
       activeLinkClass : 'tocbot-active-link',
       listClass       : 'tocbot-list',
@@ -2015,10 +2035,50 @@ class="math inline">\(r\leq 3\)</span></p>
                 { left: '\\(', right: '\\)', display: false }
               ],
               ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'option'],
-              macros: { '\\mbox': '\\text' },
+              macros: { '\\mbox': '\\text', '\\tr': '\\operatorname{tr}' },
               throwOnError: false,
               strict: false
             });
+            document.querySelectorAll('.reading-toc-mobile, #toc').forEach(Fluid.plugins.readableTocMath);
+            var formulas = document.querySelectorAll('.markdown-body .katex-display, .markdown-body .math.inline .katex, .reading-toc-text .katex');
+            var queued = false;
+            function markScrollableMath() {
+              queued = false;
+              formulas.forEach(function(formula) {
+                var scrollable = formula.scrollWidth > formula.clientWidth + 2;
+                formula.classList.toggle('math-scrollable', scrollable);
+                if (scrollable) {
+                  formula.setAttribute('tabindex', '0');
+                  formula.setAttribute('role', 'group');
+                  formula.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Formula; scroll horizontally to read more' : '公式，可左右滚动查看');
+                } else {
+                  formula.removeAttribute('tabindex');
+                  formula.removeAttribute('role');
+                  formula.removeAttribute('aria-label');
+                }
+              });
+            }
+            function scheduleMathLayout() {
+              if (queued) return;
+              queued = true;
+              requestAnimationFrame(markScrollableMath);
+            }
+            scheduleMathLayout();
+            if (document.fonts) document.fonts.ready.then(scheduleMathLayout);
+            var outline = document.querySelector('.reading-toc-mobile');
+            if (outline) outline.addEventListener('toggle', scheduleMathLayout);
+            var body = document.querySelector('.markdown-body');
+            if (body && window.ResizeObserver) {
+              var lastWidth = -1;
+              new ResizeObserver(function(entries) {
+                var width = entries[0].contentRect.width;
+                if (width === lastWidth) return;
+                lastWidth = width;
+                scheduleMathLayout();
+              }).observe(body);
+            } else {
+              window.addEventListener('resize', scheduleMathLayout, {passive:true});
+            }
           }
           if (document.readyState === 'loading') {
             document.addEventListener('DOMContentLoaded', typeset);
