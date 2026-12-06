@@ -13,7 +13,7 @@
 I am Rui Lu (鲁睿), a second-year Ph.D. student in the Knowledge Engineering Group (KEG), Department of Computer Science and Technology, Tsinghua University, advised by Prof. Yuxiao Dong. I have worked on LLM training at Z.ai since 2023. As a core contributor to GLM-4.5 / GLM-5, I work on LLM post-training to improve the models' deep-search capabilities. I study multi-turn agentic reinforcement learning and multi-agent collaboration. I am currently studying terminal agents and am also interested in applying LLMs to scientific research (AI for Science). Feel free to get in touch on WeChat (ID: learning_rate)!
 
 ## Education
-- Tsinghua University: Ph.D. student (direct-entry track); Department of Computer Science and Technology · KEG Lab; 2025 — present.
+- Tsinghua University: Ph.D. student (direct-entry track); Department of Computer Science and Technology · KEG Lab; 2025.09 — present.
 - Tsinghua University: Dual bachelor's degrees (B.Sc. & B.Eng.); Weiyang College & School of Software · Mathematics and Physics + Software Engineering; 2021.09 — 2025.06.
 
 ## Publications and open-source work
