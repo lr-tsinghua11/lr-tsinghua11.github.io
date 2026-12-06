@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="370" viewBox="0 0 760 370" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">DeepDive 的 BrowseComp 结果</title><desc id="desc">准确率从监督微调后的 9.5% 提高到强化学习后的 15.3%，增加 5.8 个百分点。完整评测，两次评测平均。</desc>
+<style>
+:root{--bg:#f4f7fc;--card:#ffffff;--ink:#253954;--muted:#536982;--line:#d4e0ee;--arrow:#849cb9;--blue:#4775bd;--soft:#e5eefc;--gray:#9aabc0;--green:#367a66}
+@media(prefers-color-scheme:dark){:root{--bg:#172332;--card:#202f42;--ink:#e9f0fa;--muted:#b6c6dc;--line:#43576e;--arrow:#91aac7;--blue:#86aff1;--soft:#293e5a;--gray:#718aa9;--green:#8ac8b4}}
+text{font-family:Arial, "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;fill:var(--ink)}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="var(--arrow)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="1" y="1" width="758" height="368" rx="18" fill="var(--bg)" stroke="var(--line)"/>
+<text x="36" y="43" font-size="26" font-weight="600" text-anchor="start" style="fill:var(--ink)">BrowseComp 准确率</text>
+<text x="36" y="77" font-size="20" font-weight="400" text-anchor="start" style="fill:var(--muted)">完整评测 · 两次评测平均</text>
+<path d="M 222.0 106 L 222.0 264" fill="none" stroke="var(--line)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="222.0" y="294" font-size="19" font-weight="400" text-anchor="middle" style="fill:var(--muted)">0</text>
+<path d="M 340.0 106 L 340.0 264" fill="none" stroke="var(--line)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="340.0" y="294" font-size="19" font-weight="400" text-anchor="middle" style="fill:var(--muted)">5</text>
+<path d="M 458.0 106 L 458.0 264" fill="none" stroke="var(--line)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="458.0" y="294" font-size="19" font-weight="400" text-anchor="middle" style="fill:var(--muted)">10</text>
+<path d="M 576.0 106 L 576.0 264" fill="none" stroke="var(--line)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="576.0" y="294" font-size="19" font-weight="400" text-anchor="middle" style="fill:var(--muted)">15</text>
+<path d="M 694.0 106 L 694.0 264" fill="none" stroke="var(--line)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="694.0" y="294" font-size="19" font-weight="400" text-anchor="middle" style="fill:var(--muted)">20</text>
+<text x="36" y="133" font-size="20" font-weight="400" text-anchor="start" style="fill:var(--ink)">仅监督微调</text>
+<rect x="222" y="112" width="224.2" height="28" rx="7" fill="var(--gray)" stroke="var(--gray)"/>
+<text x="456.20000000000005" y="135" font-size="23" font-weight="600" text-anchor="start" style="fill:var(--ink)">9.5%</text>
+<text x="36" y="221" font-size="20" font-weight="400" text-anchor="start" style="fill:var(--ink)">加入多轮强化学习</text>
+<rect x="222" y="200" width="361.1" height="28" rx="7" fill="var(--blue)" stroke="var(--blue)"/>
+<text x="593.08" y="223" font-size="23" font-weight="600" text-anchor="start" style="fill:var(--ink)">15.3%</text>
+<text x="695" y="322" font-size="19" font-weight="400" text-anchor="end" style="fill:var(--muted)">准确率 (%)</text>
+<text x="36" y="342" font-size="25" font-weight="600" text-anchor="start" style="fill:var(--blue)">+5.8 个百分点</text>
+</svg>

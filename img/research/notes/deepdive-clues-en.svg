@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" viewBox="0 0 760 440" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Follow clues back to facts</title><desc id="desc">An illustration: the question builder knows the work, author, and birth year. The solver starts from an indirect clue and checks the connections.</desc>
+<style>
+:root{--bg:#f4f7fc;--card:#ffffff;--ink:#253954;--muted:#536982;--line:#d4e0ee;--arrow:#849cb9;--blue:#4775bd;--soft:#e5eefc;--gray:#9aabc0;--green:#367a66}
+@media(prefers-color-scheme:dark){:root{--bg:#172332;--card:#202f42;--ink:#e9f0fa;--muted:#b6c6dc;--line:#43576e;--arrow:#91aac7;--blue:#86aff1;--soft:#293e5a;--gray:#718aa9;--green:#8ac8b4}}
+text{font-family:Arial, "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;fill:var(--ink)}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="var(--arrow)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="1" y="1" width="758" height="438" rx="18" fill="var(--bg)" stroke="var(--line)"/>
+<text x="36" y="43" font-size="26" font-weight="600" text-anchor="start" style="fill:var(--ink)">Follow clues back to facts</text>
+<text x="36" y="77" font-size="20" font-weight="400" text-anchor="start" style="fill:var(--muted)">The question builder has these connected facts</text>
+<rect x="36" y="111" width="208" height="108" rx="12" fill="var(--card)" stroke="var(--line)"/>
+<text x="56" y="147" font-size="25" font-weight="600" text-anchor="start" style="fill:var(--ink)">The work</text>
+<text x="56" y="181" font-size="20" font-weight="400" text-anchor="start" style="fill:var(--muted)">Who wrote it?</text>
+<path d="M 249 165 L 269 165" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="276" y="111" width="208" height="108" rx="12" fill="var(--card)" stroke="var(--line)"/>
+<text x="296" y="147" font-size="25" font-weight="600" text-anchor="start" style="fill:var(--ink)">The author</text>
+<text x="296" y="181" font-size="20" font-weight="400" text-anchor="start" style="fill:var(--muted)">Year of birth</text>
+<path d="M 489 165 L 509 165" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="516" y="111" width="208" height="108" rx="12" fill="var(--card)" stroke="var(--line)"/>
+<text x="536" y="147" font-size="25" font-weight="600" text-anchor="start" style="fill:var(--ink)">Birth year</text>
+<text x="536" y="181" font-size="20" font-weight="400" text-anchor="start" style="fill:var(--muted)">The known answer</text>
+<rect x="36" y="264" width="688" height="100" rx="12" fill="var(--soft)" stroke="var(--line)"/>
+<text x="56" y="299" font-size="22" font-weight="600" text-anchor="start" style="fill:var(--blue)">What the question gives you</text>
+<text x="56" y="338" font-size="20" font-weight="400" text-anchor="start" style="fill:var(--ink)">An indirect clue → identify the work → find the author → check the year</text>
+<text x="36" y="407" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--muted)">Start with known facts. Make the solver recover the connections.</text>
+</svg>

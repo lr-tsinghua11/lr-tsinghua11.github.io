@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="480" viewBox="0 0 760 480" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">从示范到多轮强化学习</title><desc id="desc">先学工具用法，再尝试多条搜索路径，核验答案与格式，按查询重合扣分后更新模型。</desc>
+<style>
+:root{--bg:#f4f7fc;--card:#ffffff;--ink:#253954;--muted:#536982;--line:#d4e0ee;--arrow:#849cb9;--blue:#4775bd;--soft:#e5eefc;--gray:#9aabc0;--green:#367a66}
+@media(prefers-color-scheme:dark){:root{--bg:#172332;--card:#202f42;--ink:#e9f0fa;--muted:#b6c6dc;--line:#43576e;--arrow:#91aac7;--blue:#86aff1;--soft:#293e5a;--gray:#718aa9;--green:#8ac8b4}}
+text{font-family:Arial, "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;fill:var(--ink)}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="var(--arrow)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="1" y="1" width="758" height="478" rx="18" fill="var(--bg)" stroke="var(--line)"/>
+<text x="36" y="43" font-size="26" font-weight="600" text-anchor="start" style="fill:var(--ink)">先学工具，再学习如何搜索</text>
+<rect x="36" y="90" width="688" height="78" rx="12" fill="var(--soft)" stroke="var(--line)"/>
+<text x="56" y="122" font-size="22" font-weight="600" text-anchor="start" style="fill:var(--blue)">第一步 · 学习示范</text>
+<text x="56" y="151" font-size="20" font-weight="400" text-anchor="start" style="fill:var(--ink)">搜索、点开结果、打开网址</text>
+<rect x="36" y="249" width="146" height="82" rx="12" fill="var(--card)" stroke="var(--line)"/>
+<text x="109" y="282" font-size="22" font-weight="600" text-anchor="middle" style="fill:var(--ink)">同一道题</text>
+<text x="109" y="312" font-size="20" font-weight="400" text-anchor="middle" style="fill:var(--muted)">多次尝试</text>
+<path d="M 187 290 L 210 290 L 210 234 L 230 234" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="239" y="211" width="242" height="46" rx="9" fill="var(--card)" stroke="var(--line)"/>
+<text x="360" y="240" font-size="20" font-weight="400" text-anchor="middle" style="fill:var(--ink)">搜索 → 阅读 → 回答</text>
+<path d="M 485 234 L 502 234 L 502 290 L 520 290" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M 187 290 L 210 290 L 210 302 L 230 302" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="239" y="279" width="242" height="46" rx="9" fill="var(--card)" stroke="var(--line)"/>
+<text x="360" y="308" font-size="20" font-weight="400" text-anchor="middle" style="fill:var(--ink)">搜索 → 阅读 → 回答</text>
+<path d="M 485 302 L 502 302 L 502 290 L 520 290" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M 187 290 L 210 290 L 210 370 L 230 370" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="239" y="347" width="242" height="46" rx="9" fill="var(--card)" stroke="var(--line)"/>
+<text x="360" y="376" font-size="20" font-weight="400" text-anchor="middle" style="fill:var(--ink)">搜索 → 阅读 → 回答</text>
+<path d="M 485 370 L 502 370 L 502 290 L 520 290" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="530" y="211" width="194" height="182" rx="12" fill="var(--soft)" stroke="var(--line)"/>
+<text x="548" y="247" font-size="22" font-weight="600" text-anchor="start" style="fill:var(--blue)">比较得分</text>
+<text x="548" y="282" font-size="20" font-weight="400" text-anchor="start" style="fill:var(--ink)">核验答案</text>
+<text x="548" y="314" font-size="20" font-weight="400" text-anchor="start" style="fill:var(--ink)">检查格式</text>
+<text x="548" y="346" font-size="20" font-weight="400" text-anchor="start" style="fill:var(--ink)">按查询重合扣分</text>
+<rect x="36" y="421" width="688" height="35" rx="8" fill="var(--card)" stroke="var(--line)"/>
+<text x="380" y="445" font-size="21" font-weight="400" text-anchor="middle" style="fill:var(--ink)">按同题相对得分更新模型 → 下一批训练</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="530" viewBox="0 0 760 530" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">TreeRL 与 ChainRL 的平均准确率</title><desc id="desc">六项评测平均准确率：GLM4-9B 27.2 到 29.3，Qwen2.5-14B 41.6 到 44.5，R1-Distill-7B 64.5 到 65.8。</desc>
+<style>
+:root{--bg:#f4f7fc;--card:#ffffff;--ink:#253954;--muted:#536982;--line:#d4e0ee;--arrow:#849cb9;--blue:#4775bd;--soft:#e5eefc;--gray:#9aabc0;--green:#367a66}
+@media(prefers-color-scheme:dark){:root{--bg:#172332;--card:#202f42;--ink:#e9f0fa;--muted:#b6c6dc;--line:#43576e;--arrow:#91aac7;--blue:#86aff1;--soft:#293e5a;--gray:#718aa9;--green:#8ac8b4}}
+text{font-family:Arial, "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;fill:var(--ink)}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="var(--arrow)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="1" y="1" width="758" height="528" rx="18" fill="var(--bg)" stroke="var(--line)"/>
+<text x="36" y="43" font-size="26" font-weight="600" text-anchor="start" style="fill:var(--ink)">六项评测的平均准确率 (%)</text>
+<rect x="36" y="67" width="18" height="18" rx="4" fill="var(--gray)" stroke="var(--gray)"/>
+<text x="63" y="83" font-size="20" font-weight="400" text-anchor="start" style="fill:var(--ink)">ChainRL</text>
+<rect x="220" y="67" width="18" height="18" rx="4" fill="var(--blue)" stroke="var(--blue)"/>
+<text x="247" y="83" font-size="20" font-weight="400" text-anchor="start" style="fill:var(--ink)">TreeRL</text>
+<path d="M 251.0 123 L 251.0 466" fill="none" stroke="var(--line)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="251.0" y="495" font-size="19" font-weight="400" text-anchor="middle" style="fill:var(--muted)">0</text>
+<path d="M 360.2 123 L 360.2 466" fill="none" stroke="var(--line)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="360.2" y="495" font-size="19" font-weight="400" text-anchor="middle" style="fill:var(--muted)">20</text>
+<path d="M 469.5 123 L 469.5 466" fill="none" stroke="var(--line)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="469.5" y="495" font-size="19" font-weight="400" text-anchor="middle" style="fill:var(--muted)">40</text>
+<path d="M 578.8 123 L 578.8 466" fill="none" stroke="var(--line)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="578.8" y="495" font-size="19" font-weight="400" text-anchor="middle" style="fill:var(--muted)">60</text>
+<path d="M 688.0 123 L 688.0 466" fill="none" stroke="var(--line)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="688.0" y="495" font-size="19" font-weight="400" text-anchor="middle" style="fill:var(--muted)">80</text>
+<text x="36" y="170" font-size="22" font-weight="600" text-anchor="start" style="fill:var(--ink)">GLM4-9B</text>
+<rect x="251" y="145" width="148.6" height="25" rx="6" fill="var(--gray)" stroke="var(--gray)"/>
+<text x="408.58000000000004" y="167" font-size="22" font-weight="600" text-anchor="start" style="fill:var(--ink)">27.2</text>
+<rect x="251" y="184" width="160.1" height="25" rx="6" fill="var(--blue)" stroke="var(--blue)"/>
+<text x="420.05125" y="206" font-size="22" font-weight="600" text-anchor="start" style="fill:var(--ink)">29.3</text>
+<text x="36" y="282" font-size="22" font-weight="600" text-anchor="start" style="fill:var(--ink)">Qwen2.5-14B</text>
+<rect x="251" y="257" width="227.2" height="25" rx="6" fill="var(--gray)" stroke="var(--gray)"/>
+<text x="487.24" y="279" font-size="22" font-weight="600" text-anchor="start" style="fill:var(--ink)">41.6</text>
+<rect x="251" y="296" width="243.1" height="25" rx="6" fill="var(--blue)" stroke="var(--blue)"/>
+<text x="503.08125" y="318" font-size="22" font-weight="600" text-anchor="start" style="fill:var(--ink)">44.5</text>
+<text x="36" y="394" font-size="22" font-weight="600" text-anchor="start" style="fill:var(--ink)">R1-Distill-7B</text>
+<rect x="251" y="369" width="352.3" height="25" rx="6" fill="var(--gray)" stroke="var(--gray)"/>
+<text x="612.33125" y="391" font-size="22" font-weight="600" text-anchor="start" style="fill:var(--ink)">64.5</text>
+<rect x="251" y="408" width="359.4" height="25" rx="6" fill="var(--blue)" stroke="var(--blue)"/>
+<text x="619.4325" y="430" font-size="22" font-weight="600" text-anchor="start" style="fill:var(--ink)">65.8</text>
+</svg>

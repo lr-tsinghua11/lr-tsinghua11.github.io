@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Keep the prefix and try alternatives</title><desc id="desc">Keep the reasoning before a selected position, generate three continuations, and check each final answer. This is an illustration.</desc>
+<style>
+:root{--bg:#f4f7fc;--card:#ffffff;--ink:#253954;--muted:#536982;--line:#d4e0ee;--arrow:#849cb9;--blue:#4775bd;--soft:#e5eefc;--gray:#9aabc0;--green:#367a66}
+@media(prefers-color-scheme:dark){:root{--bg:#172332;--card:#202f42;--ink:#e9f0fa;--muted:#b6c6dc;--line:#43576e;--arrow:#91aac7;--blue:#86aff1;--soft:#293e5a;--gray:#718aa9;--green:#8ac8b4}}
+text{font-family:Arial, "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;fill:var(--ink)}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="var(--arrow)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="1" y="1" width="758" height="418" rx="18" fill="var(--bg)" stroke="var(--line)"/>
+<text x="36" y="43" font-size="26" font-weight="600" text-anchor="start" style="fill:var(--ink)">Try a different continuation</text>
+<rect x="36" y="166" width="190" height="100" rx="12" fill="var(--card)" stroke="var(--line)"/>
+<text x="131" y="204" font-size="22" font-weight="600" text-anchor="middle" style="fill:var(--ink)">Shared reasoning</text>
+<text x="131" y="240" font-size="20" font-weight="400" text-anchor="middle" style="fill:var(--muted)">Keep the prefix</text>
+<path d="M 232 216 L 270 216" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="282" cy="216" r="8" fill="var(--blue)"/>
+<text x="282" y="103" font-size="21" font-weight="400" text-anchor="middle" style="fill:var(--blue)">Selected position</text>
+<path d="M 290 216 L 312 216 L 312 156 L 334 156" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="344" y="128" width="218" height="56" rx="12" fill="var(--card)" stroke="var(--line)"/>
+<text x="453" y="163" font-size="23" font-weight="500" text-anchor="middle" style="fill:var(--ink)">Continuation A</text>
+<path d="M 567 156 L 594 156" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="605" y="128" width="119" height="56" rx="12" fill="var(--soft)" stroke="var(--line)"/>
+<text x="664" y="163" font-size="21" font-weight="600" text-anchor="middle" style="fill:var(--blue)">Check</text>
+<path d="M 290 216 L 312 216 L 312 240 L 334 240" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="344" y="212" width="218" height="56" rx="12" fill="var(--card)" stroke="var(--line)"/>
+<text x="453" y="247" font-size="23" font-weight="500" text-anchor="middle" style="fill:var(--ink)">Continuation B</text>
+<path d="M 567 240 L 594 240" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="605" y="212" width="119" height="56" rx="12" fill="var(--soft)" stroke="var(--line)"/>
+<text x="664" y="247" font-size="21" font-weight="600" text-anchor="middle" style="fill:var(--blue)">Check</text>
+<path d="M 290 216 L 312 216 L 312 324 L 334 324" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="344" y="296" width="218" height="56" rx="12" fill="var(--card)" stroke="var(--line)"/>
+<text x="453" y="331" font-size="23" font-weight="500" text-anchor="middle" style="fill:var(--ink)">Continuation C</text>
+<path d="M 567 324 L 594 324" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="605" y="296" width="119" height="56" rx="12" fill="var(--soft)" stroke="var(--line)"/>
+<text x="664" y="331" font-size="21" font-weight="600" text-anchor="middle" style="fill:var(--blue)">Check</text>
+<text x="36" y="389" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--muted)">Continue from before the selected token. Check each final answer.</text>
+</svg>

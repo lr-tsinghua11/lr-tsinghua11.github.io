@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="450" viewBox="0 0 760 450" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Mix interactions and general conversations</title><desc id="desc">AgentInstruct and ShareGPT are used for supervised tuning of Llama 2 Chat, producing AgentLM at 7B, 13B, and 70B. Box areas do not represent data ratios.</desc>
+<style>
+:root{--bg:#f4f7fc;--card:#ffffff;--ink:#253954;--muted:#536982;--line:#d4e0ee;--arrow:#849cb9;--blue:#4775bd;--soft:#e5eefc;--gray:#9aabc0;--green:#367a66}
+@media(prefers-color-scheme:dark){:root{--bg:#172332;--card:#202f42;--ink:#e9f0fa;--muted:#b6c6dc;--line:#43576e;--arrow:#91aac7;--blue:#86aff1;--soft:#293e5a;--gray:#718aa9;--green:#8ac8b4}}
+text{font-family:Arial, "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;fill:var(--ink)}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="var(--arrow)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="1" y="1" width="758" height="448" rx="18" fill="var(--bg)" stroke="var(--line)"/>
+<text x="36" y="43" font-size="26" font-weight="600" text-anchor="start" style="fill:var(--ink)">Train on both kinds of examples</text>
+<rect x="36" y="111" width="282" height="108" rx="12" fill="var(--card)" stroke="var(--line)"/>
+<text x="56" y="146" font-size="25" font-weight="600" text-anchor="start" style="fill:var(--ink)">AgentInstruct</text>
+<text x="56" y="184" font-size="20" font-weight="400" text-anchor="start" style="fill:var(--muted)">1,866 filtered records</text>
+<rect x="36" y="253" width="282" height="108" rx="12" fill="var(--card)" stroke="var(--line)"/>
+<text x="56" y="288" font-size="25" font-weight="600" text-anchor="start" style="fill:var(--ink)">ShareGPT</text>
+<text x="56" y="326" font-size="20" font-weight="400" text-anchor="start" style="fill:var(--muted)">General conversations</text>
+<path d="M 324 165 L 362 165 L 362 234 L 396 234" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M 324 307 L 362 307 L 362 234 L 396 234" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="408" y="135" width="316" height="196" rx="12" fill="var(--soft)" stroke="var(--line)"/>
+<text x="566" y="172" font-size="24" font-weight="600" text-anchor="middle" style="fill:var(--blue)">Supervised tuning</text>
+<text x="566" y="207" font-size="24" font-weight="400" text-anchor="middle" style="fill:var(--ink)">Llama 2 Chat</text>
+<path d="M 566 218 L 566 243" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="566" y="278" font-size="29" font-weight="600" text-anchor="middle" style="fill:var(--ink)">AgentLM</text>
+<text x="566" y="309" font-size="21" font-weight="400" text-anchor="middle" style="fill:var(--muted)">7B · 13B · 70B</text>
+<text x="36" y="410" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--muted)">Rewards filter the records. Tuning learns from the retained outputs.</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" viewBox="0 0 760 440" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">从线索找回事实</title><desc id="desc">简化示意：出题时知道作品、作者与出生年份；答题时从间接线索开始逐步查证。</desc>
+<style>
+:root{--bg:#f4f7fc;--card:#ffffff;--ink:#253954;--muted:#536982;--line:#d4e0ee;--arrow:#849cb9;--blue:#4775bd;--soft:#e5eefc;--gray:#9aabc0;--green:#367a66}
+@media(prefers-color-scheme:dark){:root{--bg:#172332;--card:#202f42;--ink:#e9f0fa;--muted:#b6c6dc;--line:#43576e;--arrow:#91aac7;--blue:#86aff1;--soft:#293e5a;--gray:#718aa9;--green:#8ac8b4}}
+text{font-family:Arial, "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;fill:var(--ink)}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="var(--arrow)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="1" y="1" width="758" height="438" rx="18" fill="var(--bg)" stroke="var(--line)"/>
+<text x="36" y="43" font-size="26" font-weight="600" text-anchor="start" style="fill:var(--ink)">从线索找回事实</text>
+<text x="36" y="77" font-size="20" font-weight="400" text-anchor="start" style="fill:var(--muted)">出题时，已有这些相连的事实</text>
+<rect x="36" y="111" width="208" height="108" rx="12" fill="var(--card)" stroke="var(--line)"/>
+<text x="56" y="147" font-size="25" font-weight="600" text-anchor="start" style="fill:var(--ink)">获奖作品</text>
+<text x="56" y="181" font-size="20" font-weight="400" text-anchor="start" style="fill:var(--muted)">由谁创作？</text>
+<path d="M 249 165 L 269 165" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="276" y="111" width="208" height="108" rx="12" fill="var(--card)" stroke="var(--line)"/>
+<text x="296" y="147" font-size="25" font-weight="600" text-anchor="start" style="fill:var(--ink)">作品作者</text>
+<text x="296" y="181" font-size="20" font-weight="400" text-anchor="start" style="fill:var(--muted)">何时出生？</text>
+<path d="M 489 165 L 509 165" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="516" y="111" width="208" height="108" rx="12" fill="var(--card)" stroke="var(--line)"/>
+<text x="536" y="147" font-size="25" font-weight="600" text-anchor="start" style="fill:var(--ink)">出生年份</text>
+<text x="536" y="181" font-size="20" font-weight="400" text-anchor="start" style="fill:var(--muted)">保留为标准答案</text>
+<rect x="36" y="264" width="688" height="100" rx="12" fill="var(--soft)" stroke="var(--line)"/>
+<text x="56" y="299" font-size="22" font-weight="600" text-anchor="start" style="fill:var(--blue)">问题里给出的线索</text>
+<text x="56" y="338" font-size="20" font-weight="400" text-anchor="start" style="fill:var(--ink)">奖项和作品的间接描述 → 查作品 → 找作者 → 核对年份</text>
+<text x="36" y="407" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--muted)">先知道答案，再设计需要查证的线索。</text>
+</svg>

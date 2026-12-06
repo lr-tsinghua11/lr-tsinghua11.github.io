@@ -29,14 +29,14 @@ I am Rui Lu (鲁睿), a second-year Ph.D. student in the Knowledge Engineering G
 - [DeepDive: Advancing Deep Search Agents with Knowledge Graphs and Multi-Turn RL](https://arxiv.org/abs/2509.10446): First Author · 2025-09.
   DeepDive builds challenging questions from knowledge graphs and trains models to search for answers through multi-turn reinforcement learning, with a penalty for unnecessary searches.
   [Code](https://github.com/THUDM/DeepDive) ·   [Dataset](https://huggingface.co/datasets/zai-org/DeepDive)
-  [Research note in English](https://learningrate1.com/en/notes/deepdive/): Rui Lu explains how DeepDive builds knowledge-graph questions, trains search agents with multi-turn RL, and evaluates them on BrowseComp.
+  [Research note in English](https://learningrate1.com/en/notes/deepdive/): Rui Lu explains why search agents need harder questions, how DeepDive trains multi-turn search, and what its query penalty measures.
 - [GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models](https://arxiv.org/abs/2508.06471): Core Contributor · Technical Report · 2025-08.
   I am responsible for GLM-4.5's deep-search capabilities, from preparing training data and running supervised fine-tuning and reinforcement learning to improving inference methods and evaluating search performance.
   [Code](https://github.com/zai-org/GLM-4.5) ·   [Models](https://huggingface.co/models?author=zai-org&search=GLM-4.5)
 - [TreeRL: LLM Reinforcement Learning with On-Policy Tree Search](https://arxiv.org/abs/2506.11902): Co-first Author · ACL 2025 · Main · 2025-06.
   TreeRL combines tree search with reinforcement learning. It explores different reasoning paths at steps where the model is uncertain and uses feedback from intermediate steps for training, improving sampling efficiency.
   [Code](https://github.com/THUDM/TreeRL)
-  [Research note in English](https://learningrate1.com/en/notes/treerl/): Rui Lu explains TreeRL's entropy-guided branching, process supervision from on-policy search trees, and where to find the sampling and training code.
+  [Research note in English](https://learningrate1.com/en/notes/treerl/): Rui Lu explains TreeRL with diagrams: where to branch, how final answers provide feedback for earlier steps, and what the results and compute costs show.
 - [T1: Advancing Language Model Reasoning through Reinforcement Learning and Inference Scaling](https://arxiv.org/abs/2501.11651): ICML 2025 · 2025-01.
   T1 combines reinforcement learning with additional computation at inference time to improve mathematical, coding, and general reasoning.
   [Code](https://github.com/THUDM/T1) ·   [Dataset](https://huggingface.co/datasets/zai-org/T1)
@@ -46,11 +46,11 @@ I am Rui Lu (鲁睿), a second-year Ph.D. student in the Knowledge Engineering G
 - [AgentTuning: Enabling Generalized Agent Abilities for LLMs](https://arxiv.org/abs/2310.12823): Co-first Author · ACL 2024 · Findings · 2023-10.
   AgentTuning builds AgentInstruct, a dataset of agents' actions while completing tasks, and combines it with general instruction data for fine-tuning. This trains models to use tools and complete tasks.
   [Code](https://github.com/THUDM/AgentTuning) ·   [Dataset](https://huggingface.co/datasets/zai-org/AgentInstruct)
-  [Research note in English](https://learningrate1.com/en/notes/agenttuning/): Rui Lu explains AgentTuning, the 1,866-trajectory AgentInstruct dataset, mixed instruction tuning, and AgentLM evaluation.
+  [Research note in English](https://learningrate1.com/en/notes/agenttuning/): Rui Lu explains AgentTuning through a shopping example: interaction demonstrations, AgentInstruct filtering, mixed instruction tuning, and evaluation of…
 
 ## Notes and tools
-- [DeepDive：让模型学会搜索和查证](https://learningrate1.com/notes/deepdive/): DeepDive 如何从知识图谱构建训练题目，再用多轮强化学习，让模型学会搜索、阅读网页和查证线索。介绍方法、BrowseComp 实验结果，以及开源代码和数据。
-- [DeepDive：让模型学会搜索和查证](https://learningrate1.com/notes/deepdive/): DeepDive 如何从知识图谱构建训练题目，再用多轮强化学习，让模型学会搜索、阅读网页和查证线索。介绍方法、BrowseComp 实验结果，以及开源代码和数据。
+- [DeepDive：让模型沿着线索搜索和查证](https://learningrate1.com/notes/deepdive/): 鲁睿解读 DeepDive：从难以查找的问题出发，解释知识图谱出题、多轮强化学习和重复查询惩罚如何帮助模型搜索与查证，附图解、实验与代码。
+- [DeepDive：让模型沿着线索搜索和查证](https://learningrate1.com/notes/deepdive/): 鲁睿解读 DeepDive：从难以查找的问题出发，解释知识图谱出题、多轮强化学习和重复查询惩罚如何帮助模型搜索与查证，附图解、实验与代码。
 - [基础物理实验报告：电磁感应、弦振动与受迫振动](https://learningrate1.com/2022/05/03/%E6%95%B0%E7%90%86%E5%9F%BA%E7%A1%80/%E5%9F%BA%E7%89%A91%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A/): 基础物理实验报告：用 RL 电路测量自感与互感，分析弦振动的共振频率，以及波尔共振仪的幅频与相频特性。提供完整 PDF、数据处理说明和线性拟合工具。
 - [强化学习笔记：从 MDP、Q-learning 到 PPO](https://learningrate1.com/2024/02/01/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%A7%91%E5%AD%A6/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/): 强化学习笔记：梳理 MDP、Bellman 方程、Sarsa、Q-learning、DQN、策略梯度、Actor-Critic、TRPO、GAE 与 PPO，保留推导和算法更新公式。
 - [Hugging Face 学习笔记：Tokenizer、Dataset 与模型微调](https://learningrate1.com/2023/01/14/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%A7%91%E5%AD%A6/Hugging%20face%20%E7%AC%94%E8%AE%B0/): Hugging Face 学习笔记，整理 Transformer 架构、Tokenizer 分词、Dataset 数据处理、模型微调和 NLP 评测指标，并讨论 BERT、GPT、T5 的区别。

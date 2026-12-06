@@ -15,20 +15,20 @@
   <meta name="theme-color" content="#2f4154">
   <meta name="author" content="鲁睿 Rui Lu">
   <meta name="keywords" content="鲁睿,Rui Lu,KEG,GLM,Deep Search,Agentic RL,多智能体">
-  <meta name="description" content="Rui Lu explains AgentTuning, the 1,866-trajectory AgentInstruct dataset, mixed instruction tuning, and AgentLM evaluation. Includes links to models, data and code.">
+  <meta name="description" content="Rui Lu explains AgentTuning through a shopping example: interaction demonstrations, AgentInstruct filtering, mixed instruction tuning, and evaluation of AgentLM on new tasks.">
   <meta name="robots" content="max-image-preview:large">
   
   
   
     <meta property="og:type" content="article">
-    <meta property="og:title" content="AgentTuning: AgentInstruct Data and AgentLM Models | Rui Lu">
-    <meta property="og:description" content="Rui Lu explains AgentTuning, the 1,866-trajectory AgentInstruct dataset, mixed instruction tuning, and AgentLM evaluation. Includes links to models, data and code.">
+    <meta property="og:title" content="AgentTuning: Learning to Act on Feedback | Rui Lu">
+    <meta property="og:description" content="Rui Lu explains AgentTuning through a shopping example: interaction demonstrations, AgentInstruct filtering, mixed instruction tuning, and evaluation of AgentLM on new tasks.">
     <meta property="og:url" content="https://learningrate1.com/en/notes/agenttuning/">
     <meta property="og:site_name" content="鲁睿 Rui Lu · Learning_rate">
     <meta property="og:locale" content="en_US">
     
-      <meta property="og:image" content="https://learningrate1.com/img/social/cf22c5962ba9e3a68521.png">
-      <meta property="og:image:alt" content="AgentTuning: AgentInstruct Data and AgentLM Models">
+      <meta property="og:image" content="https://learningrate1.com/img/social/36ac7e12eb15f2b35ebe.png">
+      <meta property="og:image:alt" content="AgentTuning: Learning to Act on Feedback">
       
         <meta property="og:image:width" content="1200">
         <meta property="og:image:height" content="630">
@@ -36,22 +36,22 @@
       <meta property="og:image:type" content="image/png">
     
     <meta property="article:published_time" content="2026-12-06T11:20:46.000Z">
-    <meta property="article:modified_time" content="2026-12-06T11:20:46.000Z">
+    <meta property="article:modified_time" content="2026-12-06T14:14:02.000Z">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:creator" content="@lru43402768">
-    <meta name="twitter:title" content="AgentTuning: AgentInstruct Data and AgentLM Models | Rui Lu">
-    <meta name="twitter:description" content="Rui Lu explains AgentTuning, the 1,866-trajectory AgentInstruct dataset, mixed instruction tuning, and AgentLM evaluation. Includes links to models, data and code.">
+    <meta name="twitter:title" content="AgentTuning: Learning to Act on Feedback | Rui Lu">
+    <meta name="twitter:description" content="Rui Lu explains AgentTuning through a shopping example: interaction demonstrations, AgentInstruct filtering, mixed instruction tuning, and evaluation of AgentLM on new tasks.">
     
-      <meta name="twitter:image" content="https://learningrate1.com/img/social/cf22c5962ba9e3a68521.png">
-      <meta name="twitter:image:alt" content="AgentTuning: AgentInstruct Data and AgentLM Models">
+      <meta name="twitter:image" content="https://learningrate1.com/img/social/36ac7e12eb15f2b35ebe.png">
+      <meta name="twitter:image:alt" content="AgentTuning: Learning to Act on Feedback">
     
   
   
   <link rel="canonical" href="https://learningrate1.com/en/notes/agenttuning/">
   <link rel="alternate" type="application/atom+xml" title="鲁睿 Rui Lu · Learning_rate" href="/atom.xml">
   <link rel="alternate" hreflang="zh-CN" href="https://learningrate1.com/notes/agenttuning/"><link rel="alternate" hreflang="en" href="https://learningrate1.com/en/notes/agenttuning/"><link rel="alternate" hreflang="x-default" href="https://learningrate1.com/notes/agenttuning/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://learningrate1.com/#rui-lu","name":"Rui Lu","givenName":"Rui","familyName":"Lu","alternateName":["鲁睿","Rui Lu (鲁睿)","Learning_rate"],"url":"https://learningrate1.com/","image":"https://learningrate1.com/img/profile/avatar.webp","email":"lu-r21@mails.tsinghua.edu.cn","mainEntityOfPage":[{"@id":"https://learningrate1.com/#page"},{"@id":"https://learningrate1.com/en/#page"}],"sameAs":["https://scholar.google.com/citations?user=-MGuqDcAAAAJ","https://github.com/lr-tsinghua11","https://twitter.com/lru43402768","https://www.zhihu.com/people/er-ji-yi-4"],"jobTitle":"Ph.D. student in Computer Science","affiliation":[{"@type":"CollegeOrUniversity","name":"Tsinghua University","url":"https://www.tsinghua.edu.cn/"},{"@type":"Organization","name":"Knowledge Engineering Group (KEG), Tsinghua University","url":"https://keg.cs.tsinghua.edu.cn/"}],"alumniOf":{"@type":"CollegeOrUniversity","name":"Tsinghua University"},"hasCredential":{"@type":"EducationalOccupationalCredential","name":"Bachelor of Science in Mathematics and Physics; Bachelor of Engineering in Software Engineering","credentialCategory":"Bachelor's degree","recognizedBy":{"@type":"CollegeOrUniversity","name":"Tsinghua University"}},"knowsAbout":["LLM post-training","Deep Search","Multi-turn agentic reinforcement learning","Multi-agent collaboration","Terminal agents","AI for Science"],"description":"I am Rui Lu (鲁睿), a second-year Ph.D. student in the Knowledge Engineering Group (KEG), Department of Computer Science and Technology, Tsinghua University, advised by Prof. Yuxiao Dong. I have worked on LLM training at Z.ai since 2023. As a core contributor to GLM-4.5 / GLM-5, I work on LLM post-training to improve the models' deep-search capabilities. I study multi-turn agentic reinforcement learning and multi-agent collaboration. I am currently studying terminal agents and am also interested in applying LLMs to scientific research (AI for Science). Feel free to get in touch on WeChat (ID: learning_rate)!"},{"@type":"WebSite","@id":"https://learningrate1.com/#website","url":"https://learningrate1.com/","name":"鲁睿 Rui Lu · Learning_rate","alternateName":"Learning_rate","inLanguage":["zh-CN","en"],"author":{"@id":"https://learningrate1.com/#rui-lu"}},{"@type":"BreadcrumbList","@id":"https://learningrate1.com/en/notes/agenttuning/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Profile","item":"https://learningrate1.com/en/"},{"@type":"ListItem","position":2,"name":"Notes","item":"https://learningrate1.com/en/notes/"},{"@type":"ListItem","position":3,"name":"Research Notes","item":"https://learningrate1.com/en/notes/#research"}]},{"@type":"BlogPosting","@id":"https://learningrate1.com/en/notes/agenttuning/#article","url":"https://learningrate1.com/en/notes/agenttuning/","mainEntityOfPage":{"@id":"https://learningrate1.com/en/notes/agenttuning/#page"},"headline":"AgentTuning: AgentInstruct Data and AgentLM Models","description":"Rui Lu explains AgentTuning, the 1,866-trajectory AgentInstruct dataset, mixed instruction tuning, and AgentLM evaluation. Includes links to models, data and code.","image":"https://learningrate1.com/img/social/cf22c5962ba9e3a68521.png","inLanguage":"en","author":{"@id":"https://learningrate1.com/#rui-lu"},"articleSection":"研究笔记","citation":{"@type":"ScholarlyArticle","name":"AgentTuning: Enabling Generalized Agent Abilities for LLMs","url":"https://arxiv.org/abs/2310.12823"},"datePublished":"2026-12-06T11:20:46.000Z","dateModified":"2026-12-06T11:20:46.000Z","isPartOf":{"@id":"https://learningrate1.com/#website"}},{"@type":"WebPage","@id":"https://learningrate1.com/en/notes/agenttuning/#page","url":"https://learningrate1.com/en/notes/agenttuning/","name":"AgentTuning: AgentInstruct Data and AgentLM Models | Rui Lu","description":"Rui Lu explains AgentTuning, the 1,866-trajectory AgentInstruct dataset, mixed instruction tuning, and AgentLM evaluation. Includes links to models, data and code.","inLanguage":"en","dateModified":"2026-12-06T11:20:46.000Z","isPartOf":{"@id":"https://learningrate1.com/#website"},"breadcrumb":{"@id":"https://learningrate1.com/en/notes/agenttuning/#breadcrumb"},"mainEntity":{"@id":"https://learningrate1.com/en/notes/agenttuning/#article"}}]}</script>
-  <title>AgentTuning: AgentInstruct Data and AgentLM Models | Rui Lu</title>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://learningrate1.com/#rui-lu","name":"Rui Lu","givenName":"Rui","familyName":"Lu","alternateName":["鲁睿","Rui Lu (鲁睿)","Learning_rate"],"url":"https://learningrate1.com/","image":"https://learningrate1.com/img/profile/avatar.webp","email":"lu-r21@mails.tsinghua.edu.cn","mainEntityOfPage":[{"@id":"https://learningrate1.com/#page"},{"@id":"https://learningrate1.com/en/#page"}],"sameAs":["https://scholar.google.com/citations?user=-MGuqDcAAAAJ","https://github.com/lr-tsinghua11","https://twitter.com/lru43402768","https://www.zhihu.com/people/er-ji-yi-4"],"jobTitle":"Ph.D. student in Computer Science","affiliation":[{"@type":"CollegeOrUniversity","name":"Tsinghua University","url":"https://www.tsinghua.edu.cn/"},{"@type":"Organization","name":"Knowledge Engineering Group (KEG), Tsinghua University","url":"https://keg.cs.tsinghua.edu.cn/"}],"alumniOf":{"@type":"CollegeOrUniversity","name":"Tsinghua University"},"hasCredential":{"@type":"EducationalOccupationalCredential","name":"Bachelor of Science in Mathematics and Physics; Bachelor of Engineering in Software Engineering","credentialCategory":"Bachelor's degree","recognizedBy":{"@type":"CollegeOrUniversity","name":"Tsinghua University"}},"knowsAbout":["LLM post-training","Deep Search","Multi-turn agentic reinforcement learning","Multi-agent collaboration","Terminal agents","AI for Science"],"description":"I am Rui Lu (鲁睿), a second-year Ph.D. student in the Knowledge Engineering Group (KEG), Department of Computer Science and Technology, Tsinghua University, advised by Prof. Yuxiao Dong. I have worked on LLM training at Z.ai since 2023. As a core contributor to GLM-4.5 / GLM-5, I work on LLM post-training to improve the models' deep-search capabilities. I study multi-turn agentic reinforcement learning and multi-agent collaboration. I am currently studying terminal agents and am also interested in applying LLMs to scientific research (AI for Science). Feel free to get in touch on WeChat (ID: learning_rate)!"},{"@type":"WebSite","@id":"https://learningrate1.com/#website","url":"https://learningrate1.com/","name":"鲁睿 Rui Lu · Learning_rate","alternateName":"Learning_rate","inLanguage":["zh-CN","en"],"author":{"@id":"https://learningrate1.com/#rui-lu"}},{"@type":"BreadcrumbList","@id":"https://learningrate1.com/en/notes/agenttuning/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Profile","item":"https://learningrate1.com/en/"},{"@type":"ListItem","position":2,"name":"Notes","item":"https://learningrate1.com/en/notes/"},{"@type":"ListItem","position":3,"name":"Research Notes","item":"https://learningrate1.com/en/notes/#research"}]},{"@type":"BlogPosting","@id":"https://learningrate1.com/en/notes/agenttuning/#article","url":"https://learningrate1.com/en/notes/agenttuning/","mainEntityOfPage":{"@id":"https://learningrate1.com/en/notes/agenttuning/#page"},"headline":"AgentTuning: Learning to Act on Feedback","description":"Rui Lu explains AgentTuning through a shopping example: interaction demonstrations, AgentInstruct filtering, mixed instruction tuning, and evaluation of AgentLM on new tasks.","image":"https://learningrate1.com/img/social/36ac7e12eb15f2b35ebe.png","inLanguage":"en","author":{"@id":"https://learningrate1.com/#rui-lu"},"articleSection":"研究笔记","citation":{"@type":"ScholarlyArticle","name":"AgentTuning: Enabling Generalized Agent Abilities for LLMs","url":"https://arxiv.org/abs/2310.12823"},"datePublished":"2026-12-06T11:20:46.000Z","dateModified":"2026-12-06T14:14:02.000Z","isPartOf":{"@id":"https://learningrate1.com/#website"}},{"@type":"WebPage","@id":"https://learningrate1.com/en/notes/agenttuning/#page","url":"https://learningrate1.com/en/notes/agenttuning/","name":"AgentTuning: Learning to Act on Feedback | Rui Lu","description":"Rui Lu explains AgentTuning through a shopping example: interaction demonstrations, AgentInstruct filtering, mixed instruction tuning, and evaluation of AgentLM on new tasks.","inLanguage":"en","dateModified":"2026-12-06T14:14:02.000Z","isPartOf":{"@id":"https://learningrate1.com/#website"},"breadcrumb":{"@id":"https://learningrate1.com/en/notes/agenttuning/#breadcrumb"},"mainEntity":{"@id":"https://learningrate1.com/en/notes/agenttuning/#article"}}]}</script>
+  <title>AgentTuning: Learning to Act on Feedback | Rui Lu</title>
 
   
   <link  rel="stylesheet" href="/lib/bootstrap/css/bootstrap.min.css" />
@@ -61,8 +61,6 @@
   <link  rel="stylesheet" href="/lib/github-markdown-css/github-markdown.min.css" />
 
   <link  rel="stylesheet" href="/lib/hint/hint.min.css" />
-
-  <link  rel="stylesheet" href="/lib/fancybox/jquery.fancybox.min.css" />
 
 
 
@@ -86,11 +84,12 @@
 
 
   
-  <link  rel="stylesheet" href="/css/site.a5654df968fa.css" />
+  <link  rel="stylesheet" href="/css/site.c86c8be2d2d1.css" />
   
 
 
-  
+  <style data-reading-fonts>@font-face{font-family:"LR WenKai";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/reading/wenkai.abb3c5c3f542.woff2") format("woff2");unicode-range:U+2014,U+201C-201D,U+2197,U+4E2D,U+6587,U+7248,U+777F,U+9C81;}
+@font-face{font-family:"LR Academic Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url("/fonts/reading/ui.06f3b9077421.woff2") format("woff2");unicode-range:U+2191,U+2193,U+4E2D,U+6587,U+777F,U+9C81;}</style>
   
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
@@ -204,12 +203,17 @@
   <nav class="reading-breadcrumbs" aria-label="Article location">
     <ol><li><a href="/en/">Profile</a></li><li><a href="/en/notes/">Notes</a></li><li><a href="/en/notes/#research">Research Notes</a></li></ol>
   </nav>
-  <h1>AgentTuning: AgentInstruct Data and AgentLM Models</h1>
+  <h1>AgentTuning: Learning to Act on Feedback</h1>
   
   
-  <p><time datetime="2026-12-06">2026.12.06</time><span aria-hidden="true"> · </span>
+  <p class="reading-note-meta">
+    <span class="reading-paper-date">Paper first shared <time datetime="2023-10-19" data-date-kind="paper">2023.10.19</time></span>
+    <span class="reading-updated">Note updated <time datetime="2026-12-06">2026.12.06</time></span>
+    
 <span class="reading-byline"><a class="reading-author" href="/en/" rel="author" lang="en" hreflang="en" title="Rui Lu’s English profile">Rui Lu</a> <a class="reading-author" href="/" rel="author" lang="zh-CN" hreflang="zh-CN" title="鲁睿的中文主页">鲁睿</a></span>
-<span class="reading-views" id="busuanzi_container_page_pv"><span aria-hidden="true"> · </span><span id="busuanzi_value_page_pv">—</span> <span data-edit-field="interface:article_views.en">reads</span></span></p>
+
+    <span class="reading-views" id="busuanzi_container_page_pv"><span id="busuanzi_value_page_pv">—</span> <span data-edit-field="interface:article_views.en">reads</span></span>
+  </p>
   
 </header>
 <div class="container-fluid nopadding-x">
@@ -227,102 +231,144 @@
             
             <details class="reading-toc-mobile" data-reading-toc>
               <summary><span data-edit-field="interface:article_toc.en">On this page</span></summary>
-              <nav aria-label="On this page"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#agentinstruct-data"><span class="reading-toc-text">AgentInstruct data</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#mixed-instruction-tuning"><span class="reading-toc-text">Mixed instruction tuning</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#evaluation-on-new-tasks"><span class="reading-toc-text">Evaluation on new tasks</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#models-data-and-code"><span class="reading-toc-text">Models, data, and code</span></a></li></ol></nav>
+              <nav aria-label="On this page"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#interaction-data"><span class="reading-toc-text">Showing what happened after each action</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#mixed-training"><span class="reading-toc-text">Keeping general conversation in the training
+mix</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#evaluation"><span class="reading-toc-text">Checking whether the skills transfer</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#resources"><span class="reading-toc-text">Trying it yourself</span></a></li></ol></nav>
             </details>
             
             <div class="markdown-body">
               
-              <p>AgentTuning is work I co-authored on teaching language models to act
-as agents through instruction tuning. The training examples record an
-interaction: receiving an instruction, taking an action, observing the
-result, and choosing the next step.</p>
-<p>The work has two main parts: <strong>the AgentInstruct dataset and
-mixed instruction tuning</strong>. AgentInstruct supplies filtered
-interaction trajectories. Training combines them with general
-conversation data to produce the AgentLM model family.</p>
+              <p>Suppose you ask a model to find a pair of black shoes costing no more
+than $100. Its first search returns a $129 pair. It needs to keep
+filtering, rather than end the task as soon as it finds “black
+shoes.”</p>
+<p>This small example requires the model to choose an action, read the
+page's response, and decide what to do next. A model that writes fluent
+shopping advice may still struggle with that interaction. AgentTuning
+studies how to teach those skills through demonstrations.</p>
 <p><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2310.12823">Paper</a> · <a
 target="_blank" rel="noopener" href="https://github.com/THUDM/AgentTuning">Code</a> · <a
-target="_blank" rel="noopener" href="https://huggingface.co/datasets/zai-org/AgentInstruct">AgentInstruct
-dataset</a> · <a href="/notes/agenttuning/">中文版</a></p>
-<h2 id="agentinstruct-data">AgentInstruct data</h2>
-<p>AgentInstruct contains <strong>1,866 interaction trajectories across
-six task families</strong>: operating systems, databases, knowledge
-graphs, ALFWorld, WebShop, and Mind2Web. They involve actions such as
-running commands, querying information, interacting with an environment,
-and navigating web pages.</p>
-<p>A trajectory records one attempt at a task. The model chooses an
-action from the information available, receives feedback from the
-environment, and continues. This exposes the relationship between an
-action, its observed result, and the next decision.</p>
-<p>Data construction has three stages: prepare an instruction, let GPT-4
-interact with the task environment, and filter the resulting trajectory
-according to its reward. The records also include reasoning for the
-actions. The dataset and construction process are described in <a
-target="_blank" rel="noopener" href="https://arxiv.org/html/2310.12823v2#S2">Section 2 of the
-paper</a>.</p>
-<figure class="research-note-figure">
-<a class="research-note-image" href="/img/research/agenttuning.svg" target="_blank" rel="noopener noreferrer"><img src="/img/research/agenttuning.svg" alt="AgentTuning collects and filters agent interaction trajectories, then mixes them with general instruction data for training" width="397" height="134" loading="lazy" decoding="async"></a>
+target="_blank" rel="noopener" href="https://huggingface.co/datasets/zai-org/AgentInstruct">Dataset</a>
+· <a href="/notes/agenttuning/">中文版</a></p>
+<h2 id="interaction-data">Showing what happened after each action</h2>
+<p>A training example containing only the request and the chosen product
+leaves out the decisions in between. What did the model search for? What
+did the page return? Why did it need another filter?</p>
+<p>We collect interaction records that preserve those connections. Each
+step includes the available information, the model's action, and the
+environment's response. When learning the next output, the model can see
+the circumstances that led to it.</p>
+<figure class="research-note-figure research-explainer">
+<a class="research-note-image" href="/img/research/notes/agenttuning-interaction-en.svg" target="_blank" rel="noopener noreferrer">
+<picture>
+<source media="(max-width: 600px)" srcset="/img/research/notes/agenttuning-interaction-en-mobile.svg" width="400" height="620">
+<img src="/img/research/notes/agenttuning-interaction-en.svg" alt="A simplified shopping interaction: search for black shoes under $100, see a $129 result, and add a price limit in response to that feedback." width="760" height="420" loading="lazy" decoding="async">
+</picture> </a>
 <figcaption>
-AgentInstruct construction and mixed instruction tuning. Source:
-<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2310.12823">the AgentTuning paper</a>.
+Figure 1 · The next action depends on the feedback just received. This
+is an illustrative shopping example, not an original dataset record.
 </figcaption>
 </figure>
-<h2 id="mixed-instruction-tuning">Mixed instruction tuning</h2>
-<p>Agent trajectories concentrate on a particular kind of behavior. When
-training on them, we also want to preserve the model's general language
-capabilities.</p>
-<p>AgentTuning mixes AgentInstruct with ShareGPT conversation data and
-instruction-tunes Llama 2 Chat models to produce AgentLM. The model
-learns from demonstrations through supervised training. Task rewards are
-used to filter the collected trajectories; the instruction-tuning stage
-itself is supervised.</p>
-<p>To understand or reproduce the setup, read the agent data, general
-conversation data, sampling ratios, and conversation format together.
-Training on only part of these inputs is a different experiment.</p>
-<h2 id="evaluation-on-new-tasks">Evaluation on new tasks</h2>
-<p>Evaluation covers three groups: tasks represented in the training
-data, tasks held out from training, and general language tasks. There
-are six held-in and six held-out task families. The environments and
-their implementation entry points are listed in the <a
-target="_blank" rel="noopener" href="https://github.com/THUDM/AgentTuning#evaluation">repository's
-evaluation guide</a>.</p>
-<p>Held-out tasks matter because the aim is to learn how to handle
-interactions and feedback beyond the demonstrations. General language
-evaluations check how the trained model performs on other kinds of
-questions.</p>
-<figure class="research-note-figure">
-<a class="research-note-image" href="/img/research/agenttuning-results.svg" target="_blank" rel="noopener noreferrer"><img src="/img/research/agenttuning-results.svg" alt="AgentTuning evaluation on held-in and held-out tasks, alongside open and proprietary models on agent tasks" width="397" height="192" loading="lazy" decoding="async"></a>
+<p>For the actual dataset, we prepare task instructions and let GPT-4
+interact with the environment, recording its actions and explanations.
+GPT-3.5 produces part of the Mind2Web data. The six task families cover
+operating systems, databases, knowledge graphs, the household
+environment ALFWorld, and the web tasks WebShop and Mind2Web.</p>
+<p>Even a stronger model can fail or repeat an unhelpful action. We
+therefore filter its records using task-completion rewards. Most tasks
+retain only fully successful records; Mind2Web uses a threshold of at
+least two-thirds. The resulting <strong>1,866 records</strong> form
+AgentInstruct. Mind2Web is represented as individual steps; the other
+tasks contain multi-turn interactions.</p>
+<p>The filtering decision is tested in <a
+target="_blank" rel="noopener" href="https://arxiv.org/html/2310.12823v2#S2.T2">Table 2</a>. At the 7B
+scale, training with filtered demonstrations improves the composite
+scores on both task families represented in training and task families
+excluded from it. The quality of the examples affects what the model
+learns to do.</p>
+<h2 id="mixed-training">Keeping general conversation in the training
+mix</h2>
+<p>It is tempting to train only on agent records. But those examples
+concentrate on particular command formats, environment rules, and
+actions. We also want the model to retain broader language skills and
+handle tasks beyond those demonstrations.</p>
+<p>AgentTuning combines AgentInstruct with general conversations from
+ShareGPT and uses supervised instruction tuning on Llama 2 Chat. This
+produces the 7B, 13B, and 70B AgentLM models. Task rewards determine
+which demonstrations survive filtering; the tuning stage learns from the
+outputs in those demonstrations.</p>
+<figure class="research-note-figure research-explainer">
+<a class="research-note-image" href="/img/research/notes/agenttuning-training-en.svg" target="_blank" rel="noopener noreferrer">
+<picture>
+<source media="(max-width: 600px)" srcset="/img/research/notes/agenttuning-training-en-mobile.svg" width="400" height="660">
+<img src="/img/research/notes/agenttuning-training-en.svg" alt="Filtered AgentInstruct interaction records and ShareGPT conversations are mixed for supervised tuning of Llama 2 Chat, producing AgentLM at 7B, 13B, and 70B." width="760" height="450" loading="lazy" decoding="async">
+</picture> </a>
 <figcaption>
-Figure 1 of the paper. Tasks use their respective evaluation metrics;
-see the <a target="_blank" rel="noopener" href="https://arxiv.org/html/2310.12823v2">paper</a> and
-repository for the full setup.
+Figure 2 · Interaction examples and general conversations are used
+together during supervised tuning. Box sizes do not represent mixing
+ratios.
 </figcaption>
 </figure>
-<p>The repository notes that AgentBench continues to evolve. Its
-supplied <code>AgentBench.old</code> version is the relevant starting
-point for reproducing the paper's held-in evaluations. Model
-checkpoints, prompt formats, and environment versions should be checked
-against the experiment being reproduced.</p>
-<h2 id="models-data-and-code">Models, data, and code</h2>
+<p>A comparison at 70B helps explain this choice. Training on agent data
+alone, general conversations alone, or both gives scores of
+<strong>0.87, 0.98, and 1.40</strong> on task families excluded from
+training, respectively (<a
+target="_blank" rel="noopener" href="https://arxiv.org/html/2310.12823v2#S3.T5">Table 5</a>). In this
+setting, combining the two kinds of data works better.</p>
+<p>The gain is not uniform across model sizes. At 7B and 13B, mixed
+training and general-only training produce similar scores on new tasks.
+Model size and the training mix matter. These numbers are weighted
+composite scores defined by the paper, not success rates.</p>
+<h2 id="evaluation">Checking whether the skills transfer</h2>
+<p>Evaluation on familiar task families alone cannot tell us how the
+model handles a new environment. We use three groups of evaluations to
+ask different questions.</p>
+<figure class="research-note-figure research-explainer">
+<a class="research-note-image" href="/img/research/notes/agenttuning-evaluation-en.svg" target="_blank" rel="noopener noreferrer">
+<picture>
+<source media="(max-width: 600px)" srcset="/img/research/notes/agenttuning-evaluation-en-mobile.svg" width="400" height="600">
+<img src="/img/research/notes/agenttuning-evaluation-en.svg" alt="Three evaluation groups: six task families represented in training check learned actions, six excluded families check transfer, and general language benchmarks check changes in broader skills." width="760" height="400" loading="lazy" decoding="async">
+</picture> </a>
+<figcaption>
+Figure 3 · Three checks with different purposes. Tasks and metrics are
+listed in <a target="_blank" rel="noopener" href="https://arxiv.org/html/2310.12823v2#S2.T3">Table
+3</a> and <a target="_blank" rel="noopener" href="https://arxiv.org/html/2310.12823v2#S3.T4">Table
+4</a>.
+</figcaption>
+</figure>
+<p>The first group covers the six task families represented in the
+training data. The second covers six excluded families, including
+experiments in SciWorld and website interactions in WebArena. The third
+checks knowledge, math, coding, and conversation skills.</p>
+<p>In the paper's 70B experiment, the composite score on excluded task
+families rises from <strong>0.51 for Llama 2 Chat to 1.40 for
+AgentLM</strong>. General-evaluation scores are <strong>0.95 and
+0.96</strong>: close overall, with gains and losses on individual tasks.
+Error analysis also finds fewer invalid actions and repeated outputs
+after AgentTuning. Together, these results support learning from
+interaction demonstrations while checking both transfer and broader
+skills.</p>
+<h2 id="resources">Trying it yourself</h2>
 <ul>
-<li><a
-target="_blank" rel="noopener" href="https://huggingface.co/datasets/zai-org/AgentInstruct">AgentInstruct</a>:
-task instructions and interaction trajectories.</li>
-<li>AgentLM checkpoints: <a
+<li>Read a few <a
+target="_blank" rel="noopener" href="https://huggingface.co/datasets/zai-org/AgentInstruct">AgentInstruct
+records</a> to see how actions and environment feedback become a
+conversation.</li>
+<li>AgentLM checkpoints are available at <a
 target="_blank" rel="noopener" href="https://huggingface.co/zai-org/agentlm-7b">7B</a>, <a
 target="_blank" rel="noopener" href="https://huggingface.co/zai-org/agentlm-13b">13B</a>, and <a
 target="_blank" rel="noopener" href="https://huggingface.co/zai-org/agentlm-70b">70B</a>. Use the
-conversation format and system prompt documented in the repository.</li>
-<li><a target="_blank" rel="noopener" href="https://github.com/THUDM/AgentTuning">Code and evaluation
-guide</a>: model serving, task environments, and general language
-evaluations.</li>
+prompt and conversation format in the repository.</li>
+<li>For reproduction, start with the <a
+target="_blank" rel="noopener" href="https://github.com/THUDM/AgentTuning">code and evaluation
+guide</a>, including its supplied <code>AgentBench.old</code> version.
+Changes to task environments can affect comparisons.</li>
 </ul>
 <p>I am <a href="/en/">Rui Lu (鲁睿)</a>, a co-first author of
-AgentTuning and a Ph.D. student at Tsinghua University's KEG Lab. For
-related work, see <a href="/en/notes/deepdive/">DeepDive</a> on
-multi-turn reinforcement learning for search, <a
-href="/en/notes/treerl/">TreeRL</a> on tree search during training, and
-<a href="/en/#research">my research page</a>.</p>
+AgentTuning and a Ph.D. student at Tsinghua University's KEG Lab. <a
+href="/en/notes/deepdive/">DeepDive</a> continues agent training with
+reinforcement learning for search. <a
+href="/en/notes/treerl/">TreeRL</a> learns from the outcomes of
+different reasoning paths.</p>
 
               
             </div>
@@ -333,9 +379,9 @@ href="/en/notes/treerl/">TreeRL</a> on tree search during training, and
   <div class="reading-next-grid">
     
     
-      <a class="reading-next-card" href="/en/notes/deepdive/"><small>2026.12</small><strong>DeepDive: Training Search Agents with Multi-Turn RL</strong><p>How we build questions that require several searches, teach models to follow evidence</p><span aria-hidden="true">↗</span></a>
+      <a class="reading-next-card" href="/en/notes/deepdive/"><small>Paper · 2025.09</small><strong>DeepDive: Learning to Follow Search Clues</strong><p>A question gives you clues, but no name to search for. How do we train a model to fol</p><span aria-hidden="true">↗</span></a>
     
-      <a class="reading-next-card" href="/en/notes/treerl/"><small>2026.12</small><strong>TreeRL: On-Policy Tree Search for LLM Training</strong><p>Explore alternative reasoning paths at uncertain steps, then use their outcomes to pr</p><span aria-hidden="true">↗</span></a>
+      <a class="reading-next-card" href="/en/notes/treerl/"><small>Paper · 2025.06</small><strong>TreeRL: Learning Which Reasoning Steps Help</strong><p>A wrong final answer does not tell us which earlier steps were useful. TreeRL tries d</p><span aria-hidden="true">↗</span></a>
     
   </div>
 </nav>
@@ -369,7 +415,7 @@ href="/en/notes/treerl/">TreeRL</a> on tree search during training, and
     
     <div class="license-title">
       
-      <a href="https://learningrate1.com/en/notes/agenttuning/index.html">AgentTuning: AgentInstruct Data and AgentLM Models</a>
+      <a href="https://learningrate1.com/en/notes/agenttuning/index.html">AgentTuning: Learning to Act on Feedback</a>
       
     </div>
     
@@ -454,9 +500,6 @@ href="/en/notes/treerl/">TreeRL</a> on tree search during training, and
 
   
 
-
-
-  
 
 
 
@@ -754,14 +797,6 @@ href="/en/notes/treerl/">TreeRL</a> on tree search during training, and
       window.anchors.options.class = 'anchorjs-link-left';
     }
     window.anchors.add(res.join(', '));
-  });
-</script>
-
-
-  
-<script>
-  Fluid.utils.createScript('/lib/fancybox/jquery.fancybox.min.js', function() {
-    Fluid.plugins.fancyBox();
   });
 </script>
 
