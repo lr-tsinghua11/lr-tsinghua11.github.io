@@ -8,6 +8,20 @@ HTMLElement.prototype.wrap = function(wrapper) {
 
 Fluid.plugins = {
 
+  readableTocMath: function(label) {
+    // Older headings use math commands for ordinary words. Let those words wrap
+    // in the outline while preserving actual symbols, subscripts and fractions.
+    label.querySelectorAll('.katex').forEach(function(formula) {
+      var semantics = formula.querySelector('.katex-mathml semantics');
+      var content = semantics && semantics.firstElementChild;
+      if (!content || !content.querySelector('mtext') && content.localName !== 'mtext') return;
+      var nodes = [content].concat(Array.from(content.querySelectorAll('*')));
+      if (nodes.every(function(node) { return /^(mrow|mstyle|mspace|mtext)$/.test(node.localName); })) {
+        formula.replaceWith(document.createTextNode(content.textContent.replace(/\u00a0/g, ' ')));
+      }
+    });
+  },
+
   typing: function(text) {
     if (!('Typed' in window)) { return; }
 
@@ -93,7 +107,9 @@ Fluid.plugins = {
         $figcaption.addClass('image-caption');
       } else {
         var imageTitle = $target.attr('title') || $target.attr('alt');
-        if (imageTitle) {
+        var generatedName = /^(?:image|img|图片|图像|截图)[\s_\-\d.]*(?:png|jpe?g|webp)?$/i.test(imageTitle || '') ||
+          /^imgdb_[\da-f]+(?:\.[a-z]+)?$/i.test(imageTitle || '');
+        if (imageTitle && !generatedName) {
           $target.after(`<figcaption aria-hidden="true" class="image-caption">${imageTitle}</figcaption>`);
         }
       }

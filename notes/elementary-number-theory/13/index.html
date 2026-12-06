@@ -88,7 +88,7 @@
 
 
   
-  <link  rel="stylesheet" href="/css/site.c86c8be2d2d1.css" />
+  <link  rel="stylesheet" href="/css/site.81e45fc64414.css" />
   
 
 
@@ -250,7 +250,7 @@
 <h2 id="柯召7.34">柯召7.34</h2>
 <p>分别求出 <span class="math inline">\(F_{2}\)</span> 上多项式 <span
 class="math inline">\(f(x)=(x+1)\left(x^{3}+x+1\right)\left(x^{3}+x^{2}+1\right)\)</span>
-和 $g(x) = (x^2+x+1)$</p>
+和 <span class="math inline">\(g(x) = (x^2+x+1)\cdot\)</span></p>
 <p><span class="math inline">\(\left(x^{4}+x+1\right)^{3}\)</span>
 的周期.</p>
 <hr />
@@ -273,8 +273,10 @@ class="math inline">\([1,7,7]\cdot 1=7\)</span></p>
 class="math inline">\(x^2+x+1\)</span> 为不可约多项式，则其周期为 <span
 class="math inline">\(3\)</span></p>
 <p>对 <span class="math inline">\((x^4+x+1)\)</span> 有 <span
-class="math inline">\(2^4-1=15\)</span> 为合数，而分别计算
-$x<sup>5,x</sup>31 $ <span class="math display">\[\begin{gathered}
+class="math inline">\(2^4-1=15\)</span> 为合数，而分别计算 <span
+class="math inline">\(x^5,x^3\stackrel{?}{\equiv
+}1\pmod{x^4+x^2+1}\)</span> <span
+class="math display">\[\begin{gathered}
 x^5=x\cdot x^4\equiv x(-x-1)\equiv -x^2-x\equiv -x(x+1)\not \equiv
 1\pmod{x^4+x+1}\\
 x^3\not\equiv1\pmod{x^4+x+1}
@@ -599,7 +601,7 @@ k, \quad \text { 当 }\left(\dfrac{-1}{p}\right)_{k}=1 \text { 时, } \\
 <script  src="/lib/jquery/jquery.min.js" ></script>
 <script  src="/lib/bootstrap/js/bootstrap.min.js" ></script>
 <script  src="/js/events.js?v=73597b08f5bb" ></script>
-<script  src="/js/plugins.js?v=c0ee3416a87f" ></script>
+<script  src="/js/plugins.js?v=ae9abbc15b91" ></script>
 
 
 
@@ -668,6 +670,25 @@ k, \quad \text { 当 }\left(\dfrac{-1}{p}\right)_{k}=1 \text { 时, } \\
       tocSelector     : '#toc-body',
       contentSelector : '.markdown-body',
       headingSelector : CONFIG.toc.headingSelector || 'h1,h2,h3,h4,h5,h6',
+      includeHtml     : true,
+      headingObjectCallback: function(heading, element) {
+        // Preserve rendered math instead of repeating its MathML and TeX text.
+        var label = element.cloneNode(true);
+        label.querySelectorAll('.anchorjs-link').forEach(function(anchor) { anchor.remove(); });
+        // A contents entry already supplies its own link to the section.
+        label.querySelectorAll('a').forEach(function(anchor) {
+          while (anchor.firstChild) anchor.parentNode.insertBefore(anchor.firstChild, anchor);
+          anchor.remove();
+        });
+        label.querySelectorAll('[id]').forEach(function(node) { node.removeAttribute('id'); });
+        label.querySelectorAll('.math-scrollable').forEach(function(node) {
+          node.classList.remove('math-scrollable');
+          ['tabindex', 'role', 'aria-label'].forEach(function(name) { node.removeAttribute(name); });
+        });
+        Fluid.plugins.readableTocMath(label);
+        heading.childNodes = label.childNodes;
+        return heading;
+      },
       linkClass       : 'tocbot-link',
       activeLinkClass : 'tocbot-active-link',
       listClass       : 'tocbot-list',
@@ -806,10 +827,50 @@ k, \quad \text { 当 }\left(\dfrac{-1}{p}\right)_{k}=1 \text { 时, } \\
                 { left: '\\(', right: '\\)', display: false }
               ],
               ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'option'],
-              macros: { '\\mbox': '\\text' },
+              macros: { '\\mbox': '\\text', '\\tr': '\\operatorname{tr}' },
               throwOnError: false,
               strict: false
             });
+            document.querySelectorAll('.reading-toc-mobile, #toc').forEach(Fluid.plugins.readableTocMath);
+            var formulas = document.querySelectorAll('.markdown-body .katex-display, .markdown-body .math.inline .katex, .reading-toc-text .katex');
+            var queued = false;
+            function markScrollableMath() {
+              queued = false;
+              formulas.forEach(function(formula) {
+                var scrollable = formula.scrollWidth > formula.clientWidth + 2;
+                formula.classList.toggle('math-scrollable', scrollable);
+                if (scrollable) {
+                  formula.setAttribute('tabindex', '0');
+                  formula.setAttribute('role', 'group');
+                  formula.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Formula; scroll horizontally to read more' : '公式，可左右滚动查看');
+                } else {
+                  formula.removeAttribute('tabindex');
+                  formula.removeAttribute('role');
+                  formula.removeAttribute('aria-label');
+                }
+              });
+            }
+            function scheduleMathLayout() {
+              if (queued) return;
+              queued = true;
+              requestAnimationFrame(markScrollableMath);
+            }
+            scheduleMathLayout();
+            if (document.fonts) document.fonts.ready.then(scheduleMathLayout);
+            var outline = document.querySelector('.reading-toc-mobile');
+            if (outline) outline.addEventListener('toggle', scheduleMathLayout);
+            var body = document.querySelector('.markdown-body');
+            if (body && window.ResizeObserver) {
+              var lastWidth = -1;
+              new ResizeObserver(function(entries) {
+                var width = entries[0].contentRect.width;
+                if (width === lastWidth) return;
+                lastWidth = width;
+                scheduleMathLayout();
+              }).observe(body);
+            } else {
+              window.addEventListener('resize', scheduleMathLayout, {passive:true});
+            }
           }
           if (document.readyState === 'loading') {
             document.addEventListener('DOMContentLoaded', typeset);
