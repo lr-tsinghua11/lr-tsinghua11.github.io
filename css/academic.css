@@ -1213,6 +1213,10 @@ dialog#modalSearch::backdrop { background:rgba(0,0,0,.5); }
 .academic-site #navbar .nav-action:focus-visible { outline:2px solid var(--profile-accent); outline-offset:2px; }
 #scroll-top-button { width:44px; height:44px; min-width:44px; min-height:44px; padding:0; border:1px solid var(--profile-line,#d3dce9); bottom:calc(16px + env(safe-area-inset-bottom)); cursor:pointer; }
 #scroll-top-button[hidden] { display:none !important; }
+/* Keep the fixed button below footer text, including live visitor statistics. */
+@media (max-width:575px) {
+  footer, .academic-site footer { padding-bottom:calc(72px + env(safe-area-inset-bottom)); }
+}
 #scroll-top-button:focus-visible { outline:2px solid var(--profile-accent,#536eae); outline-offset:3px; }
 .reading-site .markdown-body :is(h1,h2,h3,h4,h5,h6)[id] { scroll-margin-top:96px; }
 .reading-site .markdown-body :is(p,li,figcaption) a:not(.research-note-image):not(.assignment-index-link) { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.18em; }
