@@ -1,8 +1,8 @@
 /* Learning_rate: the same small schedule on the site and exported artwork. */
 .learning-rate-mark { display:block; flex:none; width:36px; height:auto; overflow:visible; color:#6785bd; }
 .learning-rate-curve { stroke-dasharray:1; stroke-dashoffset:0; }
-.academic-site #navbar .navbar-brand { display:inline-flex; align-items:center; gap:10px; }
-.academic-site #navbar .navbar-brand .learning-rate-mark { width:34px; }
+#navbar .navbar-brand, .academic-site #navbar .navbar-brand { display:inline-flex; align-items:center; gap:10px; }
+#navbar .navbar-brand .learning-rate-mark, .academic-site #navbar .navbar-brand .learning-rate-mark { width:34px; }
 .identity-motion:focus-visible { outline:2px solid var(--profile-accent,#6785bd); outline-offset:5px; border-radius:4px; }
 .identity-signature { display:inline-flex; align-items:center; gap:14px; max-width:100%; color:var(--profile-text,#263653); text-decoration:none; }
 .identity-signature:hover { color:var(--profile-text,#263653); text-decoration:none; }
@@ -35,12 +35,12 @@ html[data-user-color-scheme="dark"] .identity-avatar { border-color:#354863; }
   .identity-motion:hover .learning-rate-end { animation:learning-rate-point .7s ease both; }
 }
 @media (max-width:991px) {
-  .academic-site #navbar .navbar-brand { gap:8px; font-size:20px; }
-  .academic-site #navbar .navbar-brand .learning-rate-mark { width:29px; }
+  #navbar .navbar-brand, .academic-site #navbar .navbar-brand { gap:8px; font-size:20px; letter-spacing:-.02em; }
+  #navbar .navbar-brand .learning-rate-mark, .academic-site #navbar .navbar-brand .learning-rate-mark { width:29px; }
 }
 @media (max-width:380px) {
-  .academic-site #navbar .navbar-brand { gap:6px; font-size:18px; }
-  .academic-site #navbar .navbar-brand .learning-rate-mark { width:25px; }
+  #navbar .navbar-brand, .academic-site #navbar .navbar-brand { gap:6px; font-size:18px; }
+  #navbar .navbar-brand .learning-rate-mark, .academic-site #navbar .navbar-brand .learning-rate-mark { width:25px; }
   .identity-signature { gap:10px; }
   .identity-avatar { width:48px; height:48px; }
   .identity-name { font-size:18px; }

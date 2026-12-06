@@ -597,9 +597,10 @@ html[data-user-color-scheme="dark"] .home-opening .contribution { background:non
 .benchmark-callout p { text-wrap:balance; }
 
 @media (max-width:991px) {
+  #navbar { max-height:100vh; max-height:100dvh; overflow-y:auto; overscroll-behavior:contain; }
   .academic-site #navbar .navbar-brand { font-size:19px; }
   .language-item { display:none; }
-  .mobile-language { color:var(--profile-accent) !important; border:1px solid var(--profile-line); padding:5px 8px; margin-left:auto; margin-right:14px; font-size:14px; border-radius:4px; }
+  .mobile-language { color:var(--profile-accent,#fff) !important; border:1px solid var(--profile-line,rgba(255,255,255,.35)); padding:5px 8px; margin-left:auto; margin-right:14px; font-size:14px; border-radius:4px; }
   .academic-site #navbar .navbar-toggler { padding:5px; }
   .academic-site #navbar .animated-icon { width:28px; }
   .academic-site #navbar .navbar-collapse { width:100%; }
