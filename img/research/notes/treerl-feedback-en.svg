@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="470" viewBox="0 0 760 470" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Estimate a step from its outcomes</title><desc id="desc">Illustrative counts: 4/8 correct overall, 3/4 after the parent, and 2/2 after this step. Global advantage 0.5; local advantage 0.25.</desc>
+<style>
+:root{--bg:#f4f7fc;--card:#ffffff;--ink:#253954;--muted:#536982;--line:#d4e0ee;--arrow:#849cb9;--blue:#4775bd;--soft:#e5eefc;--gray:#9aabc0;--green:#367a66}
+@media(prefers-color-scheme:dark){:root{--bg:#172332;--card:#202f42;--ink:#e9f0fa;--muted:#b6c6dc;--line:#43576e;--arrow:#91aac7;--blue:#86aff1;--soft:#293e5a;--gray:#718aa9;--green:#8ac8b4}}
+text{font-family:Arial, "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;fill:var(--ink)}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="var(--arrow)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="1" y="1" width="758" height="468" rx="18" fill="var(--bg)" stroke="var(--line)"/>
+<text x="36" y="43" font-size="26" font-weight="600" text-anchor="start" style="fill:var(--ink)">Learn from the answers that follow</text>
+<rect x="36" y="107" width="216" height="151" rx="12" fill="var(--card)" stroke="var(--line)"/>
+<text x="56" y="142" font-size="23" font-weight="600" text-anchor="start" style="fill:var(--ink)">All attempts</text>
+<text x="56" y="190" font-size="34" font-weight="600" text-anchor="start" style="fill:var(--blue)">4 / 8</text>
+<text x="56" y="233" font-size="20" font-weight="400" text-anchor="start" style="fill:var(--muted)">Correct share: 0.5</text>
+<path d="M 255 183 L 267 183" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="272" y="107" width="216" height="151" rx="12" fill="var(--card)" stroke="var(--line)"/>
+<text x="292" y="142" font-size="23" font-weight="600" text-anchor="start" style="fill:var(--ink)">Previous step</text>
+<text x="292" y="190" font-size="34" font-weight="600" text-anchor="start" style="fill:var(--blue)">3 / 4</text>
+<text x="292" y="233" font-size="20" font-weight="400" text-anchor="start" style="fill:var(--muted)">Correct share: 0.75</text>
+<path d="M 491 183 L 503 183" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="508" y="107" width="216" height="151" rx="12" fill="var(--soft)" stroke="var(--line)"/>
+<text x="528" y="142" font-size="23" font-weight="600" text-anchor="start" style="fill:var(--ink)">This step</text>
+<text x="528" y="190" font-size="34" font-weight="600" text-anchor="start" style="fill:var(--blue)">2 / 2</text>
+<text x="528" y="233" font-size="20" font-weight="400" text-anchor="start" style="fill:var(--muted)">Correct share: 1.0</text>
+<rect x="36" y="303" width="334" height="112" rx="12" fill="var(--card)" stroke="var(--line)"/>
+<text x="54" y="335" font-size="20" font-weight="400" text-anchor="start" style="fill:var(--muted)">Compared with all attempts</text>
+<text x="54" y="383" font-size="30" font-weight="600" text-anchor="start" style="fill:var(--blue)">1 − 0.5 = +0.5</text>
+<rect x="390" y="303" width="334" height="112" rx="12" fill="var(--card)" stroke="var(--line)"/>
+<text x="408" y="335" font-size="20" font-weight="400" text-anchor="start" style="fill:var(--muted)">Compared with the parent</text>
+<text x="408" y="383" font-size="30" font-weight="600" text-anchor="start" style="fill:var(--blue)">1 − 0.75 = +0.25</text>
+<text x="36" y="448" font-size="20" font-weight="400" text-anchor="start" style="fill:var(--muted)">Illustrative counts · an estimate from a few attempts, not a proof.</text>
+</svg>

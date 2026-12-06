@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="600" viewBox="0 0 400 600" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Three checks for the trained model</title><desc id="desc">Six task families represented in training, six excluded families, and general language benchmarks check learned actions, transfer, and changes in broader skills.</desc>
+<style>
+:root{--bg:#f4f7fc;--card:#ffffff;--ink:#253954;--muted:#536982;--line:#d4e0ee;--arrow:#849cb9;--blue:#4775bd;--soft:#e5eefc;--gray:#9aabc0;--green:#367a66}
+@media(prefers-color-scheme:dark){:root{--bg:#172332;--card:#202f42;--ink:#e9f0fa;--muted:#b6c6dc;--line:#43576e;--arrow:#91aac7;--blue:#86aff1;--soft:#293e5a;--gray:#718aa9;--green:#8ac8b4}}
+text{font-family:Arial, "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;fill:var(--ink)}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="var(--arrow)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="1" y="1" width="398" height="598" rx="18" fill="var(--bg)" stroke="var(--line)"/>
+<text x="28" y="43" font-size="26" font-weight="600" text-anchor="start" style="fill:var(--ink)">Three checks for</text>
+<text x="28" y="85" font-size="26" font-weight="600" text-anchor="start" style="fill:var(--ink)">the trained model</text>
+<rect x="32" y="110" width="336" height="131" rx="12" fill="var(--card)" stroke="var(--line)"/>
+<text x="50" y="145" font-size="22" font-weight="600" text-anchor="start" style="fill:var(--ink)">Training tasks</text>
+<text x="50" y="179" font-size="20" font-weight="400" text-anchor="start" style="fill:var(--muted)">6 task families</text>
+<text x="50" y="218" font-size="22" font-weight="400" text-anchor="start" style="fill:var(--blue)">Has it learned the actions?</text>
+<rect x="32" y="272" width="336" height="131" rx="12" fill="var(--card)" stroke="var(--line)"/>
+<text x="50" y="307" font-size="22" font-weight="600" text-anchor="start" style="fill:var(--ink)">New tasks</text>
+<text x="50" y="341" font-size="20" font-weight="400" text-anchor="start" style="fill:var(--muted)">6 excluded families</text>
+<text x="50" y="380" font-size="22" font-weight="400" text-anchor="start" style="fill:var(--blue)">Do the skills transfer?</text>
+<rect x="32" y="434" width="336" height="131" rx="12" fill="var(--card)" stroke="var(--line)"/>
+<text x="50" y="469" font-size="22" font-weight="600" text-anchor="start" style="fill:var(--ink)">General skills</text>
+<text x="50" y="503" font-size="20" font-weight="400" text-anchor="start" style="fill:var(--muted)">Language benchmarks</text>
+<text x="50" y="542" font-size="22" font-weight="400" text-anchor="start" style="fill:var(--blue)">What changed in other skills?</text>
+</svg>

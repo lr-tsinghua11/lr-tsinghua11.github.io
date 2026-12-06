@@ -308,6 +308,18 @@ html[data-user-color-scheme="dark"] .academic-site footer { background: #29344a4
 .markdown-body .research-note-image img { display:block; width:auto; max-width:100%; height:auto; margin:0 auto; border-radius:4px; }
 .markdown-body .research-note-image:focus-visible { outline:2px solid var(--profile-accent,#5c79b0); outline-offset:4px; }
 .markdown-body .research-note-figure figcaption { margin-top:.45rem; font-size:.82em; line-height:1.6; color:var(--profile-muted,#526079); }
+.markdown-body .research-explainer { width:100%; margin:1.7em auto; color-scheme:light; }
+.markdown-body .research-explainer picture { display:block; }
+.markdown-body .research-explainer .research-note-image img { width:100%; border-radius:12px; }
+.markdown-body .research-explainer figcaption { text-align:left; margin-top:.65rem; }
+html[data-user-color-scheme="dark"] .research-explainer { color-scheme:dark; }
+.note-date-label { display:block; font-size:.8em; line-height:1.5; margin-bottom:2px; }
+.reading-masthead .reading-note-meta { display:flex; flex-wrap:wrap; justify-content:center; align-items:baseline; gap:4px 16px; }
+.reading-note-meta > span { white-space:nowrap; }
+@media (max-width:600px) {
+  .note-date-label { display:inline; margin-right:.5em; }
+  .reading-note-meta .reading-paper-date, .reading-note-meta .reading-updated { flex-basis:100%; }
+}
 
 /* The contribution stays close to the introduction on a small screen. */
 .home-opening { display: grid; grid-template-columns: minmax(0,1.45fr) minmax(0,1fr); grid-template-areas: "intro art" "contribution contribution"; column-gap: 32px; padding-top: 18px; }

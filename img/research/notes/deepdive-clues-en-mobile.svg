@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="720" viewBox="0 0 400 720" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Follow clues back to facts</title><desc id="desc">An illustration: the question builder knows the work, author, and birth year. The solver starts from an indirect clue and checks the connections.</desc>
+<style>
+:root{--bg:#f4f7fc;--card:#ffffff;--ink:#253954;--muted:#536982;--line:#d4e0ee;--arrow:#849cb9;--blue:#4775bd;--soft:#e5eefc;--gray:#9aabc0;--green:#367a66}
+@media(prefers-color-scheme:dark){:root{--bg:#172332;--card:#202f42;--ink:#e9f0fa;--muted:#b6c6dc;--line:#43576e;--arrow:#91aac7;--blue:#86aff1;--soft:#293e5a;--gray:#718aa9;--green:#8ac8b4}}
+text{font-family:Arial, "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;fill:var(--ink)}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="var(--arrow)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="1" y="1" width="398" height="718" rx="18" fill="var(--bg)" stroke="var(--line)"/>
+<text x="28" y="43" font-size="26" font-weight="600" text-anchor="start" style="fill:var(--ink)">Follow clues</text>
+<text x="28" y="85" font-size="26" font-weight="600" text-anchor="start" style="fill:var(--ink)">back to facts</text>
+<rect x="32" y="133" width="336" height="94" rx="12" fill="var(--card)" stroke="var(--line)"/>
+<text x="52" y="169" font-size="25" font-weight="600" text-anchor="start" style="fill:var(--ink)">The work</text>
+<text x="52" y="203" font-size="20" font-weight="400" text-anchor="start" style="fill:var(--muted)">Who wrote it?</text>
+<path d="M 200 232 L 200 249" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="32" y="254" width="336" height="94" rx="12" fill="var(--card)" stroke="var(--line)"/>
+<text x="52" y="290" font-size="25" font-weight="600" text-anchor="start" style="fill:var(--ink)">The author</text>
+<text x="52" y="324" font-size="20" font-weight="400" text-anchor="start" style="fill:var(--muted)">Year of birth</text>
+<path d="M 200 353 L 200 370" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="32" y="375" width="336" height="94" rx="12" fill="var(--card)" stroke="var(--line)"/>
+<text x="52" y="411" font-size="25" font-weight="600" text-anchor="start" style="fill:var(--ink)">Birth year</text>
+<text x="52" y="445" font-size="20" font-weight="400" text-anchor="start" style="fill:var(--muted)">The known answer</text>
+<rect x="32" y="510" width="336" height="162" rx="12" fill="var(--soft)" stroke="var(--line)"/>
+<text x="52" y="545" font-size="22" font-weight="600" text-anchor="start" style="fill:var(--blue)">What the question gives you</text>
+<text x="52" y="584" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--ink)">An indirect clue</text>
+<text x="52" y="615" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--ink)">Find the work and its author;</text>
+<text x="52" y="646" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--ink)">check the year.</text>
+</svg>

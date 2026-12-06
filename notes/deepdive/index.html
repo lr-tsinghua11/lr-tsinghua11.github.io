@@ -15,20 +15,20 @@
   <meta name="theme-color" content="#2f4154">
   <meta name="author" content="鲁睿 Rui Lu">
   <meta name="keywords" content="鲁睿,Rui Lu,KEG,GLM,Deep Search,Agentic RL,多智能体">
-  <meta name="description" content="DeepDive 如何从知识图谱构建训练题目，再用多轮强化学习，让模型学会搜索、阅读网页和查证线索。介绍方法、BrowseComp 实验结果，以及开源代码和数据。">
+  <meta name="description" content="鲁睿解读 DeepDive：从难以查找的问题出发，解释知识图谱出题、多轮强化学习和重复查询惩罚如何帮助模型搜索与查证，附图解、实验与代码。">
   <meta name="robots" content="max-image-preview:large">
   
   
   
     <meta property="og:type" content="article">
-    <meta property="og:title" content="DeepDive：让模型学会搜索和查证 | 鲁睿 Rui Lu">
-    <meta property="og:description" content="DeepDive 如何从知识图谱构建训练题目，再用多轮强化学习，让模型学会搜索、阅读网页和查证线索。介绍方法、BrowseComp 实验结果，以及开源代码和数据。">
+    <meta property="og:title" content="DeepDive：让模型沿着线索搜索和查证 | 鲁睿 Rui Lu">
+    <meta property="og:description" content="鲁睿解读 DeepDive：从难以查找的问题出发，解释知识图谱出题、多轮强化学习和重复查询惩罚如何帮助模型搜索与查证，附图解、实验与代码。">
     <meta property="og:url" content="https://learningrate1.com/notes/deepdive/">
     <meta property="og:site_name" content="鲁睿 Rui Lu · Learning_rate">
     <meta property="og:locale" content="zh_CN">
     
-      <meta property="og:image" content="https://learningrate1.com/img/social/a2e2e378a7da955a6743.png">
-      <meta property="og:image:alt" content="DeepDive：让模型学会搜索和查证">
+      <meta property="og:image" content="https://learningrate1.com/img/social/8042f24cc139b230d54b.png">
+      <meta property="og:image:alt" content="DeepDive：让模型沿着线索搜索和查证">
       
         <meta property="og:image:width" content="1200">
         <meta property="og:image:height" content="630">
@@ -36,24 +36,24 @@
       <meta property="og:image:type" content="image/png">
     
     <meta property="article:published_time" content="2025-09-14T16:00:00.000Z">
-    <meta property="article:modified_time" content="2026-11-27T16:00:00.000Z">
+    <meta property="article:modified_time" content="2026-12-06T14:14:02.000Z">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:creator" content="@lru43402768">
-    <meta name="twitter:title" content="DeepDive：让模型学会搜索和查证 | 鲁睿 Rui Lu">
-    <meta name="twitter:description" content="DeepDive 如何从知识图谱构建训练题目，再用多轮强化学习，让模型学会搜索、阅读网页和查证线索。介绍方法、BrowseComp 实验结果，以及开源代码和数据。">
+    <meta name="twitter:title" content="DeepDive：让模型沿着线索搜索和查证 | 鲁睿 Rui Lu">
+    <meta name="twitter:description" content="鲁睿解读 DeepDive：从难以查找的问题出发，解释知识图谱出题、多轮强化学习和重复查询惩罚如何帮助模型搜索与查证，附图解、实验与代码。">
     
-      <meta name="twitter:image" content="https://learningrate1.com/img/social/a2e2e378a7da955a6743.png">
-      <meta name="twitter:image:alt" content="DeepDive：让模型学会搜索和查证">
+      <meta name="twitter:image" content="https://learningrate1.com/img/social/8042f24cc139b230d54b.png">
+      <meta name="twitter:image:alt" content="DeepDive：让模型沿着线索搜索和查证">
     
   
   
   <link rel="canonical" href="https://learningrate1.com/notes/deepdive/">
   <link rel="alternate" type="application/atom+xml" title="鲁睿 Rui Lu · Learning_rate" href="/atom.xml">
   <link rel="alternate" hreflang="zh-CN" href="https://learningrate1.com/notes/deepdive/"><link rel="alternate" hreflang="en" href="https://learningrate1.com/en/notes/deepdive/"><link rel="alternate" hreflang="x-default" href="https://learningrate1.com/notes/deepdive/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://learningrate1.com/#rui-lu","name":"Rui Lu","givenName":"Rui","familyName":"Lu","alternateName":["鲁睿","Rui Lu (鲁睿)","Learning_rate"],"url":"https://learningrate1.com/","image":"https://learningrate1.com/img/profile/avatar.webp","email":"lu-r21@mails.tsinghua.edu.cn","mainEntityOfPage":[{"@id":"https://learningrate1.com/#page"},{"@id":"https://learningrate1.com/en/#page"}],"sameAs":["https://scholar.google.com/citations?user=-MGuqDcAAAAJ","https://github.com/lr-tsinghua11","https://twitter.com/lru43402768","https://www.zhihu.com/people/er-ji-yi-4"],"jobTitle":"Ph.D. student in Computer Science","affiliation":[{"@type":"CollegeOrUniversity","name":"Tsinghua University","url":"https://www.tsinghua.edu.cn/"},{"@type":"Organization","name":"Knowledge Engineering Group (KEG), Tsinghua University","url":"https://keg.cs.tsinghua.edu.cn/"}],"alumniOf":{"@type":"CollegeOrUniversity","name":"Tsinghua University"},"hasCredential":{"@type":"EducationalOccupationalCredential","name":"Bachelor of Science in Mathematics and Physics; Bachelor of Engineering in Software Engineering","credentialCategory":"Bachelor's degree","recognizedBy":{"@type":"CollegeOrUniversity","name":"Tsinghua University"}},"knowsAbout":["LLM post-training","Deep Search","Multi-turn agentic reinforcement learning","Multi-agent collaboration","Terminal agents","AI for Science"],"description":"我是清华大学计算机系 KEG 实验室的直博二年级学生，自 2023 年起在智谱从事大模型训练工作。作为 GLM-4.5 / GLM-5 的核心贡献者，我负责优化基座模型的深度搜索（Deep Search）能力。我主要研究多轮强化学习与多智能体协作（Multi-turn Agentic RL & Multi-Agent Collaboration），近期在研究终端智能体（Terminal Agent），对大模型在科学研究中的应用（AI for Science）也很感兴趣。欢迎添加微信（微信号：learning_rate）和我交流！"},{"@type":"WebSite","@id":"https://learningrate1.com/#website","url":"https://learningrate1.com/","name":"鲁睿 Rui Lu · Learning_rate","alternateName":"Learning_rate","inLanguage":["zh-CN","en"],"author":{"@id":"https://learningrate1.com/#rui-lu"}},{"@type":"BreadcrumbList","@id":"https://learningrate1.com/notes/deepdive/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"个人简介","item":"https://learningrate1.com/"},{"@type":"ListItem","position":2,"name":"文章","item":"https://learningrate1.com/notes/"},{"@type":"ListItem","position":3,"name":"研究笔记","item":"https://learningrate1.com/notes/#research"}]},{"@type":"BlogPosting","@id":"https://learningrate1.com/notes/deepdive/#article","url":"https://learningrate1.com/notes/deepdive/","mainEntityOfPage":{"@id":"https://learningrate1.com/notes/deepdive/#page"},"headline":"DeepDive：让模型学会搜索和查证","description":"DeepDive 如何从知识图谱构建训练题目，再用多轮强化学习，让模型学会搜索、阅读网页和查证线索。介绍方法、BrowseComp 实验结果，以及开源代码和数据。","image":"https://learningrate1.com/img/social/a2e2e378a7da955a6743.png","inLanguage":"zh-CN","author":{"@id":"https://learningrate1.com/#rui-lu"},"articleSection":"研究笔记","citation":{"@type":"ScholarlyArticle","name":"DeepDive: Advancing Deep Search Agents with Knowledge Graphs and Multi-Turn RL","url":"https://arxiv.org/abs/2509.10446"},"datePublished":"2025-09-14T16:00:00.000Z","dateModified":"2026-11-27T16:00:00.000Z","isPartOf":{"@id":"https://learningrate1.com/#website"}},{"@type":"WebPage","@id":"https://learningrate1.com/notes/deepdive/#page","url":"https://learningrate1.com/notes/deepdive/","name":"DeepDive：让模型学会搜索和查证 | 鲁睿 Rui Lu","description":"DeepDive 如何从知识图谱构建训练题目，再用多轮强化学习，让模型学会搜索、阅读网页和查证线索。介绍方法、BrowseComp 实验结果，以及开源代码和数据。","inLanguage":"zh-CN","dateModified":"2026-11-27T16:00:00.000Z","isPartOf":{"@id":"https://learningrate1.com/#website"},"breadcrumb":{"@id":"https://learningrate1.com/notes/deepdive/#breadcrumb"},"mainEntity":{"@id":"https://learningrate1.com/notes/deepdive/#article"}}]}</script>
-  <title>DeepDive：让模型学会搜索和查证 | 鲁睿 Rui Lu</title>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://learningrate1.com/#rui-lu","name":"Rui Lu","givenName":"Rui","familyName":"Lu","alternateName":["鲁睿","Rui Lu (鲁睿)","Learning_rate"],"url":"https://learningrate1.com/","image":"https://learningrate1.com/img/profile/avatar.webp","email":"lu-r21@mails.tsinghua.edu.cn","mainEntityOfPage":[{"@id":"https://learningrate1.com/#page"},{"@id":"https://learningrate1.com/en/#page"}],"sameAs":["https://scholar.google.com/citations?user=-MGuqDcAAAAJ","https://github.com/lr-tsinghua11","https://twitter.com/lru43402768","https://www.zhihu.com/people/er-ji-yi-4"],"jobTitle":"Ph.D. student in Computer Science","affiliation":[{"@type":"CollegeOrUniversity","name":"Tsinghua University","url":"https://www.tsinghua.edu.cn/"},{"@type":"Organization","name":"Knowledge Engineering Group (KEG), Tsinghua University","url":"https://keg.cs.tsinghua.edu.cn/"}],"alumniOf":{"@type":"CollegeOrUniversity","name":"Tsinghua University"},"hasCredential":{"@type":"EducationalOccupationalCredential","name":"Bachelor of Science in Mathematics and Physics; Bachelor of Engineering in Software Engineering","credentialCategory":"Bachelor's degree","recognizedBy":{"@type":"CollegeOrUniversity","name":"Tsinghua University"}},"knowsAbout":["LLM post-training","Deep Search","Multi-turn agentic reinforcement learning","Multi-agent collaboration","Terminal agents","AI for Science"],"description":"我是清华大学计算机系 KEG 实验室的直博二年级学生，自 2023 年起在智谱从事大模型训练工作。作为 GLM-4.5 / GLM-5 的核心贡献者，我负责优化基座模型的深度搜索（Deep Search）能力。我主要研究多轮强化学习与多智能体协作（Multi-turn Agentic RL & Multi-Agent Collaboration），近期在研究终端智能体（Terminal Agent），对大模型在科学研究中的应用（AI for Science）也很感兴趣。欢迎添加微信（微信号：learning_rate）和我交流！"},{"@type":"WebSite","@id":"https://learningrate1.com/#website","url":"https://learningrate1.com/","name":"鲁睿 Rui Lu · Learning_rate","alternateName":"Learning_rate","inLanguage":["zh-CN","en"],"author":{"@id":"https://learningrate1.com/#rui-lu"}},{"@type":"BreadcrumbList","@id":"https://learningrate1.com/notes/deepdive/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"个人简介","item":"https://learningrate1.com/"},{"@type":"ListItem","position":2,"name":"文章","item":"https://learningrate1.com/notes/"},{"@type":"ListItem","position":3,"name":"研究笔记","item":"https://learningrate1.com/notes/#research"}]},{"@type":"BlogPosting","@id":"https://learningrate1.com/notes/deepdive/#article","url":"https://learningrate1.com/notes/deepdive/","mainEntityOfPage":{"@id":"https://learningrate1.com/notes/deepdive/#page"},"headline":"DeepDive：让模型沿着线索搜索和查证","description":"鲁睿解读 DeepDive：从难以查找的问题出发，解释知识图谱出题、多轮强化学习和重复查询惩罚如何帮助模型搜索与查证，附图解、实验与代码。","image":"https://learningrate1.com/img/social/8042f24cc139b230d54b.png","inLanguage":"zh-CN","author":{"@id":"https://learningrate1.com/#rui-lu"},"articleSection":"研究笔记","citation":{"@type":"ScholarlyArticle","name":"DeepDive: Advancing Deep Search Agents with Knowledge Graphs and Multi-Turn RL","url":"https://arxiv.org/abs/2509.10446"},"datePublished":"2025-09-14T16:00:00.000Z","dateModified":"2026-12-06T14:14:02.000Z","isPartOf":{"@id":"https://learningrate1.com/#website"}},{"@type":"WebPage","@id":"https://learningrate1.com/notes/deepdive/#page","url":"https://learningrate1.com/notes/deepdive/","name":"DeepDive：让模型沿着线索搜索和查证 | 鲁睿 Rui Lu","description":"鲁睿解读 DeepDive：从难以查找的问题出发，解释知识图谱出题、多轮强化学习和重复查询惩罚如何帮助模型搜索与查证，附图解、实验与代码。","inLanguage":"zh-CN","dateModified":"2026-12-06T14:14:02.000Z","isPartOf":{"@id":"https://learningrate1.com/#website"},"breadcrumb":{"@id":"https://learningrate1.com/notes/deepdive/#breadcrumb"},"mainEntity":{"@id":"https://learningrate1.com/notes/deepdive/#article"}}]}</script>
+  <title>DeepDive：让模型沿着线索搜索和查证 | 鲁睿 Rui Lu</title>
 
-  <link rel="preload" href="/fonts/reading/wenkai.56b277961585.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/reading/wenkai.079c56508589.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/reading/wenkai.f65f3b9b279f.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/reading/wenkai.a2ada0646b25.woff2" as="font" type="font/woff2" crossorigin>
   <link  rel="stylesheet" href="/lib/bootstrap/css/bootstrap.min.css" />
 
 
@@ -61,8 +61,6 @@
   <link  rel="stylesheet" href="/lib/github-markdown-css/github-markdown.min.css" />
 
   <link  rel="stylesheet" href="/lib/hint/hint.min.css" />
-
-  <link  rel="stylesheet" href="/lib/fancybox/jquery.fancybox.min.css" />
 
 
 
@@ -86,14 +84,14 @@
 
 
   
-  <link  rel="stylesheet" href="/css/site.a5654df968fa.css" />
+  <link  rel="stylesheet" href="/css/site.c86c8be2d2d1.css" />
   
 
 
-  <style data-reading-fonts>@font-face{font-family:"LR WenKai";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/reading/wenkai.56b277961585.woff2") format("woff2");unicode-range:U+2014,U+2197,U+3001-3002,U+4E00,U+4E09-4E0B,U+4E0D-4E0E,U+4E14,U+4E1A,U+4E24,U+4E2A,U+4E2D,U+4E3A-4E3B,U+4E49,U+4E4B,U+4E5F-4E60,U+4E86,U+4E8C,U+4E8E,U+4E9B,U+4EA4,U+4EBA,U+4ECB,U+4ECE,U+4EE3-4EE5,U+4EF6,U+4EFB,U+4F1A,U+4F4D,U+4F53,U+4F55,U+4F5C,U+4F7F,U+4F8B,U+4FDD,U+503C,U+5143,U+5165,U+5168,U+516C,U+5171,U+5173,U+5176-5177,U+5185,U+5199,U+51C6,U+51E0,U+51FA,U+5206,U+5217,U+5219,U+521D,U+522B,U+5230,U+524D,U+52A0,U+52A8,U+5316,U+534F,U+5373,U+539F,U+53C2,U+53CA,U+53CD,U+53D1,U+53D6,U+53D8,U+53EA,U+53EF,U+5408,U+540C,U+540E,U+5411,U+544A,U+548C,U+5668,U+56DB,U+56DE,U+56E0,U+56ED,U+56FE,U+5728,U+5730,U+5747,U+578B,U+57FA,U+5904,U+590D,U+591A,U+5927,U+597D,U+5982,U+59CB,U+5B50,U+5B58,U+5B66,U+5B8C,U+5B9A,U+5B9E,U+5BB9,U+5BF9,U+5BFC,U+5C0F,U+5DEE,U+5E03,U+5E73-5E74,U+5E76,U+5E8F,U+5E94,U+5EA6,U+5F00,U+5F0F,U+5F3A,U+5F53,U+5F55,U+5F62,U+5F97,U+5FAE,U+6027,U+603B,U+610F,U+6210-6211,U+6216,U+6240,U+62A5,U+62DF,U+6309,U+6362,U+636E,U+63A5,U+63A8,U+63D0,U+641C,U+6570,U+6574,U+6587,U+65B0,U+65B9,U+65E0,U+65E5,U+65F6,U+660E,U+662F,U+66F4,U+6700,U+6708-6709,U+671F,U+672B-672C,U+673A,U+6761,U+6765,U+6784,U+679C,U+67E5,U+6807,U+6821,U+6837,U+6A21,U+6B21,U+6B63-6B64,U+6BCF,U+6BD4,U+6C42,U+6CD5,U+6CE8,U+6D3B,U+6D4F,U+70B9,U+7136,U+7269,U+7279,U+7387,U+7406,U+751F,U+7528,U+7531,U+7559,U+7684,U+76EE,U+76F4,U+76F8,U+770B,U+777F,U+77E5,U+77E9,U+7801,U+7814,U+7840,U+793A,U+79CD,U+79D1,U+79EF,U+7A0B,U+7A76,U+7A7A,U+7AE0,U+7B14,U+7B2C,U+7B49,U+7B54,U+7B80,U+7B97,U+7BC7,U+7C7B,U+7CFB,U+7D22,U+7EBF,U+7EC3-7EC4,U+7ECF,U+7ED3,U+7EE7,U+7EED,U+7F16,U+7F51,U+8003,U+8005,U+800C,U+80FD,U+81EA,U+884C,U+8868,U+8981,U+89C8,U+89E3,U+8BA1-8BA2,U+8BA8-8BA9,U+8BAD-8BAE,U+8BB0,U+8BB2,U+8BB8,U+8BBA,U+8BBE,U+8BC1,U+8BD5,U+8BE5,U+8BFB,U+8BFE,U+8C03,U+8DF3,U+8DF5,U+8F6C,U+8FC7,U+8FD9,U+8FDB,U+9009,U+901A,U+90E8,U+90FD,U+91CC-91CD,U+91CF,U+95EE,U+95F4,U+9605,U+9635-9636,U+96C6,U+9700,U+9762,U+9879,U+9884,U+9898,U+9A8C,U+9AD8,U+9C81,U+FF08-FF09,U+FF0C,U+FF1A;}
-@font-face{font-family:"LR WenKai";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/reading/wenkai.079c56508589.woff2") format("woff2");unicode-range:U+201C-201D,U+4E48,U+4E8B,U+4E92,U+4EC0,U+4EC5,U+4ECD,U+4ED3,U+4EEC,U+4EFD,U+4F3C,U+4F59,U+4F9D,U+4FE1,U+5019,U+505A,U+5141,U+5148,U+518D,U+5197,U+51B3,U+51CF,U+5224,U+52B1,U+5305,U+5347,U+53C8,U+53EB,U+5404,U+540D,U+5426,U+542B,U+54C1,U+54EA,U+56F4,U+5740,U+589E,U+5907,U+5956,U+5B83,U+5C06,U+5C11,U+5C1D,U+5C31,U+5C3E,U+5DE5,U+5DF1-5DF2,U+5E0C,U+5E26,U+5E93,U+5EFA,U+5F84,U+606F,U+60E9,U+624B,U+624D,U+6253,U+6263,U+627E,U+628A,U+62E9,U+62EC,U+6311,U+6389,U+638C,U+63CF,U+63E1,U+64B0,U+6539,U+653E,U+6599,U+65AD,U+66F2,U+671B,U+6742,U+67D0,U+6838-6839,U+683C,U+6848,U+68AF,U+6B65,U+6BB5,U+6CA1,U+6CBF,U+6D4B,U+6DF1,U+71B5,U+72EC,U+73B0,U+7565,U+76D1,U+7740,U+7763,U+786E,U+79F0,U+7ACB,U+7B56,U+7B5B,U+7EC8,U+7ECD,U+7ED5,U+7F5A,U+7F6E,U+8001,U+8054,U+81C2,U+8282,U+8303,U+83B7,U+864E,U+89C1,U+89C4,U+8BBF,U+8BC4,U+8BC6,U+8BCD,U+8BE2,U+8BF4,U+8C31,U+8C61,U+8D44,U+8D77,U+8DEF,U+8F68,U+8F6E,U+8F83,U+8FD0-8FD1,U+8FD8,U+8FDE,U+8FF0,U+8FF9,U+9053,U+91C7,U+9488,U+952E,U+9650,U+9664,U+96BE,U+9875,U+9F13,U+FF1B;}
+  <style data-reading-fonts>@font-face{font-family:"LR WenKai";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/reading/wenkai.f65f3b9b279f.woff2") format("woff2");unicode-range:U+2014,U+2197,U+3001-3002,U+4E00,U+4E09-4E0B,U+4E0D-4E0E,U+4E14,U+4E1A,U+4E24,U+4E2A,U+4E2D,U+4E3A-4E3B,U+4E49,U+4E4B,U+4E5F-4E60,U+4E86,U+4E8C,U+4E8E,U+4E9B,U+4EA4,U+4EBA,U+4ECB,U+4ECE,U+4EE3-4EE5,U+4EF6,U+4EFB,U+4F1A,U+4F4D,U+4F53,U+4F55,U+4F5C,U+4F7F,U+4F8B,U+4FDD,U+503C,U+5143,U+5165,U+5168,U+516C,U+5171,U+5173,U+5176-5177,U+5185,U+5199,U+51C6,U+51E0,U+51FA,U+5206,U+5217,U+5219,U+521D,U+522B,U+5230,U+524D,U+52A0,U+52A8,U+5316,U+534F,U+5373,U+539F,U+53C2,U+53CA,U+53CD,U+53D1,U+53D6,U+53D8,U+53EA,U+53EF,U+5408,U+540C,U+540E,U+5411,U+548C,U+5668,U+56DB,U+56DE,U+56E0,U+56ED,U+56FE,U+5728,U+5730,U+5747,U+578B,U+57FA,U+5904,U+590D,U+591A,U+5927,U+5982,U+59CB,U+5B50,U+5B66,U+5B8C,U+5B9A,U+5B9E,U+5BB9,U+5BF9,U+5BFC,U+5C0F,U+5E03,U+5E73-5E74,U+5E76,U+5E8F,U+5E94,U+5EA6,U+5F00,U+5F0F,U+5F3A,U+5F53,U+5F55,U+5F62,U+5F97,U+5FAE,U+6027,U+603B,U+610F,U+6210-6211,U+6216,U+6240,U+62A5,U+6309,U+6362,U+636E,U+63A5,U+63A8,U+63D0,U+641C,U+6570,U+6574,U+6587,U+65B0,U+65B9,U+65E0,U+65E5,U+65F6,U+660E,U+662F,U+66F4,U+6700,U+6708-6709,U+671F,U+672B-672C,U+673A,U+6761,U+6765,U+6784,U+679C,U+67E5,U+6807,U+6821,U+6837,U+6A21,U+6B21,U+6B63-6B65,U+6BCF,U+6BD4,U+6C42,U+6CD5,U+6CE8,U+6D3B,U+6D4F,U+70B9,U+7136,U+7269,U+7279,U+7387,U+7406,U+751F,U+7528,U+7531,U+7559,U+7684,U+76EE,U+76F4,U+76F8,U+770B,U+7740,U+777F,U+77E5,U+77E9,U+7801,U+7814,U+7840,U+793A,U+79CD,U+79D1,U+79EF,U+7A0B,U+7A76,U+7A7A,U+7AE0,U+7B14,U+7B2C,U+7B49,U+7B54,U+7B80,U+7B97,U+7BC7,U+7C7B,U+7CFB,U+7D22,U+7EBF,U+7EC3,U+7ECF,U+7ED3,U+7EE7,U+7EED,U+7F16,U+7F51,U+8003,U+8005,U+800C,U+80FD,U+884C,U+8868,U+8981,U+89C8,U+89E3,U+8BA1-8BA2,U+8BA8-8BA9,U+8BAD-8BAE,U+8BB0,U+8BB2,U+8BB8,U+8BBA,U+8BBE,U+8BC1,U+8BD5,U+8BE5,U+8BFB,U+8BFE,U+8C03,U+8DF3,U+8DF5,U+8F6C,U+8FC7,U+8FD9,U+8FDB,U+9009,U+901A,U+90E8,U+90FD,U+91CC-91CD,U+91CF,U+95EE,U+95F4,U+9605,U+9635-9636,U+96C6,U+9700,U+9762,U+9879,U+9898,U+9A8C,U+9AD8,U+9C81,U+FF08-FF09,U+FF0C,U+FF1A;}
+@font-face{font-family:"LR WenKai";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/reading/wenkai.a2ada0646b25.woff2") format("woff2");unicode-range:U+201C-201D,U+4E13,U+4E1C,U+4E32,U+4E48,U+4E8B,U+4E92,U+4EC0,U+4ECD,U+4ED3,U+4ED6,U+4EEC,U+4EFD,U+4F3C,U+4F46,U+4F4F,U+4F60,U+4F9B,U+4FE1,U+5019,U+505A,U+5148,U+518D,U+51B3,U+51B5,U+51CF,U+521A-521B,U+5224,U+5229,U+5236,U+529E,U+52A1,U+52A9,U+52B1,U+5305,U+534A,U+5355,U+5374,U+5386,U+53BB,U+53C8,U+53E6,U+53EB,U+540D,U+5426,U+542B,U+54C1,U+54EA,U+56F0,U+5740,U+589E,U+5907,U+5916,U+592A,U+5931,U+5956,U+597D,U+5B83,U+5C11,U+5C1D,U+5C31,U+5C3E,U+5C4A,U+5C55,U+5DE5,U+5DEE,U+5DF1-5DF2,U+5E26,U+5E2E,U+5E38,U+5E93,U+5EFA,U+5F20,U+5F84,U+5F88,U+5FC3,U+5FC5,U+600E,U+606F,U+6089,U+60C5,U+60E9,U+60F3,U+6253,U+6263,U+627E,U+628A,U+62E9,U+6307,U+6389,U+638C,U+6392,U+63CF,U+63E1,U+64CD,U+6539,U+65AD,U+6613,U+672A,U+67D0,U+6838-6839,U+683C,U+6848,U+68C0,U+6BB5,U+6CA1,U+6CBF,U+6D4B,U+6D88,U+6DF1,U+6E90,U+6F0F,U+719F,U+71B5,U+72EC,U+731C,U+73B0,U+76D1,U+7763,U+786E,U+79F0,U+7B5B,U+7CCA,U+7EC4,U+7EC8,U+7ECD,U+7ED8-7ED9,U+7F5A,U+8054,U+81EA,U+81F4,U+8282,U+8303,U+83B7,U+878D,U+8861,U+897F,U+89C1,U+89C4,U+8BA4,U+8BC4,U+8BC6,U+8BCD,U+8BE2,U+8BED,U+8BF4,U+8BF7,U+8C01,U+8C31,U+8C61,U+8D25,U+8D2F,U+8D39,U+8D70,U+8D77,U+8DDF,U+8DEF,U+8F68,U+8F6E,U+8F83,U+8FD1,U+8FD8,U+8FDE,U+8FF0,U+8FF9,U+8FFD,U+9010,U+9047,U+9053,U+907F,U+90BB,U+9519,U+952E,U+95E8,U+9645,U+9650,U+9664,U+96BE,U+9760,U+9875,U+987A,U+9884,U+9988,U+9996,U+9AA4,U+9F13,U+FF1B,U+FF1F;}
 @font-face{font-family:"LR Academic Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url("/fonts/reading/ui.048b3f55be9d.woff2") format("woff2");unicode-range:U+2191,U+2193,U+4E00,U+4E0D,U+4E2A,U+4EBA,U+4ECB,U+4F4D,U+5165,U+5173,U+53CB,U+5730,U+5BA2,U+5F00,U+5F55,U+6253,U+62E9,U+6587,U+6700,U+672C,U+6B21,U+76EE,U+777F,U+7AE0,U+7B80,U+89C8,U+8BA1,U+8BB0,U+8BBF,U+8FD1,U+9009,U+91CF,U+94FE,U+95ED-95EE,U+9884,U+9C81;}
-@font-face{font-family:"LR Academic Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url("/fonts/reading/ui.48572a470e1e.woff2") format("woff2");unicode-range:U+3002,U+4E2D,U+4E60,U+4E86,U+4ECE,U+4EE3,U+4F3C,U+5148,U+518D,U+51C6,U+5206,U+52B1,U+5316,U+5347,U+548C,U+54EA,U+5728,U+5747,U+578B,U+5907,U+591A,U+5956,U+5B50,U+5B66,U+5C11,U+5C31,U+5E26,U+5E73,U+5EA6,U+5F3A,U+6263,U+636E,U+63D0,U+641C,U+6570,U+6765,U+67E5,U+6848,U+6A21,U+6B65,U+70B9,U+767E,U+7684,U+76F8,U+7801,U+7A0B,U+7B54,U+7D22,U+7EC3,U+8981,U+8BAD,U+8BC1,U+8D8A,U+9053,U+90E8,U+91CC,U+9664,U+96C6,U+9700,U+9898,U+9AD8,U+FF0C;}</style>
+@font-face{font-family:"LR Academic Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url("/fonts/reading/ui.866e8175eb20.woff2") format("woff2");unicode-range:U+3002,U+4E0B,U+4E2D,U+4E48,U+4E4B,U+4E5F-4E60,U+4EC0,U+4ECE,U+4EE3,U+4EE5,U+5148,U+5177,U+518D,U+51C6,U+5206,U+5230,U+52B1,U+5316,U+53D8,U+53EF,U+5408,U+540E,U+54EA,U+578B,U+5907,U+591A,U+5956,U+59CB,U+5B66,U+5B83,U+5B8C,U+5C55,U+5DE5,U+5F88,U+6210,U+6263,U+6389,U+63D0,U+641C,U+6709,U+67E5,U+6A21,U+6B65,U+6CA1,U+70B9,U+73B0,U+767E,U+7684,U+770B,U+7801,U+793A,U+7B54,U+7D22,U+7EC3,U+7ED9,U+7EED,U+80FD,U+8303,U+8868,U+8981,U+8BA9,U+8BAD,U+8BC1,U+8BFB,U+8D8A,U+8DB3,U+8FD8,U+8FDB,U+8FDE,U+9053,U+90E8,U+91CC-91CD,U+9700,U+9898,U+9AD8,U+FF0C;}</style>
   
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
@@ -207,12 +205,17 @@
   <nav class="reading-breadcrumbs" aria-label="文章位置">
     <ol><li><a href="/">个人简介</a></li><li><a href="/notes/">文章</a></li><li><a href="/notes/#research">研究笔记</a></li></ol>
   </nav>
-  <h1>DeepDive：让模型学会搜索和查证</h1>
+  <h1>DeepDive：让模型沿着线索搜索和查证</h1>
   
   
-  <p><time datetime="2025-09-15">2025.09.15</time><span class="reading-updated"><span aria-hidden="true"> · </span>更新于 <time datetime="2026-11-28">2026.11.28</time></span><span aria-hidden="true"> · </span>
+  <p class="reading-note-meta">
+    <span class="reading-paper-date">论文首次公开 <time datetime="2025-09-12" data-date-kind="paper">2025.09.12</time></span>
+    <span class="reading-updated">解读更新于 <time datetime="2026-12-06">2026.12.06</time></span>
+    
 <span class="reading-byline"><a class="reading-author" href="/" rel="author" lang="zh-CN" hreflang="zh-CN" title="鲁睿的中文主页">鲁睿</a> <a class="reading-author" href="/en/" rel="author" lang="en" hreflang="en" title="Rui Lu’s English profile">Rui Lu</a></span>
-<span class="reading-views" id="busuanzi_container_page_pv"><span aria-hidden="true"> · </span><span id="busuanzi_value_page_pv">—</span> <span data-edit-field="interface:article_views.zh">次阅读</span></span></p>
+
+    <span class="reading-views" id="busuanzi_container_page_pv"><span id="busuanzi_value_page_pv">—</span> <span data-edit-field="interface:article_views.zh">次阅读</span></span>
+  </p>
   
 </header>
 <div class="container-fluid nopadding-x">
@@ -230,108 +233,99 @@
             
             <details class="reading-toc-mobile" data-reading-toc>
               <summary><span data-edit-field="interface:article_toc.zh">文章目录</span></summary>
-              <nav aria-label="文章目录"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%85%88%E5%87%86%E5%A4%87%E9%9C%80%E8%A6%81%E5%A4%9A%E6%AC%A1%E6%9F%A5%E8%AF%81%E7%9A%84%E9%A2%98%E7%9B%AE"><span class="reading-toc-text">先准备需要多次查证的题目</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%86%8D%E8%AE%AD%E7%BB%83%E6%A8%A1%E5%9E%8B%E4%B8%80%E6%AD%A5%E6%AD%A5%E6%90%9C%E7%B4%A2%E7%AD%94%E6%A1%88"><span class="reading-toc-text">再训练模型一步步搜索答案</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%E5%B8%A6%E6%9D%A5%E4%BA%86%E5%A4%9A%E5%B0%91%E6%8F%90%E5%8D%87"><span class="reading-toc-text">强化学习带来了多少提升</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E4%BB%A3%E7%A0%81%E5%92%8C%E6%95%B0%E6%8D%AE%E5%9C%A8%E5%93%AA%E9%87%8C"><span class="reading-toc-text">代码和数据在哪里</span></a></li></ol></nav>
+              <nav aria-label="文章目录"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#training-data"><span class="reading-toc-text">先准备需要连续查证的题目</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#learning-to-search"><span class="reading-toc-text">先看示范，再学习选择下一步</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#query-penalty"><span class="reading-toc-text">搜索很多次，也可能没有进展</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#results"><span class="reading-toc-text">训练之后，表现有什么变化</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#code-and-data"><span class="reading-toc-text">从哪里开始读代码</span></a></li></ol></nav>
             </details>
             
             <div class="markdown-body">
               
-              <p>DeepDive
-是我和合作者关于深度搜索的一项工作。我们希望模型面对复杂问题时，能自己搜索资料、阅读网页，沿着找到的线索继续查证，直到得出答案。</p>
-<p>我们从两件事入手：<strong>先准备需要多次查证的训练题目，再训练模型一步步搜索答案。</strong>
-训练过程中，还会根据搜索词的相似程度扣除奖励，鼓励模型减少重复查询。</p>
-<p><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2509.10446">论文：arXiv:2509.10446</a>
-· <a target="_blank" rel="noopener" href="https://github.com/THUDM/DeepDive">GitHub 代码</a> · <a
-target="_blank" rel="noopener" href="https://huggingface.co/datasets/zai-org/DeepDive">Hugging Face
-数据集</a></p>
-<h2 id="先准备需要多次查证的题目">先准备需要多次查证的题目</h2>
-<p>训练题目来自知识图谱。知识图谱记录了人物、作品、奖项等信息，以及它们之间的关系。例如，一个人参与过哪部作品，这部作品又获得过什么奖，都可以连起来，成为一道问题的线索。</p>
+              <p>有些问题，即使能上网，也很难一下子查到答案。比如，题目只描述了一个奖项和某一届获奖作品的特点，却要问作品作者出生在哪一年。你得先找到作品，再确认作者，最后核对年份。前一次搜索找到的内容，会决定下一次该查什么。</p>
+<p>这是一个简化的例子，但它说明了我们做 DeepDive
+时面对的困难：<strong>给模型一个搜索工具，还不足以让它完成连续查证。</strong>
+我们需要让它学会根据刚读到的信息，选择下一步行动。</p>
+<p><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2509.10446">论文</a> · <a
+target="_blank" rel="noopener" href="https://github.com/THUDM/DeepDive">代码</a> · <a
+target="_blank" rel="noopener" href="https://huggingface.co/datasets/zai-org/DeepDive">数据集</a> · <a
+href="/en/notes/deepdive/">English</a></p>
+<h2 id="training-data">先准备需要连续查证的题目</h2>
+<p>训练这样的模型，首先会遇到数据问题。许多问答题把人名、作品名直接写了出来，一次搜索就能得到答案。模型即使把这些题做得很好，也未必学会了如何跟进模糊的线索。请人专门编写难题、反复核查答案，又很费时间。</p>
+<p>我们从知识图谱出发。可以把它理解为一张相连的事实表：某部作品由谁创作、获得过什么奖，作者又有哪些个人信息。这些关系能提供两样东西：一串可以追查的线索，以及有出处的答案。</p>
+<p>构建题目时，先沿着图谱中的关系选出一条路径，再把其中一部分名称、日期改成间接描述。比如把作品名换成它的获奖经历。问题的答案则取自路径末尾的已知信息。这样，我们在出题时掌握完整关系，答题的模型却需要自己把线索逐步找回来。</p>
+<figure class="research-note-figure research-explainer">
+<a class="research-note-image" href="/img/research/notes/deepdive-clues-zh.svg" target="_blank" rel="noopener noreferrer">
+<picture>
+<source media="(max-width: 600px)" srcset="/img/research/notes/deepdive-clues-zh-mobile.svg" width="400" height="720">
+<img src="/img/research/notes/deepdive-clues-zh.svg" alt="示意：出题时已有作品、作者和出生年份之间的关系；问题只给出作品的间接线索，答题时需要逐步查回这些关系。" width="760" height="440" loading="lazy" decoding="async">
+</picture> </a>
+<figcaption>
+图 1 ·
+从已知事实构建需要连续查证的问题。图中是简化示意，具体路径构建见<a target="_blank" rel="noopener" href="https://arxiv.org/html/2509.10446v2#S2.SS1">论文第
+2.1 节</a>。
+</figcaption>
+</figure>
+<p>路径也需要筛选。关联太少，容易走不下去；关联过多，可能选到过于常见、容易直接猜到的对象。我们限制候选对象的关联数量，并用模型检查相邻线索是否连贯。生成问题后，再让一个带搜索工具的模型尝试四次，只保留四次都未答对的题目。这能筛出对这个模型仍有难度的问题。</p>
+<p>论文第 3.1 节的实验使用 <strong>3,250 道问答</strong>：1,016
+道用于准备示范，2,234
+道用于后续强化学习。前一部分经过多次作答和筛选，得到 858
+条搜索、阅读和回答的示范记录。</p>
+<h2 id="learning-to-search">先看示范，再学习选择下一步</h2>
+<p>有了题目，还要让模型学会怎样做。我们先用这些示范进行监督微调，让它熟悉三种操作：搜索关键词、点开搜索结果、直接打开网址。一次任务中所有的搜索、阅读和作答记录，合起来称为一条“轨迹”。</p>
+<p>看过示范之后，模型仍会遇到新情况：搜索结果没有预想的信息，网页只给了一半线索，或者不同来源的说法不一致。这时，它需要根据当前情况决定下一步，而不只是记住示范中的操作顺序。</p>
+<p>因此，第二阶段让模型对同一道题尝试多次，每次都实际调用工具，再比较这些尝试的得分。格式正确、最终答案通过核验的尝试可以获得正确性奖励；模型根据同一组尝试的相对表现更新。这个训练方法叫多轮
+GRPO。“多轮”指的是一次作答中包含多次搜索和阅读，而不是只生成一段答案。</p>
+<figure class="research-note-figure research-explainer">
+<a class="research-note-image" href="/img/research/notes/deepdive-learning-zh.svg" target="_blank" rel="noopener noreferrer">
+<picture>
+<source media="(max-width: 600px)" srcset="/img/research/notes/deepdive-learning-zh-mobile.svg" width="400" height="720">
+<img src="/img/research/notes/deepdive-learning-zh.svg" alt="先从示范中学习工具用法，再对同一道题尝试多种搜索过程；核验答案和调用格式，并按查询重复程度扣分，最后更新模型。" width="760" height="480" loading="lazy" decoding="async">
+</picture> </a>
+<figcaption>
+图 2 ·
+一次训练怎样利用完整的搜索过程。每次尝试都可以多次搜索、阅读；图中的几条路径只是示意。
+</figcaption>
+</figure>
+<h2 id="query-penalty">搜索很多次，也可能没有进展</h2>
+<p>只看最后答没答对，还会漏掉一种问题：模型可能反复搜索相近的关键词，一直得到差不多的内容。调用次数多了，并不表示它找到了更多线索。</p>
 <p>DeepDive
-沿着这些关系选出一条路径，将部分名称、日期改写成间接描述，再生成问题。标准答案从路径末尾的已知信息中选取，例如某个人的出生年份。回答时，模型需要先判断线索说的是哪个人、哪部作品等，再查找下一条线索。选择路径时，我们会筛掉关联过多或过少的候选对象，并让模型判断下一步是否与已有线索相关。</p>
-<figure class="research-note-figure">
-<a class="research-note-image" href="/img/research/deepdive.svg" target="_blank" rel="noopener noreferrer">
-<img src="/img/research/deepdive.svg" alt="DeepDive 从知识图谱中选择相连的信息，改写线索，再生成训练问题和答案" width="878" height="266" loading="lazy" decoding="async" data-article-image="">
-</a>
+因此加了一项查询重复惩罚。对一次作答中的搜索词两两比较，计算它们有多少词重合，再取平均；<strong>重合越多，从奖励中扣掉的部分越多。</strong>
+用到的指标叫 Jaccard
+相似度：共同出现的词数，除以两次查询合起来的不同词数。</p>
+<p>比如两次查询只是调换了词序，它们的词集合仍然相同。模型不能靠换个排列就避开扣分。相反，找到作品名后继续查询作者，词语重合可能会减少。这项设计鼓励它调整搜索内容，但只衡量词语重合，并不能直接判断新查询是否找到了新证据。最终答案仍然需要核验。</p>
+<h2 id="results">训练之后，表现有什么变化</h2>
+<p>在完整的 BrowseComp 评测中，DeepDive-32B 的准确率从监督微调后的
+<strong>9.5% 提高到 15.3%</strong>，增加了 <strong>5.8
+个百分点</strong>。</p>
+<figure class="research-note-figure research-explainer">
+<a class="research-note-image" href="/img/research/notes/deepdive-results-zh.svg" target="_blank" rel="noopener noreferrer">
+<picture>
+<source media="(max-width: 600px)" srcset="/img/research/notes/deepdive-results-zh-mobile.svg" width="400" height="450">
+<img src="/img/research/notes/deepdive-results-zh.svg" alt="BrowseComp 完整评测：仅监督微调准确率 9.5%，加入多轮强化学习后 15.3%，增加 5.8 个百分点；横轴从零开始。" width="760" height="370" loading="lazy" decoding="async">
+</picture> </a>
 <figcaption>
-从知识图谱构建训练题目的过程。<a target="_blank" rel="noopener" href="https://arxiv.org/html/2509.10446v2#S2.F3">论文图
-3</a>。
+图 3 · 根据<a target="_blank" rel="noopener" href="https://arxiv.org/html/2509.10446v2#S3.T1">论文表
+1</a>重绘。使用全部 1,266 道题，最多 128
+轮交互，结果为两次评测的平均值。
 </figcaption>
 </figure>
-<p>接着筛选题目：让一个能使用搜索工具的模型对每道题尝试四次，只保留四次都没答对的问题。这一步用来挑出对该模型仍有难度的训练题目。</p>
-<p>最终，我们从 KILT 和 AMiner 两个知识图谱构建了 <strong>3,250
-道问答</strong>。其中，1,016 道用于准备监督微调数据，2,234
-道用于强化学习。在监督微调部分，通过多次尝试和筛选，得到 858
-条包含搜索、阅读和作答过程的示范记录。数据规模见<a
-target="_blank" rel="noopener" href="https://arxiv.org/html/2509.10446v2#S3.SS1">论文第 3.1
-节</a>。</p>
-<h2 id="再训练模型一步步搜索答案">再训练模型一步步搜索答案</h2>
-<p>模型能做三件事：搜索关键词、打开搜索结果，以及直接访问网址。读完网页后，它会决定继续查什么，最后提交答案。一次回答中的搜索、阅读和作答记录，就是训练时用到的“搜索轨迹”。</p>
-<p>训练分两步。先让模型学习前面的示范记录，掌握工具的使用方式，这一步叫监督微调。再用多轮
-GRPO
-进行强化学习：针对同一个问题，让模型尝试多次，比较这些尝试的得分，再据此更新模型。工具调用格式正确、最终答案通过核验，才能获得正确性奖励。</p>
-<p>我们还希望减少重复查询。比如，模型反复用一组相近的关键词搜索，得到的可能还是同样的信息。DeepDive
-会比较一次回答里各次查询的关键词：<strong>平均相似程度越高，从奖励中扣除的部分就越多。</strong>
-论文把这个做法称为“查询冗余惩罚”。</p>
-<p>计算时，先把两次查询的关键词放在一起，重复的词只算一次；再看这些词中，有多大比例同时出现在两次查询中。这个比例就是
-Jaccard
-相似度。我们对一次回答中的查询两两比较、取平均，再据此计算扣除的奖励。这个设计鼓励模型根据新线索调整搜索词，减少围绕同一组关键词反复尝试。</p>
-<h2 id="强化学习带来了多少提升">强化学习带来了多少提升</h2>
-<p><a target="_blank" rel="noopener" href="https://openai.com/index/browsecomp/">BrowseComp</a> 是
-OpenAI 推出的深度搜索评测，包含 1,266
-道需要在网上查找线索的问题。我们用它比较 DeepDive-32B
-在两个训练阶段的表现。</p>
-<p>下表采用<a target="_blank" rel="noopener" href="https://arxiv.org/html/2509.10446v2#S3.T1">论文
-arXiv v2 表 1</a>中的结果：</p>
-<table>
-<thead>
-<tr>
-<th>模型</th>
-<th style="text-align: right;">BrowseComp 准确率</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>DeepDive-32B，仅监督微调</td>
-<td style="text-align: right;">9.5%</td>
-</tr>
-<tr>
-<td>DeepDive-32B，加入多轮强化学习</td>
-<td style="text-align: right;"><strong>15.3%</strong></td>
-</tr>
-</tbody>
-</table>
-<p>加入强化学习后，准确率从 9.5% 提高到 <strong>15.3%</strong>，增加了
-<strong>5.8 个百分点</strong>。这组实验使用全部 1,266 道题，最多允许 128
-轮交互；重复评测两次，再取平均准确率。</p>
-<figure class="research-note-figure">
-<a class="research-note-image" href="/img/research/deepdive-results.svg" target="_blank" rel="noopener noreferrer">
-<img src="/img/research/deepdive-results.svg" alt="DeepDive 实验结果：训练中的工具调用次数、提高工具调用次数上限后的表现，以及强化学习前后的准确率" width="399" height="126" loading="lazy" decoding="async" data-article-image="">
-</a>
-<figcaption>
-论文图
-1：训练中的工具调用次数、提高调用次数上限后的表现，以及强化学习前后的准确率。实验设置见<a target="_blank" rel="noopener" href="https://arxiv.org/html/2509.10446v2#S3">实验章节</a>。
-</figcaption>
-</figure>
-<p>论文还测试了两种做法：提高每次回答可调用工具的次数上限；让模型针对同一问题独立作答多次，再从中选择一个答案。部分训练曲线、训练设置对比和多次独立作答的实验使用
-<strong>BrowseComp-266 子集</strong>，也就是从完整评测集中选出的 266
-道题。</p>
-<p>论文<a target="_blank" rel="noopener" href="https://arxiv.org/html/2509.10446v2#S4">第 4
-节</a>还介绍了由人和模型共同出题、核查答案的方法。这两类数据也用于
-GLM-4.5
-的后训练，也就是在已有模型的基础上继续训练，让它进一步学习搜索和答题。</p>
-<h2 id="代码和数据在哪里">代码和数据在哪里</h2>
-<p>代码和数据已公开，可以从这里查看：</p>
+<p>这组比较展示的是加入整个强化学习阶段后的变化。要单独看重复查询惩罚的作用，需要读第
+3.4 节的消融实验：在 BrowseComp-266
+子集上，加入惩罚后，后期准确率有所提高，平均工具调用次数也减少了。完整评测与这个子集的分数应分别阅读。</p>
+<p>对我来说，这项工作的重点是把题目和训练过程一起设计：题目需要连续查证，训练就给模型连续查证的机会，再通过结果和查询重复程度提供反馈。模型仍可能选错线索或核验失败，15.3%
+的准确率也说明这类问题还有很大的改进空间。</p>
+<h2 id="code-and-data">从哪里开始读代码</h2>
 <ul>
-<li><a target="_blank" rel="noopener" href="https://github.com/THUDM/DeepDive">GitHub
-代码仓库</a>：包括构建训练数据和训练模型的代码。运行训练可以从 <a
-target="_blank" rel="noopener" href="https://github.com/THUDM/DeepDive/blob/main/training/README.md">training/README.md</a>
-开始。</li>
-<li><a target="_blank" rel="noopener" href="https://huggingface.co/datasets/zai-org/DeepDive">Hugging
-Face
-数据集</a>：查看训练问答，以及模型搜索、阅读网页和作答的示范记录。</li>
+<li>想看题目如何生成，可以从 <a
+target="_blank" rel="noopener" href="https://github.com/THUDM/DeepDive">DeepDive 仓库</a>和<a
+target="_blank" rel="noopener" href="https://huggingface.co/datasets/zai-org/DeepDive">公开数据集</a>开始。</li>
+<li>想看搜索工具如何接入训练，可以从 <a
+target="_blank" rel="noopener" href="https://github.com/THUDM/DeepDive/blob/main/training/README.md">training/README.md</a>开始。</li>
+<li>想核对训练规模、评测方式和其他实验，可以阅读<a
+target="_blank" rel="noopener" href="https://arxiv.org/html/2509.10446v2#S3">论文第 3 节</a>。第 4
+节另外介绍了人和模型共同出题的数据构建方式。</li>
 </ul>
-<p>本文依据<a target="_blank" rel="noopener" href="https://arxiv.org/html/2509.10446v2">论文 arXiv
-v2</a>撰写。代码的使用方式见仓库说明。更多研究工作可以在<a
-href="/#research">我的个人主页</a>查看。</p>
+<p>我是<a href="/">鲁睿</a>，DeepDive
+的共同第一作者。如果你关心如何从结果判断中间步骤是否有帮助，可以接着读
+<a href="/notes/treerl/">TreeRL</a>；从交互示范开始训练的做法，则在 <a
+href="/notes/agenttuning/">AgentTuning</a> 中展开。</p>
 
               
             </div>
@@ -342,9 +336,9 @@ href="/#research">我的个人主页</a>查看。</p>
   <div class="reading-next-grid">
     
     
-      <a class="reading-next-card" href="/notes/treerl/"><small>2026.12</small><strong>TreeRL：树搜索如何帮助大模型强化学习</strong><p>在不确定的位置尝试不同的推理路径，再用这些路径的结果，为强化学习提供更细的反馈。</p><span aria-hidden="true">↗</span></a>
+      <a class="reading-next-card" href="/notes/treerl/"><small>论文 · 2025.06</small><strong>TreeRL：怎样从最终答案学到中间步骤</strong><p>答案答错了，不代表前面的每一步都错了。TreeRL 通过尝试不同的后续解法，给中间步骤更具体的反馈。</p><span aria-hidden="true">↗</span></a>
     
-      <a class="reading-next-card" href="/notes/agenttuning/"><small>2026.12</small><strong>AgentTuning：用交互记录训练大模型的智能体能力</strong><p>从经过筛选的任务交互记录出发，结合通用对话数据，让模型学习选择操作、读取反馈并继续完成任务。</p><span aria-hidden="true">↗</span></a>
+      <a class="reading-next-card" href="/notes/agenttuning/"><small>论文 · 2023.10</small><strong>AgentTuning：让模型学会操作，也学会看反馈</strong><p>页面反馈和预想不一样，下一步该怎么办？AgentTuning 从操作与反馈的示范出发，训练能继续完成任务的模型。</p><span aria-hidden="true">↗</span></a>
     
       <a class="reading-next-card" href="/notes/llm-reasoning/"><small>2025.07</small><strong>大模型推理论文笔记：强化学习、熵与推理时计算</strong><p>大模型推理论文阅读笔记，记录强化学习中的熵变化、PPO 与 GRPO、过程奖励，以及推理时计算和工具使用。按阅读月份整理方法、公式与原论文图表。</p><span aria-hidden="true">↗</span></a>
     
@@ -419,7 +413,7 @@ href="/#research">我的个人主页</a>查看。</p>
     
     <div class="license-title">
       
-      <a href="https://learningrate1.com/notes/deepdive/">DeepDive：让模型学会搜索和查证</a>
+      <a href="https://learningrate1.com/notes/deepdive/">DeepDive：让模型沿着线索搜索和查证</a>
       
     </div>
     
@@ -458,9 +452,9 @@ href="/#research">我的个人主页</a>查看。</p>
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/notes/treerl/" title="TreeRL：树搜索如何帮助大模型强化学习">
+                      <a href="/notes/treerl/" title="TreeRL：怎样从最终答案学到中间步骤">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">TreeRL：树搜索如何帮助大模型强化学习</span>
+                        <span class="hidden-mobile">TreeRL：怎样从最终答案学到中间步骤</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -516,9 +510,6 @@ href="/#research">我的个人主页</a>查看。</p>
 
   
 
-
-
-  
 
 
 
@@ -816,14 +807,6 @@ href="/#research">我的个人主页</a>查看。</p>
       window.anchors.options.class = 'anchorjs-link-left';
     }
     window.anchors.add(res.join(', '));
-  });
-</script>
-
-
-  
-<script>
-  Fluid.utils.createScript('/lib/fancybox/jquery.fancybox.min.js', function() {
-    Fluid.plugins.fancyBox();
   });
 </script>
 

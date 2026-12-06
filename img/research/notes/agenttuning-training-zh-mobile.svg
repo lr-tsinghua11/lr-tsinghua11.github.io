@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="660" viewBox="0 0 400 660" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">混合交互示范与通用对话</title><desc id="desc">AgentInstruct 交互示范与 ShareGPT 通用对话用于 Llama 2 Chat 的监督微调，得到 AgentLM 7B、13B 和 70B。方框大小不表示数据比例。</desc>
+<style>
+:root{--bg:#f4f7fc;--card:#ffffff;--ink:#253954;--muted:#536982;--line:#d4e0ee;--arrow:#849cb9;--blue:#4775bd;--soft:#e5eefc;--gray:#9aabc0;--green:#367a66}
+@media(prefers-color-scheme:dark){:root{--bg:#172332;--card:#202f42;--ink:#e9f0fa;--muted:#b6c6dc;--line:#43576e;--arrow:#91aac7;--blue:#86aff1;--soft:#293e5a;--gray:#718aa9;--green:#8ac8b4}}
+text{font-family:Arial, "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;fill:var(--ink)}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="var(--arrow)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="1" y="1" width="398" height="658" rx="18" fill="var(--bg)" stroke="var(--line)"/>
+<text x="28" y="43" font-size="26" font-weight="600" text-anchor="start" style="fill:var(--ink)">让两类示范一起参与训练</text>
+<rect x="32" y="109" width="336" height="100" rx="12" fill="var(--card)" stroke="var(--line)"/>
+<text x="52" y="144" font-size="25" font-weight="600" text-anchor="start" style="fill:var(--ink)">AgentInstruct</text>
+<text x="52" y="182" font-size="20" font-weight="400" text-anchor="start" style="fill:var(--muted)">1,866 条筛选后的交互记录</text>
+<rect x="32" y="241" width="336" height="100" rx="12" fill="var(--card)" stroke="var(--line)"/>
+<text x="52" y="276" font-size="25" font-weight="600" text-anchor="start" style="fill:var(--ink)">ShareGPT</text>
+<text x="52" y="314" font-size="20" font-weight="400" text-anchor="start" style="fill:var(--muted)">通用指令与对话</text>
+<path d="M 368 159 L 382 159 L 382 369 L 200 369 L 200 389" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M 200 347 L 200 389" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="32" y="401" width="336" height="94" rx="12" fill="var(--soft)" stroke="var(--line)"/>
+<text x="200" y="435" font-size="22" font-weight="600" text-anchor="middle" style="fill:var(--blue)">监督式指令微调</text>
+<text x="200" y="473" font-size="24" font-weight="400" text-anchor="middle" style="fill:var(--ink)">Llama 2 Chat</text>
+<path d="M 200 501 L 200 525" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="32" y="537" width="336" height="86" rx="12" fill="var(--card)" stroke="var(--line)"/>
+<text x="200" y="571" font-size="27" font-weight="600" text-anchor="middle" style="fill:var(--ink)">AgentLM</text>
+<text x="200" y="607" font-size="22" font-weight="400" text-anchor="middle" style="fill:var(--muted)">7B · 13B · 70B</text>
+</svg>

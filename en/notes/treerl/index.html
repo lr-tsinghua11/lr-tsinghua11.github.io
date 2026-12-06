@@ -15,20 +15,20 @@
   <meta name="theme-color" content="#2f4154">
   <meta name="author" content="鲁睿 Rui Lu">
   <meta name="keywords" content="鲁睿,Rui Lu,KEG,GLM,Deep Search,Agentic RL,多智能体">
-  <meta name="description" content="Rui Lu explains TreeRL&#39;s entropy-guided branching, process supervision from on-policy search trees, and where to find the sampling and training code.">
+  <meta name="description" content="Rui Lu explains TreeRL with diagrams: where to branch, how final answers provide feedback for earlier steps, and what the results and compute costs show.">
   <meta name="robots" content="max-image-preview:large">
   
   
   
     <meta property="og:type" content="article">
-    <meta property="og:title" content="TreeRL: On-Policy Tree Search for LLM Training | Rui Lu">
-    <meta property="og:description" content="Rui Lu explains TreeRL&#39;s entropy-guided branching, process supervision from on-policy search trees, and where to find the sampling and training code.">
+    <meta property="og:title" content="TreeRL: Learning Which Reasoning Steps Help | Rui Lu">
+    <meta property="og:description" content="Rui Lu explains TreeRL with diagrams: where to branch, how final answers provide feedback for earlier steps, and what the results and compute costs show.">
     <meta property="og:url" content="https://learningrate1.com/en/notes/treerl/">
     <meta property="og:site_name" content="鲁睿 Rui Lu · Learning_rate">
     <meta property="og:locale" content="en_US">
     
-      <meta property="og:image" content="https://learningrate1.com/img/social/1c7aa6d153ac7320b19b.png">
-      <meta property="og:image:alt" content="TreeRL: On-Policy Tree Search for LLM Training">
+      <meta property="og:image" content="https://learningrate1.com/img/social/0261ead365ec33fdf7cc.png">
+      <meta property="og:image:alt" content="TreeRL: Learning Which Reasoning Steps Help">
       
         <meta property="og:image:width" content="1200">
         <meta property="og:image:height" content="630">
@@ -36,22 +36,22 @@
       <meta property="og:image:type" content="image/png">
     
     <meta property="article:published_time" content="2026-12-06T11:20:46.000Z">
-    <meta property="article:modified_time" content="2026-12-06T11:20:46.000Z">
+    <meta property="article:modified_time" content="2026-12-06T14:14:02.000Z">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:creator" content="@lru43402768">
-    <meta name="twitter:title" content="TreeRL: On-Policy Tree Search for LLM Training | Rui Lu">
-    <meta name="twitter:description" content="Rui Lu explains TreeRL&#39;s entropy-guided branching, process supervision from on-policy search trees, and where to find the sampling and training code.">
+    <meta name="twitter:title" content="TreeRL: Learning Which Reasoning Steps Help | Rui Lu">
+    <meta name="twitter:description" content="Rui Lu explains TreeRL with diagrams: where to branch, how final answers provide feedback for earlier steps, and what the results and compute costs show.">
     
-      <meta name="twitter:image" content="https://learningrate1.com/img/social/1c7aa6d153ac7320b19b.png">
-      <meta name="twitter:image:alt" content="TreeRL: On-Policy Tree Search for LLM Training">
+      <meta name="twitter:image" content="https://learningrate1.com/img/social/0261ead365ec33fdf7cc.png">
+      <meta name="twitter:image:alt" content="TreeRL: Learning Which Reasoning Steps Help">
     
   
   
   <link rel="canonical" href="https://learningrate1.com/en/notes/treerl/">
   <link rel="alternate" type="application/atom+xml" title="鲁睿 Rui Lu · Learning_rate" href="/atom.xml">
   <link rel="alternate" hreflang="zh-CN" href="https://learningrate1.com/notes/treerl/"><link rel="alternate" hreflang="en" href="https://learningrate1.com/en/notes/treerl/"><link rel="alternate" hreflang="x-default" href="https://learningrate1.com/notes/treerl/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://learningrate1.com/#rui-lu","name":"Rui Lu","givenName":"Rui","familyName":"Lu","alternateName":["鲁睿","Rui Lu (鲁睿)","Learning_rate"],"url":"https://learningrate1.com/","image":"https://learningrate1.com/img/profile/avatar.webp","email":"lu-r21@mails.tsinghua.edu.cn","mainEntityOfPage":[{"@id":"https://learningrate1.com/#page"},{"@id":"https://learningrate1.com/en/#page"}],"sameAs":["https://scholar.google.com/citations?user=-MGuqDcAAAAJ","https://github.com/lr-tsinghua11","https://twitter.com/lru43402768","https://www.zhihu.com/people/er-ji-yi-4"],"jobTitle":"Ph.D. student in Computer Science","affiliation":[{"@type":"CollegeOrUniversity","name":"Tsinghua University","url":"https://www.tsinghua.edu.cn/"},{"@type":"Organization","name":"Knowledge Engineering Group (KEG), Tsinghua University","url":"https://keg.cs.tsinghua.edu.cn/"}],"alumniOf":{"@type":"CollegeOrUniversity","name":"Tsinghua University"},"hasCredential":{"@type":"EducationalOccupationalCredential","name":"Bachelor of Science in Mathematics and Physics; Bachelor of Engineering in Software Engineering","credentialCategory":"Bachelor's degree","recognizedBy":{"@type":"CollegeOrUniversity","name":"Tsinghua University"}},"knowsAbout":["LLM post-training","Deep Search","Multi-turn agentic reinforcement learning","Multi-agent collaboration","Terminal agents","AI for Science"],"description":"I am Rui Lu (鲁睿), a second-year Ph.D. student in the Knowledge Engineering Group (KEG), Department of Computer Science and Technology, Tsinghua University, advised by Prof. Yuxiao Dong. I have worked on LLM training at Z.ai since 2023. As a core contributor to GLM-4.5 / GLM-5, I work on LLM post-training to improve the models' deep-search capabilities. I study multi-turn agentic reinforcement learning and multi-agent collaboration. I am currently studying terminal agents and am also interested in applying LLMs to scientific research (AI for Science). Feel free to get in touch on WeChat (ID: learning_rate)!"},{"@type":"WebSite","@id":"https://learningrate1.com/#website","url":"https://learningrate1.com/","name":"鲁睿 Rui Lu · Learning_rate","alternateName":"Learning_rate","inLanguage":["zh-CN","en"],"author":{"@id":"https://learningrate1.com/#rui-lu"}},{"@type":"BreadcrumbList","@id":"https://learningrate1.com/en/notes/treerl/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Profile","item":"https://learningrate1.com/en/"},{"@type":"ListItem","position":2,"name":"Notes","item":"https://learningrate1.com/en/notes/"},{"@type":"ListItem","position":3,"name":"Research Notes","item":"https://learningrate1.com/en/notes/#research"}]},{"@type":"BlogPosting","@id":"https://learningrate1.com/en/notes/treerl/#article","url":"https://learningrate1.com/en/notes/treerl/","mainEntityOfPage":{"@id":"https://learningrate1.com/en/notes/treerl/#page"},"headline":"TreeRL: On-Policy Tree Search for LLM Training","description":"Rui Lu explains TreeRL's entropy-guided branching, process supervision from on-policy search trees, and where to find the sampling and training code.","image":"https://learningrate1.com/img/social/1c7aa6d153ac7320b19b.png","inLanguage":"en","author":{"@id":"https://learningrate1.com/#rui-lu"},"articleSection":"研究笔记","citation":{"@type":"ScholarlyArticle","name":"TreeRL: LLM Reinforcement Learning with On-Policy Tree Search","url":"https://arxiv.org/abs/2506.11902"},"datePublished":"2026-12-06T11:20:46.000Z","dateModified":"2026-12-06T11:20:46.000Z","isPartOf":{"@id":"https://learningrate1.com/#website"}},{"@type":"WebPage","@id":"https://learningrate1.com/en/notes/treerl/#page","url":"https://learningrate1.com/en/notes/treerl/","name":"TreeRL: On-Policy Tree Search for LLM Training | Rui Lu","description":"Rui Lu explains TreeRL's entropy-guided branching, process supervision from on-policy search trees, and where to find the sampling and training code.","inLanguage":"en","dateModified":"2026-12-06T11:20:46.000Z","isPartOf":{"@id":"https://learningrate1.com/#website"},"breadcrumb":{"@id":"https://learningrate1.com/en/notes/treerl/#breadcrumb"},"mainEntity":{"@id":"https://learningrate1.com/en/notes/treerl/#article"}}]}</script>
-  <title>TreeRL: On-Policy Tree Search for LLM Training | Rui Lu</title>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://learningrate1.com/#rui-lu","name":"Rui Lu","givenName":"Rui","familyName":"Lu","alternateName":["鲁睿","Rui Lu (鲁睿)","Learning_rate"],"url":"https://learningrate1.com/","image":"https://learningrate1.com/img/profile/avatar.webp","email":"lu-r21@mails.tsinghua.edu.cn","mainEntityOfPage":[{"@id":"https://learningrate1.com/#page"},{"@id":"https://learningrate1.com/en/#page"}],"sameAs":["https://scholar.google.com/citations?user=-MGuqDcAAAAJ","https://github.com/lr-tsinghua11","https://twitter.com/lru43402768","https://www.zhihu.com/people/er-ji-yi-4"],"jobTitle":"Ph.D. student in Computer Science","affiliation":[{"@type":"CollegeOrUniversity","name":"Tsinghua University","url":"https://www.tsinghua.edu.cn/"},{"@type":"Organization","name":"Knowledge Engineering Group (KEG), Tsinghua University","url":"https://keg.cs.tsinghua.edu.cn/"}],"alumniOf":{"@type":"CollegeOrUniversity","name":"Tsinghua University"},"hasCredential":{"@type":"EducationalOccupationalCredential","name":"Bachelor of Science in Mathematics and Physics; Bachelor of Engineering in Software Engineering","credentialCategory":"Bachelor's degree","recognizedBy":{"@type":"CollegeOrUniversity","name":"Tsinghua University"}},"knowsAbout":["LLM post-training","Deep Search","Multi-turn agentic reinforcement learning","Multi-agent collaboration","Terminal agents","AI for Science"],"description":"I am Rui Lu (鲁睿), a second-year Ph.D. student in the Knowledge Engineering Group (KEG), Department of Computer Science and Technology, Tsinghua University, advised by Prof. Yuxiao Dong. I have worked on LLM training at Z.ai since 2023. As a core contributor to GLM-4.5 / GLM-5, I work on LLM post-training to improve the models' deep-search capabilities. I study multi-turn agentic reinforcement learning and multi-agent collaboration. I am currently studying terminal agents and am also interested in applying LLMs to scientific research (AI for Science). Feel free to get in touch on WeChat (ID: learning_rate)!"},{"@type":"WebSite","@id":"https://learningrate1.com/#website","url":"https://learningrate1.com/","name":"鲁睿 Rui Lu · Learning_rate","alternateName":"Learning_rate","inLanguage":["zh-CN","en"],"author":{"@id":"https://learningrate1.com/#rui-lu"}},{"@type":"BreadcrumbList","@id":"https://learningrate1.com/en/notes/treerl/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Profile","item":"https://learningrate1.com/en/"},{"@type":"ListItem","position":2,"name":"Notes","item":"https://learningrate1.com/en/notes/"},{"@type":"ListItem","position":3,"name":"Research Notes","item":"https://learningrate1.com/en/notes/#research"}]},{"@type":"BlogPosting","@id":"https://learningrate1.com/en/notes/treerl/#article","url":"https://learningrate1.com/en/notes/treerl/","mainEntityOfPage":{"@id":"https://learningrate1.com/en/notes/treerl/#page"},"headline":"TreeRL: Learning Which Reasoning Steps Help","description":"Rui Lu explains TreeRL with diagrams: where to branch, how final answers provide feedback for earlier steps, and what the results and compute costs show.","image":"https://learningrate1.com/img/social/0261ead365ec33fdf7cc.png","inLanguage":"en","author":{"@id":"https://learningrate1.com/#rui-lu"},"articleSection":"研究笔记","citation":{"@type":"ScholarlyArticle","name":"TreeRL: LLM Reinforcement Learning with On-Policy Tree Search","url":"https://arxiv.org/abs/2506.11902"},"datePublished":"2026-12-06T11:20:46.000Z","dateModified":"2026-12-06T14:14:02.000Z","isPartOf":{"@id":"https://learningrate1.com/#website"}},{"@type":"WebPage","@id":"https://learningrate1.com/en/notes/treerl/#page","url":"https://learningrate1.com/en/notes/treerl/","name":"TreeRL: Learning Which Reasoning Steps Help | Rui Lu","description":"Rui Lu explains TreeRL with diagrams: where to branch, how final answers provide feedback for earlier steps, and what the results and compute costs show.","inLanguage":"en","dateModified":"2026-12-06T14:14:02.000Z","isPartOf":{"@id":"https://learningrate1.com/#website"},"breadcrumb":{"@id":"https://learningrate1.com/en/notes/treerl/#breadcrumb"},"mainEntity":{"@id":"https://learningrate1.com/en/notes/treerl/#article"}}]}</script>
+  <title>TreeRL: Learning Which Reasoning Steps Help | Rui Lu</title>
 
   
   <link  rel="stylesheet" href="/lib/bootstrap/css/bootstrap.min.css" />
@@ -61,8 +61,6 @@
   <link  rel="stylesheet" href="/lib/github-markdown-css/github-markdown.min.css" />
 
   <link  rel="stylesheet" href="/lib/hint/hint.min.css" />
-
-  <link  rel="stylesheet" href="/lib/fancybox/jquery.fancybox.min.css" />
 
 
 
@@ -86,11 +84,12 @@
 
 
   
-  <link  rel="stylesheet" href="/css/site.a5654df968fa.css" />
+  <link  rel="stylesheet" href="/css/site.c86c8be2d2d1.css" />
   
 
 
-  
+  <style data-reading-fonts>@font-face{font-family:"LR WenKai";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/reading/wenkai.954e4ee25e1f.woff2") format("woff2");unicode-range:U+2014,U+2197,U+4E2D,U+6587,U+7248,U+777F,U+9C81;}
+@font-face{font-family:"LR Academic Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url("/fonts/reading/ui.df67289f70ab.woff2") format("woff2");unicode-range:U+2191,U+2193,U+2212,U+4E2D,U+6587,U+777F,U+9C81;}</style>
   
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
@@ -204,12 +203,17 @@
   <nav class="reading-breadcrumbs" aria-label="Article location">
     <ol><li><a href="/en/">Profile</a></li><li><a href="/en/notes/">Notes</a></li><li><a href="/en/notes/#research">Research Notes</a></li></ol>
   </nav>
-  <h1>TreeRL: On-Policy Tree Search for LLM Training</h1>
+  <h1>TreeRL: Learning Which Reasoning Steps Help</h1>
   
   
-  <p><time datetime="2026-12-06">2026.12.06</time><span aria-hidden="true"> · </span>
+  <p class="reading-note-meta">
+    <span class="reading-paper-date">Paper first shared <time datetime="2025-06-13" data-date-kind="paper">2025.06.13</time></span>
+    <span class="reading-updated">Note updated <time datetime="2026-12-06">2026.12.06</time></span>
+    
 <span class="reading-byline"><a class="reading-author" href="/en/" rel="author" lang="en" hreflang="en" title="Rui Lu’s English profile">Rui Lu</a> <a class="reading-author" href="/" rel="author" lang="zh-CN" hreflang="zh-CN" title="鲁睿的中文主页">鲁睿</a></span>
-<span class="reading-views" id="busuanzi_container_page_pv"><span aria-hidden="true"> · </span><span id="busuanzi_value_page_pv">—</span> <span data-edit-field="interface:article_views.en">reads</span></span></p>
+
+    <span class="reading-views" id="busuanzi_container_page_pv"><span id="busuanzi_value_page_pv">—</span> <span data-edit-field="interface:article_views.en">reads</span></span>
+  </p>
   
 </header>
 <div class="container-fluid nopadding-x">
@@ -227,112 +231,139 @@
             
             <details class="reading-toc-mobile" data-reading-toc>
               <summary><span data-edit-field="interface:article_toc.en">On this page</span></summary>
-              <nav aria-label="On this page"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#where-to-branch"><span class="reading-toc-text">Where to branch</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#feedback-for-each-step"><span class="reading-toc-text">Feedback for each step</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#on-policy-training"><span class="reading-toc-text">On-policy training</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#code-and-experiments"><span class="reading-toc-text">Code and experiments</span></a></li></ol></nav>
+              <nav aria-label="On this page"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#branching"><span class="reading-toc-text">Choosing where to try another continuation</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#step-feedback"><span class="reading-toc-text">Working back from the answers</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#on-policy"><span class="reading-toc-text">Rebuilding the trees as the model learns</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#results"><span class="reading-toc-text">Results and their cost</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#code-and-data"><span class="reading-toc-text">Reading the code</span></a></li></ol></nav>
             </details>
             
             <div class="markdown-body">
               
-              <p>TreeRL is work I co-authored on using tree search during
-reinforcement learning for language models. The central question is:
-<strong>after a model finishes a problem, how can the outcome tell us
-which earlier reasoning steps were useful?</strong></p>
-<p>A common approach generates several complete answers to a question
-and trains on their outcomes. TreeRL organizes these attempts into a
-tree. It retains shared prefixes, branches where the model is uncertain,
-and checks where the different continuations lead.</p>
+              <p>A solution to a math problem can contain a sound derivation and still
+end with an arithmetic mistake. Marking the whole answer wrong tells us
+little about which steps to keep and where to try something else.</p>
+<p>Language models face a similar difficulty when trained from
+final-answer rewards. Repeating the problem gives us more answers, but
+does not directly explain the value of an earlier step. TreeRL starts
+with a practical idea: <strong>keep part of a solution, try different
+continuations, and use their outcomes to learn about the steps they
+share.</strong></p>
 <p><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2506.11902">Paper</a> · <a
 target="_blank" rel="noopener" href="https://github.com/THUDM/TreeRL">Code</a> · <a
 href="/notes/treerl/">中文版</a></p>
-<h2 id="where-to-branch">Where to branch</h2>
-<p>Some parts of a solution are straightforward for the model; others
-allow several plausible next steps. With a limited generation budget,
-the choice of where to explore matters.</p>
-<p>TreeRL uses a sampling method called EPTree. It measures uncertainty
-with the entropy of the model's token distribution, selects uncertain
-positions in existing reasoning paths, and generates new continuations
-to a final answer. The branches retain their shared prefix, allowing
-more of the generation budget to be spent exploring what follows it.</p>
-<p>This uncertainty is a signal from the model. It identifies a position
-where another continuation may be worth trying; it does not establish
-that the original step is wrong. The final answers still need to be
-checked.</p>
-<figure class="research-note-figure">
-<a class="research-note-image" href="/img/research/treerl.svg" target="_blank" rel="noopener noreferrer"><img src="/img/research/treerl.svg" alt="TreeRL branches at uncertain reasoning positions and uses the outcomes of those branches to provide reinforcement-learning feedback" width="461" height="186" loading="lazy" decoding="async"></a>
+<h2 id="branching">Choosing where to try another continuation</h2>
+<p>One straightforward approach generates every solution from the
+beginning. Several attempts may spend much of their generation budget
+repeating similar openings, leaving fewer opportunities to explore a
+useful alternative later on.</p>
+<p>TreeRL first generates several solutions, then branches from selected
+positions within them. A new branch keeps the earlier text and generates
+a fresh continuation. The shared opening and different continuations
+form a tree, with complete answers at its leaves.</p>
+<p>To choose branch positions, we look at the probabilities recorded
+during generation. We prioritize a token to which the model assigned a
+low probability, and sample again from the text before that token. A
+token is a small unit of text, such as part of a word or a punctuation
+mark. A low probability for the chosen token suggests a place where
+another continuation may be worth exploring.</p>
+<figure class="research-note-figure research-explainer">
+<a class="research-note-image" href="/img/research/notes/treerl-branches-en.svg" target="_blank" rel="noopener noreferrer">
+<picture>
+<source media="(max-width: 600px)" srcset="/img/research/notes/treerl-branches-en-mobile.svg" width="400" height="620">
+<img src="/img/research/notes/treerl-branches-en.svg" alt="New solutions share the existing reasoning prefix, branch before a selected token, and continue to final answers that are checked separately." width="760" height="420" loading="lazy" decoding="async">
+</picture> </a>
 <figcaption>
-Tree search and training in TreeRL. Source:
-<a target="_blank" rel="noopener" href="https://arxiv.org/html/2506.11902v1">the TreeRL paper</a>.
+Figure 1 · Keep the shared opening and spend generation on different
+continuations. The positions and solutions shown are illustrative.
 </figcaption>
 </figure>
-<h2 id="feedback-for-each-step">Feedback for each step</h2>
-<p>Paths in a tree share parts of their reasoning. Once their final
-answers have been checked, the outcomes of continuations through a
-particular step provide evidence about that step.</p>
-<p>The paper combines two advantage signals. A <strong>global
-advantage</strong> compares the step's potential with the overall
-performance on the question. A <strong>local advantage</strong> compares
-it with its parent in the tree. Their definitions and combination are
-described in <a
+<p>The paper calls this sampler EPTree. Its selection score is the
+negative log probability of the sampled token, <strong>−log p</strong>:
+a lower probability gives a higher score. It also avoids positions near
+the end of an answer so that branches can explore the reasoning leading
+up to it. This score helps choose where to explore; it does not
+establish that the original step was wrong.</p>
+<h2 id="step-feedback">Working back from the answers</h2>
+<p>After checking the final answers, we examine a step in the tree and
+count how many continuations passing through it ended correctly.</p>
+<p>Suppose we generated eight complete solutions and four were correct.
+Four of those solutions pass through one intermediate position, with
+three correct outcomes. A branch below that position has two
+continuations, both correct.</p>
+<figure class="research-note-figure research-explainer">
+<a class="research-note-image" href="/img/research/notes/treerl-feedback-en.svg" target="_blank" rel="noopener noreferrer">
+<picture>
+<source media="(max-width: 600px)" srcset="/img/research/notes/treerl-feedback-en-mobile.svg" width="400" height="660">
+<img src="/img/research/notes/treerl-feedback-en.svg" alt="An illustrative example: 4 of 8 answers are correct overall, 3 of 4 after the previous step, and 2 of 2 after this step. Its estimated value exceeds the overall estimate by 0.5 and the parent estimate by 0.25." width="760" height="470" loading="lazy" decoding="async">
+</picture> </a>
+<figcaption>
+Figure 2 · Estimate a step from its continuations. These numbers
+illustrate the calculation, not an experimental result. Two successes do
+not guarantee future success.
+</figcaption>
+</figure>
+<p>There are two useful comparisons. The branch's estimated value is 1.
+Subtract the overall estimate of 0.5 to get its <strong>global
+advantage: 1 − 0.5 = 0.5</strong>. Subtract its parent's estimate of
+0.75 to get its <strong>local advantage: 1 − 0.75 = 0.25</strong>. The
+first compares the branch with all attempts. The second compares the
+outcomes after this step with those after its parent.</p>
+<p>TreeRL combines both differences for training. Shared steps occur in
+several complete solutions, so their contribution is also reduced to
+avoid counting them too heavily. The definitions are in <a
 target="_blank" rel="noopener" href="https://arxiv.org/html/2506.11902v1#S3.SS2">Section 3.2</a>.</p>
-<p>These signals come directly from the generated tree and the checked
-answers. The method therefore does not require a separately trained
-process reward model. It still needs a task environment or verifier that
-can check final outcomes.</p>
-<h2 id="on-policy-training">On-policy training</h2>
-<p>On-policy samples come from the policy currently being trained. As
-that policy changes, the updated model generates new trees. This keeps
-the explored reasoning paths tied to the model's current behavior.</p>
-<p>The training method can be read through three practical
-questions:</p>
-<table>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
-<thead>
-<tr>
-<th>Question</th>
-<th>TreeRL's approach</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Where should another solution path begin?</td>
-<td>Branch at token positions where the model is uncertain.</td>
-</tr>
-<tr>
-<td>How do we assess the attempts?</td>
-<td>Check final answers and use the tree structure to compare
-intermediate steps.</td>
-</tr>
-<tr>
-<td>Where does the training signal come from?</td>
-<td>From trees generated by the current policy and their outcomes.</td>
-</tr>
-</tbody>
-</table>
-<p>The paper compares TreeRL with ChainRL on mathematical and
-code-reasoning tasks. When reading those comparisons, check the base
-model, sampling budget, and answer-verification setup together. The
-experimental settings and results are in <a
-target="_blank" rel="noopener" href="https://arxiv.org/html/2506.11902v1#S4">Section 4</a>.</p>
-<h2 id="code-and-experiments">Code and experiments</h2>
+<p>These values are estimates from a limited set of attempts. They are
+not proofs that individual reasoning steps are correct. The method does
+not need a separately trained process reward model, but it still needs a
+way to check final answers.</p>
+<h2 id="on-policy">Rebuilding the trees as the model learns</h2>
+<p>Training changes what the model can do. A once-difficult step may
+become easy; a previously unlikely solution may become common. Outcomes
+in an old tree gradually become less representative of the current
+model.</p>
+<p>TreeRL therefore generates trees with the model being trained,
+calculates the feedback, updates the model, and uses the updated model
+for the next batch. This is what <em>on-policy</em> means here: the
+search follows the model's current behavior.</p>
+<h2 id="results">Results and their cost</h2>
+<p>The paper compares TreeRL with ChainRL, which generates independent
+solutions. The chart shows average accuracy across six math and code
+benchmarks for three starting models.</p>
+<figure class="research-note-figure research-explainer">
+<a class="research-note-image" href="/img/research/notes/treerl-results-en.svg" target="_blank" rel="noopener noreferrer">
+<picture>
+<source media="(max-width: 600px)" srcset="/img/research/notes/treerl-results-en-mobile.svg" width="400" height="680">
+<img src="/img/research/notes/treerl-results-en.svg" alt="Average accuracy across six benchmarks: ChainRL versus TreeRL is 27.2% versus 29.3% on GLM4-9B, 41.6% versus 44.5% on Qwen2.5-14B, and 64.5% versus 65.8% on R1-Distill-7B." width="760" height="530" loading="lazy" decoding="async">
+</picture> </a>
+<figcaption>
+Figure 3 · Redrawn from
+<a target="_blank" rel="noopener" href="https://arxiv.org/html/2506.11902v1#S4.T1">Table 1</a>. Average
+accuracy across six benchmarks. The third starting model is
+R1-Distilled-Qwen-2.5-7B.
+</figcaption>
+</figure>
+<p>Average scores improve for all three models, though individual tasks
+do not improve uniformly. The cost comparison also needs care: the
+experiments use similar <strong>generation-token budgets</strong>.
+TreeRL supplies 30 training solutions per question, compared with 16 for
+ChainRL, so its subsequent training computation is higher. The
+comparison does not hold total compute equal.</p>
+<p>The two design choices work together: branching produces more
+continuations to compare, and their shared structure provides more
+detailed feedback for earlier steps.</p>
+<h2 id="code-and-data">Reading the code</h2>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://github.com/THUDM/TreeRL">Project README</a>: the
-method, experiments, and main implementation entry points.</li>
+overall method and experiments.</li>
 <li><a
 target="_blank" rel="noopener" href="https://github.com/THUDM/TreeRL/blob/main/openrlhf/trainer/ppo_utils/entropy_chain_local_manager.py">EPTree
-sampler</a>: tree sampling and branch management.</li>
+sampler</a>: choosing branch positions, retaining prefixes, and
+generating continuations.</li>
 <li><a target="_blank" rel="noopener" href="https://github.com/THUDM/TreeRL/tree/main/scripts">Training
-scripts</a>: the supplied training configurations, used with the
-implementation under <code>openrlhf</code>.</li>
+scripts</a>: sampling parameters and training configurations.</li>
 </ul>
 <p>I am <a href="/en/">Rui Lu (鲁睿)</a>, a co-first author of TreeRL
-and a Ph.D. student at Tsinghua University's KEG Lab. For related work,
-<a href="/en/notes/deepdive/">DeepDive</a> explains multi-turn
-reinforcement learning for search, while <a
-href="/en/notes/agenttuning/">AgentTuning</a> explains how agent
-training can start from interaction demonstrations. More projects are on
-<a href="/en/#research">my homepage</a>.</p>
+and a Ph.D. student at Tsinghua University's KEG Lab. <a
+href="/en/notes/deepdive/">DeepDive</a> brings reinforcement learning to
+multi-turn web search. <a href="/en/notes/agenttuning/">AgentTuning</a>
+starts agent training from interaction demonstrations.</p>
 
               
             </div>
@@ -343,9 +374,9 @@ training can start from interaction demonstrations. More projects are on
   <div class="reading-next-grid">
     
     
-      <a class="reading-next-card" href="/en/notes/deepdive/"><small>2026.12</small><strong>DeepDive: Training Search Agents with Multi-Turn RL</strong><p>How we build questions that require several searches, teach models to follow evidence</p><span aria-hidden="true">↗</span></a>
+      <a class="reading-next-card" href="/en/notes/deepdive/"><small>Paper · 2025.09</small><strong>DeepDive: Learning to Follow Search Clues</strong><p>A question gives you clues, but no name to search for. How do we train a model to fol</p><span aria-hidden="true">↗</span></a>
     
-      <a class="reading-next-card" href="/en/notes/agenttuning/"><small>2026.12</small><strong>AgentTuning: AgentInstruct Data and AgentLM Models</strong><p>Learn from verified interaction trajectories alongside general conversations, then ev</p><span aria-hidden="true">↗</span></a>
+      <a class="reading-next-card" href="/en/notes/agenttuning/"><small>Paper · 2023.10</small><strong>AgentTuning: Learning to Act on Feedback</strong><p>A page returns something that does not meet the request. What should the model do nex</p><span aria-hidden="true">↗</span></a>
     
   </div>
 </nav>
@@ -379,7 +410,7 @@ training can start from interaction demonstrations. More projects are on
     
     <div class="license-title">
       
-      <a href="https://learningrate1.com/en/notes/treerl/index.html">TreeRL: On-Policy Tree Search for LLM Training</a>
+      <a href="https://learningrate1.com/en/notes/treerl/index.html">TreeRL: Learning Which Reasoning Steps Help</a>
       
     </div>
     
@@ -464,9 +495,6 @@ training can start from interaction demonstrations. More projects are on
 
   
 
-
-
-  
 
 
 
@@ -764,14 +792,6 @@ training can start from interaction demonstrations. More projects are on
       window.anchors.options.class = 'anchorjs-link-left';
     }
     window.anchors.add(res.join(', '));
-  });
-</script>
-
-
-  
-<script>
-  Fluid.utils.createScript('/lib/fancybox/jquery.fancybox.min.js', function() {
-    Fluid.plugins.fancyBox();
   });
 </script>
 

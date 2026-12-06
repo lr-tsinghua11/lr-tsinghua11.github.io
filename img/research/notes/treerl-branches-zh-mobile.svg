@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="620" viewBox="0 0 400 620" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">保留前缀，尝试不同的后续</title><desc id="desc">在已选位置之前保留推理内容，重新生成三个后续解法并分别核验答案；这是示意图。</desc>
+<style>
+:root{--bg:#f4f7fc;--card:#ffffff;--ink:#253954;--muted:#536982;--line:#d4e0ee;--arrow:#849cb9;--blue:#4775bd;--soft:#e5eefc;--gray:#9aabc0;--green:#367a66}
+@media(prefers-color-scheme:dark){:root{--bg:#172332;--card:#202f42;--ink:#e9f0fa;--muted:#b6c6dc;--line:#43576e;--arrow:#91aac7;--blue:#86aff1;--soft:#293e5a;--gray:#718aa9;--green:#8ac8b4}}
+text{font-family:Arial, "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;fill:var(--ink)}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="var(--arrow)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="1" y="1" width="398" height="618" rx="18" fill="var(--bg)" stroke="var(--line)"/>
+<text x="28" y="43" font-size="26" font-weight="600" text-anchor="start" style="fill:var(--ink)">把尝试用在不同的后续</text>
+<rect x="32" y="124" width="336" height="82" rx="12" fill="var(--card)" stroke="var(--line)"/>
+<text x="200" y="159" font-size="24" font-weight="600" text-anchor="middle" style="fill:var(--ink)">已有的推理</text>
+<text x="200" y="193" font-size="20" font-weight="400" text-anchor="middle" style="fill:var(--muted)">这一部分保留</text>
+<path d="M 200 212 L 200 232" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="200" cy="242" r="8" fill="var(--blue)"/>
+<text x="200" y="278" font-size="20" font-weight="400" text-anchor="middle" style="fill:var(--blue)">从选中的 token 之前分支</text>
+<path d="M 200 250 L 24 250 L 24 543" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 24 340 L 76 340" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="86" y="315" width="182" height="54" rx="12" fill="var(--card)" stroke="var(--line)"/>
+<text x="177" y="348" font-size="21" font-weight="500" text-anchor="middle" style="fill:var(--ink)">后续 A</text>
+<path d="M 274 342 L 294 342" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="338" y="349" font-size="22" font-weight="600" text-anchor="middle" style="fill:var(--ink)">核验</text>
+<path d="M 24 430 L 76 430" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="86" y="405" width="182" height="54" rx="12" fill="var(--card)" stroke="var(--line)"/>
+<text x="177" y="438" font-size="21" font-weight="500" text-anchor="middle" style="fill:var(--ink)">后续 B</text>
+<path d="M 274 432 L 294 432" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="338" y="439" font-size="22" font-weight="600" text-anchor="middle" style="fill:var(--ink)">核验</text>
+<path d="M 24 520 L 76 520" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="86" y="495" width="182" height="54" rx="12" fill="var(--card)" stroke="var(--line)"/>
+<text x="177" y="528" font-size="21" font-weight="500" text-anchor="middle" style="fill:var(--ink)">后续 C</text>
+<path d="M 274 522 L 294 522" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="338" y="529" font-size="22" font-weight="600" text-anchor="middle" style="fill:var(--ink)">核验</text>
+</svg>

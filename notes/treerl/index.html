@@ -15,20 +15,20 @@
   <meta name="theme-color" content="#2f4154">
   <meta name="author" content="鲁睿 Rui Lu">
   <meta name="keywords" content="鲁睿,Rui Lu,KEG,GLM,Deep Search,Agentic RL,多智能体">
-  <meta name="description" content="鲁睿介绍 TreeRL 如何在模型不确定的位置展开树搜索，从最终答案中获得中间步骤的训练反馈，以及代码中的采样与训练入口。">
+  <meta name="description" content="鲁睿用图解和数字例子解读 TreeRL：为什么从头采样不够，怎样选择分支位置，如何从答案估计中间步骤的价值，以及实验中的收益与计算成本。">
   <meta name="robots" content="max-image-preview:large">
   
   
   
     <meta property="og:type" content="article">
-    <meta property="og:title" content="TreeRL：树搜索如何帮助大模型强化学习 | 鲁睿 Rui Lu">
-    <meta property="og:description" content="鲁睿介绍 TreeRL 如何在模型不确定的位置展开树搜索，从最终答案中获得中间步骤的训练反馈，以及代码中的采样与训练入口。">
+    <meta property="og:title" content="TreeRL：怎样从最终答案学到中间步骤 | 鲁睿 Rui Lu">
+    <meta property="og:description" content="鲁睿用图解和数字例子解读 TreeRL：为什么从头采样不够，怎样选择分支位置，如何从答案估计中间步骤的价值，以及实验中的收益与计算成本。">
     <meta property="og:url" content="https://learningrate1.com/notes/treerl/">
     <meta property="og:site_name" content="鲁睿 Rui Lu · Learning_rate">
     <meta property="og:locale" content="zh_CN">
     
-      <meta property="og:image" content="https://learningrate1.com/img/social/7174dfa859f8bd3b298e.png">
-      <meta property="og:image:alt" content="TreeRL：树搜索如何帮助大模型强化学习">
+      <meta property="og:image" content="https://learningrate1.com/img/social/797147e3de6c90562f90.png">
+      <meta property="og:image:alt" content="TreeRL：怎样从最终答案学到中间步骤">
       
         <meta property="og:image:width" content="1200">
         <meta property="og:image:height" content="630">
@@ -36,24 +36,24 @@
       <meta property="og:image:type" content="image/png">
     
     <meta property="article:published_time" content="2026-12-06T11:20:46.000Z">
-    <meta property="article:modified_time" content="2026-12-06T11:20:46.000Z">
+    <meta property="article:modified_time" content="2026-12-06T14:14:02.000Z">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:creator" content="@lru43402768">
-    <meta name="twitter:title" content="TreeRL：树搜索如何帮助大模型强化学习 | 鲁睿 Rui Lu">
-    <meta name="twitter:description" content="鲁睿介绍 TreeRL 如何在模型不确定的位置展开树搜索，从最终答案中获得中间步骤的训练反馈，以及代码中的采样与训练入口。">
+    <meta name="twitter:title" content="TreeRL：怎样从最终答案学到中间步骤 | 鲁睿 Rui Lu">
+    <meta name="twitter:description" content="鲁睿用图解和数字例子解读 TreeRL：为什么从头采样不够，怎样选择分支位置，如何从答案估计中间步骤的价值，以及实验中的收益与计算成本。">
     
-      <meta name="twitter:image" content="https://learningrate1.com/img/social/7174dfa859f8bd3b298e.png">
-      <meta name="twitter:image:alt" content="TreeRL：树搜索如何帮助大模型强化学习">
+      <meta name="twitter:image" content="https://learningrate1.com/img/social/797147e3de6c90562f90.png">
+      <meta name="twitter:image:alt" content="TreeRL：怎样从最终答案学到中间步骤">
     
   
   
   <link rel="canonical" href="https://learningrate1.com/notes/treerl/">
   <link rel="alternate" type="application/atom+xml" title="鲁睿 Rui Lu · Learning_rate" href="/atom.xml">
   <link rel="alternate" hreflang="zh-CN" href="https://learningrate1.com/notes/treerl/"><link rel="alternate" hreflang="en" href="https://learningrate1.com/en/notes/treerl/"><link rel="alternate" hreflang="x-default" href="https://learningrate1.com/notes/treerl/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://learningrate1.com/#rui-lu","name":"Rui Lu","givenName":"Rui","familyName":"Lu","alternateName":["鲁睿","Rui Lu (鲁睿)","Learning_rate"],"url":"https://learningrate1.com/","image":"https://learningrate1.com/img/profile/avatar.webp","email":"lu-r21@mails.tsinghua.edu.cn","mainEntityOfPage":[{"@id":"https://learningrate1.com/#page"},{"@id":"https://learningrate1.com/en/#page"}],"sameAs":["https://scholar.google.com/citations?user=-MGuqDcAAAAJ","https://github.com/lr-tsinghua11","https://twitter.com/lru43402768","https://www.zhihu.com/people/er-ji-yi-4"],"jobTitle":"Ph.D. student in Computer Science","affiliation":[{"@type":"CollegeOrUniversity","name":"Tsinghua University","url":"https://www.tsinghua.edu.cn/"},{"@type":"Organization","name":"Knowledge Engineering Group (KEG), Tsinghua University","url":"https://keg.cs.tsinghua.edu.cn/"}],"alumniOf":{"@type":"CollegeOrUniversity","name":"Tsinghua University"},"hasCredential":{"@type":"EducationalOccupationalCredential","name":"Bachelor of Science in Mathematics and Physics; Bachelor of Engineering in Software Engineering","credentialCategory":"Bachelor's degree","recognizedBy":{"@type":"CollegeOrUniversity","name":"Tsinghua University"}},"knowsAbout":["LLM post-training","Deep Search","Multi-turn agentic reinforcement learning","Multi-agent collaboration","Terminal agents","AI for Science"],"description":"我是清华大学计算机系 KEG 实验室的直博二年级学生，自 2023 年起在智谱从事大模型训练工作。作为 GLM-4.5 / GLM-5 的核心贡献者，我负责优化基座模型的深度搜索（Deep Search）能力。我主要研究多轮强化学习与多智能体协作（Multi-turn Agentic RL & Multi-Agent Collaboration），近期在研究终端智能体（Terminal Agent），对大模型在科学研究中的应用（AI for Science）也很感兴趣。欢迎添加微信（微信号：learning_rate）和我交流！"},{"@type":"WebSite","@id":"https://learningrate1.com/#website","url":"https://learningrate1.com/","name":"鲁睿 Rui Lu · Learning_rate","alternateName":"Learning_rate","inLanguage":["zh-CN","en"],"author":{"@id":"https://learningrate1.com/#rui-lu"}},{"@type":"BreadcrumbList","@id":"https://learningrate1.com/notes/treerl/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"个人简介","item":"https://learningrate1.com/"},{"@type":"ListItem","position":2,"name":"文章","item":"https://learningrate1.com/notes/"},{"@type":"ListItem","position":3,"name":"研究笔记","item":"https://learningrate1.com/notes/#research"}]},{"@type":"BlogPosting","@id":"https://learningrate1.com/notes/treerl/#article","url":"https://learningrate1.com/notes/treerl/","mainEntityOfPage":{"@id":"https://learningrate1.com/notes/treerl/#page"},"headline":"TreeRL：树搜索如何帮助大模型强化学习","description":"鲁睿介绍 TreeRL 如何在模型不确定的位置展开树搜索，从最终答案中获得中间步骤的训练反馈，以及代码中的采样与训练入口。","image":"https://learningrate1.com/img/social/7174dfa859f8bd3b298e.png","inLanguage":"zh-CN","author":{"@id":"https://learningrate1.com/#rui-lu"},"articleSection":"研究笔记","citation":{"@type":"ScholarlyArticle","name":"TreeRL: LLM Reinforcement Learning with On-Policy Tree Search","url":"https://arxiv.org/abs/2506.11902"},"datePublished":"2026-12-06T11:20:46.000Z","dateModified":"2026-12-06T11:20:46.000Z","isPartOf":{"@id":"https://learningrate1.com/#website"}},{"@type":"WebPage","@id":"https://learningrate1.com/notes/treerl/#page","url":"https://learningrate1.com/notes/treerl/","name":"TreeRL：树搜索如何帮助大模型强化学习 | 鲁睿 Rui Lu","description":"鲁睿介绍 TreeRL 如何在模型不确定的位置展开树搜索，从最终答案中获得中间步骤的训练反馈，以及代码中的采样与训练入口。","inLanguage":"zh-CN","dateModified":"2026-12-06T11:20:46.000Z","isPartOf":{"@id":"https://learningrate1.com/#website"},"breadcrumb":{"@id":"https://learningrate1.com/notes/treerl/#breadcrumb"},"mainEntity":{"@id":"https://learningrate1.com/notes/treerl/#article"}}]}</script>
-  <title>TreeRL：树搜索如何帮助大模型强化学习 | 鲁睿 Rui Lu</title>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://learningrate1.com/#rui-lu","name":"Rui Lu","givenName":"Rui","familyName":"Lu","alternateName":["鲁睿","Rui Lu (鲁睿)","Learning_rate"],"url":"https://learningrate1.com/","image":"https://learningrate1.com/img/profile/avatar.webp","email":"lu-r21@mails.tsinghua.edu.cn","mainEntityOfPage":[{"@id":"https://learningrate1.com/#page"},{"@id":"https://learningrate1.com/en/#page"}],"sameAs":["https://scholar.google.com/citations?user=-MGuqDcAAAAJ","https://github.com/lr-tsinghua11","https://twitter.com/lru43402768","https://www.zhihu.com/people/er-ji-yi-4"],"jobTitle":"Ph.D. student in Computer Science","affiliation":[{"@type":"CollegeOrUniversity","name":"Tsinghua University","url":"https://www.tsinghua.edu.cn/"},{"@type":"Organization","name":"Knowledge Engineering Group (KEG), Tsinghua University","url":"https://keg.cs.tsinghua.edu.cn/"}],"alumniOf":{"@type":"CollegeOrUniversity","name":"Tsinghua University"},"hasCredential":{"@type":"EducationalOccupationalCredential","name":"Bachelor of Science in Mathematics and Physics; Bachelor of Engineering in Software Engineering","credentialCategory":"Bachelor's degree","recognizedBy":{"@type":"CollegeOrUniversity","name":"Tsinghua University"}},"knowsAbout":["LLM post-training","Deep Search","Multi-turn agentic reinforcement learning","Multi-agent collaboration","Terminal agents","AI for Science"],"description":"我是清华大学计算机系 KEG 实验室的直博二年级学生，自 2023 年起在智谱从事大模型训练工作。作为 GLM-4.5 / GLM-5 的核心贡献者，我负责优化基座模型的深度搜索（Deep Search）能力。我主要研究多轮强化学习与多智能体协作（Multi-turn Agentic RL & Multi-Agent Collaboration），近期在研究终端智能体（Terminal Agent），对大模型在科学研究中的应用（AI for Science）也很感兴趣。欢迎添加微信（微信号：learning_rate）和我交流！"},{"@type":"WebSite","@id":"https://learningrate1.com/#website","url":"https://learningrate1.com/","name":"鲁睿 Rui Lu · Learning_rate","alternateName":"Learning_rate","inLanguage":["zh-CN","en"],"author":{"@id":"https://learningrate1.com/#rui-lu"}},{"@type":"BreadcrumbList","@id":"https://learningrate1.com/notes/treerl/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"个人简介","item":"https://learningrate1.com/"},{"@type":"ListItem","position":2,"name":"文章","item":"https://learningrate1.com/notes/"},{"@type":"ListItem","position":3,"name":"研究笔记","item":"https://learningrate1.com/notes/#research"}]},{"@type":"BlogPosting","@id":"https://learningrate1.com/notes/treerl/#article","url":"https://learningrate1.com/notes/treerl/","mainEntityOfPage":{"@id":"https://learningrate1.com/notes/treerl/#page"},"headline":"TreeRL：怎样从最终答案学到中间步骤","description":"鲁睿用图解和数字例子解读 TreeRL：为什么从头采样不够，怎样选择分支位置，如何从答案估计中间步骤的价值，以及实验中的收益与计算成本。","image":"https://learningrate1.com/img/social/797147e3de6c90562f90.png","inLanguage":"zh-CN","author":{"@id":"https://learningrate1.com/#rui-lu"},"articleSection":"研究笔记","citation":{"@type":"ScholarlyArticle","name":"TreeRL: LLM Reinforcement Learning with On-Policy Tree Search","url":"https://arxiv.org/abs/2506.11902"},"datePublished":"2026-12-06T11:20:46.000Z","dateModified":"2026-12-06T14:14:02.000Z","isPartOf":{"@id":"https://learningrate1.com/#website"}},{"@type":"WebPage","@id":"https://learningrate1.com/notes/treerl/#page","url":"https://learningrate1.com/notes/treerl/","name":"TreeRL：怎样从最终答案学到中间步骤 | 鲁睿 Rui Lu","description":"鲁睿用图解和数字例子解读 TreeRL：为什么从头采样不够，怎样选择分支位置，如何从答案估计中间步骤的价值，以及实验中的收益与计算成本。","inLanguage":"zh-CN","dateModified":"2026-12-06T14:14:02.000Z","isPartOf":{"@id":"https://learningrate1.com/#website"},"breadcrumb":{"@id":"https://learningrate1.com/notes/treerl/#breadcrumb"},"mainEntity":{"@id":"https://learningrate1.com/notes/treerl/#article"}}]}</script>
+  <title>TreeRL：怎样从最终答案学到中间步骤 | 鲁睿 Rui Lu</title>
 
-  
+  <link rel="preload" href="/fonts/reading/wenkai.f65f3b9b279f.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/reading/wenkai.309fe9dd8bb3.woff2" as="font" type="font/woff2" crossorigin>
   <link  rel="stylesheet" href="/lib/bootstrap/css/bootstrap.min.css" />
 
 
@@ -61,8 +61,6 @@
   <link  rel="stylesheet" href="/lib/github-markdown-css/github-markdown.min.css" />
 
   <link  rel="stylesheet" href="/lib/hint/hint.min.css" />
-
-  <link  rel="stylesheet" href="/lib/fancybox/jquery.fancybox.min.css" />
 
 
 
@@ -86,11 +84,14 @@
 
 
   
-  <link  rel="stylesheet" href="/css/site.a5654df968fa.css" />
+  <link  rel="stylesheet" href="/css/site.c86c8be2d2d1.css" />
   
 
 
-  
+  <style data-reading-fonts>@font-face{font-family:"LR WenKai";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/reading/wenkai.f65f3b9b279f.woff2") format("woff2");unicode-range:U+2014,U+2197,U+3001-3002,U+4E00,U+4E09-4E0B,U+4E0D-4E0E,U+4E14,U+4E1A,U+4E24,U+4E2A,U+4E2D,U+4E3A-4E3B,U+4E49,U+4E4B,U+4E5F-4E60,U+4E86,U+4E8C,U+4E8E,U+4E9B,U+4EA4,U+4EBA,U+4ECB,U+4ECE,U+4EE3-4EE5,U+4EF6,U+4EFB,U+4F1A,U+4F4D,U+4F53,U+4F55,U+4F5C,U+4F7F,U+4F8B,U+4FDD,U+503C,U+5143,U+5165,U+5168,U+516C,U+5171,U+5173,U+5176-5177,U+5185,U+5199,U+51C6,U+51E0,U+51FA,U+5206,U+5217,U+5219,U+521D,U+522B,U+5230,U+524D,U+52A0,U+52A8,U+5316,U+534F,U+5373,U+539F,U+53C2,U+53CA,U+53CD,U+53D1,U+53D6,U+53D8,U+53EA,U+53EF,U+5408,U+540C,U+540E,U+5411,U+548C,U+5668,U+56DB,U+56DE,U+56E0,U+56ED,U+56FE,U+5728,U+5730,U+5747,U+578B,U+57FA,U+5904,U+590D,U+591A,U+5927,U+5982,U+59CB,U+5B50,U+5B66,U+5B8C,U+5B9A,U+5B9E,U+5BB9,U+5BF9,U+5BFC,U+5C0F,U+5E03,U+5E73-5E74,U+5E76,U+5E8F,U+5E94,U+5EA6,U+5F00,U+5F0F,U+5F3A,U+5F53,U+5F55,U+5F62,U+5F97,U+5FAE,U+6027,U+603B,U+610F,U+6210-6211,U+6216,U+6240,U+62A5,U+6309,U+6362,U+636E,U+63A5,U+63A8,U+63D0,U+641C,U+6570,U+6574,U+6587,U+65B0,U+65B9,U+65E0,U+65E5,U+65F6,U+660E,U+662F,U+66F4,U+6700,U+6708-6709,U+671F,U+672B-672C,U+673A,U+6761,U+6765,U+6784,U+679C,U+67E5,U+6807,U+6821,U+6837,U+6A21,U+6B21,U+6B63-6B65,U+6BCF,U+6BD4,U+6C42,U+6CD5,U+6CE8,U+6D3B,U+6D4F,U+70B9,U+7136,U+7269,U+7279,U+7387,U+7406,U+751F,U+7528,U+7531,U+7559,U+7684,U+76EE,U+76F4,U+76F8,U+770B,U+7740,U+777F,U+77E5,U+77E9,U+7801,U+7814,U+7840,U+793A,U+79CD,U+79D1,U+79EF,U+7A0B,U+7A76,U+7A7A,U+7AE0,U+7B14,U+7B2C,U+7B49,U+7B54,U+7B80,U+7B97,U+7BC7,U+7C7B,U+7CFB,U+7D22,U+7EBF,U+7EC3,U+7ECF,U+7ED3,U+7EE7,U+7EED,U+7F16,U+7F51,U+8003,U+8005,U+800C,U+80FD,U+884C,U+8868,U+8981,U+89C8,U+89E3,U+8BA1-8BA2,U+8BA8-8BA9,U+8BAD-8BAE,U+8BB0,U+8BB2,U+8BB8,U+8BBA,U+8BBE,U+8BC1,U+8BD5,U+8BE5,U+8BFB,U+8BFE,U+8C03,U+8DF3,U+8DF5,U+8F6C,U+8FC7,U+8FD9,U+8FDB,U+9009,U+901A,U+90E8,U+90FD,U+91CC-91CD,U+91CF,U+95EE,U+95F4,U+9605,U+9635-9636,U+96C6,U+9700,U+9762,U+9879,U+9898,U+9A8C,U+9AD8,U+9C81,U+FF08-FF09,U+FF0C,U+FF1A;}
+@font-face{font-family:"LR WenKai";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/reading/wenkai.309fe9dd8bb3.woff2") format("woff2");unicode-range:U+201C-201D,U+2212,U+4E13,U+4E48,U+4E4E,U+4E92,U+4EAB,U+4EC0,U+4EC5,U+4ECD,U+4ED6,U+4EEC,U+4EF7,U+4EFD,U+4F18,U+4F30,U+4F3C,U+4F46,U+4F4E,U+4F9B,U+4F9D,U+505A,U+5148,U+514D,U+516D,U+518D,U+51CF,U+5229,U+5236,U+529B,U+529E,U+52A1,U+52BF,U+5341,U+5347,U+534A,U+5374,U+53BB,U+53E3,U+5404,U+5426,U+542B,U+54EA,U+591F,U+5934,U+5B57,U+5B83,U+5C06,U+5C11,U+5C1D,U+5C31,U+5C3E,U+5C40,U+5C55,U+5DE5,U+5DF1-5DF2,U+5E0C,U+5E26,U+5E45,U+5E72,U+5F80,U+5F84,U+5F88,U+600E,U+60F3,U+6253,U+6269,U+6279,U+628A,U+62E9,U+63A2,U+63A7,U+64CD,U+652F,U+6536,U+6539,U+6559,U+65E2,U+65E7,U+6613,U+6620,U+671B,U+6743,U+67D0,U+6811,U+6838-6839,U+6848,U+68F5,U+6982,U+6B67,U+6BB5,U+6CA1,U+6CBF,U+6D41,U+6D4B,U+6E05,U+7167,U+7247,U+72EC,U+73B0,U+76CA,U+771F,U+786E,U+79F0,U+7ACB,U+7AEF,U+7EC4,U+7EC6,U+7EC8,U+7ED8-7ED9,U+7EDF,U+7F00,U+7F6E,U+811A,U+81EA,U+81F4,U+8282,U+82B1,U+8303,U+88AB,U+89C1,U+8BC4,U+8BCD,U+8BF4,U+8D1F,U+8D70,U+8D77,U+8D8A,U+8DB3,U+8DDF,U+8DEF,U+8F6E,U+8F83,U+8FD1,U+8FD8,U+8FDE,U+9047,U+9053,U+907F,U+91C7,U+91CA,U+9519,U+95E8,U+964D,U+9650,U+96BE,U+9875,U+9884,U+9988,U+9996,U+9AA4,U+FF1B,U+FF1F;}
+@font-face{font-family:"LR Academic Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url("/fonts/reading/ui.048b3f55be9d.woff2") format("woff2");unicode-range:U+2191,U+2193,U+4E00,U+4E0D,U+4E2A,U+4EBA,U+4ECB,U+4F4D,U+5165,U+5173,U+53CB,U+5730,U+5BA2,U+5F00,U+5F55,U+6253,U+62E9,U+6587,U+6700,U+672C,U+6B21,U+76EE,U+777F,U+7AE0,U+7B80,U+89C8,U+8BA1,U+8BB0,U+8BBF,U+8FD1,U+9009,U+91CF,U+94FE,U+95ED-95EE,U+9884,U+9C81;}
+@font-face{font-family:"LR Academic Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url("/fonts/reading/ui.9490748fd763.woff2") format("woff2");unicode-range:U+3002,U+4E2D,U+4E86,U+4E9B,U+4ECE,U+4EE3,U+4EF7,U+4F30,U+4FDD,U+503C,U+518D,U+5206,U+524D,U+5347,U+53D8,U+540C,U+540E,U+54EA,U+5728,U+578B,U+591A,U+59CB,U+5B9E,U+5C11,U+5C1D,U+5C31,U+5E26,U+5F97,U+6210,U+628A,U+63A8,U+63D0,U+65B0,U+66F4,U+6765,U+679C,U+6811,U+6A21,U+6B65,U+6BD4,U+7406,U+751F,U+7528,U+7559,U+7684,U+7801,U+7ED3,U+7EED,U+7F6E,U+89E3,U+8BD5,U+8BFB,U+8F83,U+8FD9,U+90E8,U+91CC-91CD,U+95F4,U+9762,U+9A8C,U+9AA4,U+FF0C;}</style>
   
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
@@ -204,12 +205,17 @@
   <nav class="reading-breadcrumbs" aria-label="文章位置">
     <ol><li><a href="/">个人简介</a></li><li><a href="/notes/">文章</a></li><li><a href="/notes/#research">研究笔记</a></li></ol>
   </nav>
-  <h1>TreeRL：树搜索如何帮助大模型强化学习</h1>
+  <h1>TreeRL：怎样从最终答案学到中间步骤</h1>
   
   
-  <p><time datetime="2026-12-06">2026.12.06</time><span aria-hidden="true"> · </span>
+  <p class="reading-note-meta">
+    <span class="reading-paper-date">论文首次公开 <time datetime="2025-06-13" data-date-kind="paper">2025.06.13</time></span>
+    <span class="reading-updated">解读更新于 <time datetime="2026-12-06">2026.12.06</time></span>
+    
 <span class="reading-byline"><a class="reading-author" href="/" rel="author" lang="zh-CN" hreflang="zh-CN" title="鲁睿的中文主页">鲁睿</a> <a class="reading-author" href="/en/" rel="author" lang="en" hreflang="en" title="Rui Lu’s English profile">Rui Lu</a></span>
-<span class="reading-views" id="busuanzi_container_page_pv"><span aria-hidden="true"> · </span><span id="busuanzi_value_page_pv">—</span> <span data-edit-field="interface:article_views.zh">次阅读</span></span></p>
+
+    <span class="reading-views" id="busuanzi_container_page_pv"><span id="busuanzi_value_page_pv">—</span> <span data-edit-field="interface:article_views.zh">次阅读</span></span>
+  </p>
   
 </header>
 <div class="container-fluid nopadding-x">
@@ -227,86 +233,99 @@
             
             <details class="reading-toc-mobile" data-reading-toc>
               <summary><span data-edit-field="interface:article_toc.zh">文章目录</span></summary>
-              <nav aria-label="文章目录"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E5%9C%A8%E4%B8%8D%E7%A1%AE%E5%AE%9A%E7%9A%84%E4%BD%8D%E7%BD%AE%E5%88%86%E6%94%AF"><span class="reading-toc-text">为什么在不确定的位置分支</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E6%9C%80%E7%BB%88%E7%AD%94%E6%A1%88%E6%80%8E%E6%A0%B7%E5%8F%98%E6%88%90%E4%B8%AD%E9%97%B4%E6%AD%A5%E9%AA%A4%E7%9A%84%E5%8F%8D%E9%A6%88"><span class="reading-toc-text">最终答案怎样变成中间步骤的反馈</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#on-policy-%E5%9C%A8%E8%BF%99%E9%87%8C%E6%98%AF%E4%BB%80%E4%B9%88%E6%84%8F%E6%80%9D"><span class="reading-toc-text">On-policy 在这里是什么意思</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#%E4%BB%8E%E5%93%AA%E9%87%8C%E8%AF%BB%E4%BB%A3%E7%A0%81"><span class="reading-toc-text">从哪里读代码</span></a></li></ol></nav>
+              <nav aria-label="文章目录"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#branching"><span class="reading-toc-text">把尝试用在更值得比较的位置</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#step-feedback"><span class="reading-toc-text">用后续结果，估计中间步骤的价值</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#on-policy"><span class="reading-toc-text">模型变了，就重新生成树</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#results"><span class="reading-toc-text">实验带来了多少提升</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#code-and-data"><span class="reading-toc-text">从哪里开始读代码</span></a></li></ol></nav>
             </details>
             
             <div class="markdown-body">
               
-              <p>TreeRL
-是我作为共同第一作者参与的一项工作，研究如何把树搜索用于大模型强化学习。核心问题是：<strong>模型做完一道题后，怎样利用最终结果，判断前面哪些推理步骤更值得学习？</strong></p>
-<p>通常可以让模型对同一道题生成多条完整答案，再根据答案是否正确进行训练。TreeRL
-进一步组织这些尝试：保留共同的推理前缀，在模型不确定的位置展开不同分支，观察它们分别通向什么结果。</p>
+              <p>做一道数学题，前面的推导可能都对，最后却算错了一个数。如果只给整份答案一个“错”，我们就很难知道哪些步骤值得保留，哪些地方应该换一种做法。</p>
+<p>用最终答案训练大模型时，也会遇到这个问题。我们可以让模型反复做同一道题，但完整答案的对错，仍然很难直接解释前面的某一步起了什么作用。TreeRL
+的出发点是：<strong>保留一部分推理，尝试不同的后续，再用这些结果了解前面的步骤。</strong></p>
 <p><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2506.11902">论文</a> · <a
-target="_blank" rel="noopener" href="https://github.com/THUDM/TreeRL">GitHub 代码</a> · <a
-href="/en/notes/treerl/">English version</a></p>
-<h2 id="为什么在不确定的位置分支">为什么在不确定的位置分支</h2>
-<p>一道推理题中，有些步骤比较明确，有些步骤则可能有多种选择。把有限的采样预算花在哪里，会影响我们能探索到多少有用的解法。</p>
-<p>TreeRL 使用 EPTree 进行采样。它根据模型输出的 token
-概率分布，用熵衡量不确定性，从已有推理路径中选择较不确定的位置，生成新的后续内容，直到得到最终答案。不同分支共享前面的内容，因此可以把更多生成预算用在后续探索上。</p>
-<p>这里的不确定性来自模型本身。它提供了一个值得尝试其他路径的位置，但这个位置本身并不一定出错。最终仍然需要通过答案核验，判断分支的效果。</p>
-<figure class="research-note-figure">
-<a class="research-note-image" href="/img/research/treerl.svg" target="_blank" rel="noopener noreferrer"><img src="/img/research/treerl.svg" alt="TreeRL 在不确定的推理位置展开不同分支，并利用各分支的结果构建强化学习反馈" width="461" height="186" loading="lazy" decoding="async"></a>
+target="_blank" rel="noopener" href="https://github.com/THUDM/TreeRL">代码</a> · <a
+href="/en/notes/treerl/">English</a></p>
+<h2 id="branching">把尝试用在更值得比较的位置</h2>
+<p>最直接的做法，是每次都让模型从题目开始，生成一条完整解法。问题在于，几条解法可能花了很多篇幅重复相似的开头，真正有分歧的地方却没有得到足够尝试。</p>
+<p>TreeRL
+先生成几条解法，再从其中一些位置继续分支。新分支共享之前的内容，只重新生成后半段。多条解法因此组成一棵树：共同的开头是树干，不同的后续是分支，最终答案位于末端。</p>
+<p>接下来的问题是选在哪里分支。我们回看模型生成文字时记录的概率，优先选择模型给已生成
+token 较低概率的位置。Token
+是模型生成文字时使用的小片段，可以是字、词的一部分或标点。既然模型对自己选出的内容并不十分确定，就值得从它之前的内容出发，再试其他后续。</p>
+<figure class="research-note-figure research-explainer">
+<a class="research-note-image" href="/img/research/notes/treerl-branches-zh.svg" target="_blank" rel="noopener noreferrer">
+<picture>
+<source media="(max-width: 600px)" srcset="/img/research/notes/treerl-branches-zh-mobile.svg" width="400" height="620">
+<img src="/img/research/notes/treerl-branches-zh.svg" alt="几条新解法共享已有的推理内容，在选中的 token 之前分开生成后续，再分别核验最终答案。" width="760" height="420" loading="lazy" decoding="async">
+</picture> </a>
 <figcaption>
-TreeRL
-的树搜索与训练流程。来源：<a target="_blank" rel="noopener" href="https://arxiv.org/html/2506.11902v1">TreeRL
-论文</a>。
+图 1 ·
+保留共同的开头，把生成预算用于不同的后续。位置与解法均为示意，不是某一道评测题的原始记录。
 </figcaption>
 </figure>
-<h2
-id="最终答案怎样变成中间步骤的反馈">最终答案怎样变成中间步骤的反馈</h2>
-<p>树中的不同路径共享一部分内容。收集各条路径的最终结果后，就可以比较经过某个步骤的后续尝试表现如何，为这个步骤提供训练信号。</p>
-<p>论文结合了两种优势信号：一部分比较该步骤的结果与整道题的整体表现，另一部分比较它与父节点的表现。两部分分别称为全局优势和局部优势，具体定义见<a
+<p>论文把这个方法称为 EPTree。选点用的分数是已生成 token
+的负对数概率，即 −log
+p；概率越低，分数越高。它还避开接近答案末尾的位置，希望探索不同的推理过程。这里的低概率只是选择尝试位置的依据，不能证明原来的步骤出错了。分支最后是否有用，仍要看答案核验。</p>
+<h2 id="step-feedback">用后续结果，估计中间步骤的价值</h2>
+<p>树生成后，我们核验每条完整解法的答案。对于树中的某一步，再统计所有经过它的后续解法，有多少最终答对了。</p>
+<p>看一个小例子：这道题一共采样了 8 条完整解法，其中 4
+条答对。经过某个中间位置的 4 条解法中，3
+条答对；再往下走到其中一个分支，有 2 条后续，两条都答对。</p>
+<figure class="research-note-figure research-explainer">
+<a class="research-note-image" href="/img/research/notes/treerl-feedback-zh.svg" target="_blank" rel="noopener noreferrer">
+<picture>
+<source media="(max-width: 600px)" srcset="/img/research/notes/treerl-feedback-zh-mobile.svg" width="400" height="660">
+<img src="/img/research/notes/treerl-feedback-zh.svg" alt="示意：整道题 8 条解法答对 4 条，前一步的 4 条后续答对 3 条，这一步的 2 条后续都答对。该步骤比整体高 0.5，比前一步高 0.25。" width="760" height="470" loading="lazy" decoding="async">
+</picture> </a>
+<figcaption>
+图 2 ·
+用后续解法的正确比例估计步骤价值。数字仅用于解释计算方式；两次都答对，不表示以后一定答对。
+</figcaption>
+</figure>
+<p>我们可以把这个分支和两个参照比较。它的估计值是 1，减去整道题的平均值
+0.5，得到“全局优势”0.5；减去前一个位置的
+0.75，得到“局部优势”0.25。前者看这条路径在所有尝试中表现如何，后者比较它和上一步的后续表现。</p>
+<p>TreeRL
+将这两部分合在一起用于训练。共同的开头会出现在多条解法中，为避免它在训练里被反复计算得过重，还会降低这些共享步骤的权重。具体计算见<a
 target="_blank" rel="noopener" href="https://arxiv.org/html/2506.11902v1#S3.SS2">论文第 3.2
 节</a>。</p>
-<p>这些反馈直接来自当前模型生成的树和答案核验结果。因此，方法不需要另外训练一个过程奖励模型，但仍需要能检查最终答案的任务环境或验证器。</p>
-<h2 id="on-policy-在这里是什么意思">On-policy 在这里是什么意思</h2>
-<p>On-policy
-指训练样本来自正在训练的当前策略。随着模型更新，新的树也由更新后的模型生成。这样，探索到的推理路径与模型当前的能力更接近。</p>
-<p>可以从三个问题理解这个训练流程：</p>
-<table>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
-<thead>
-<tr>
-<th>问题</th>
-<th>TreeRL 的处理方式</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>在哪里尝试其他解法？</td>
-<td>在模型不确定的 token 位置展开分支。</td>
-</tr>
-<tr>
-<td>怎样判断这些尝试有没有用？</td>
-<td>核验最终答案，并利用树中的关系比较中间步骤。</td>
-</tr>
-<tr>
-<td>训练信号从哪里来？</td>
-<td>来自当前策略生成的树，以及其中各条路径的结果。</td>
-</tr>
-</tbody>
-</table>
-<p>论文在数学和代码推理任务中比较了 TreeRL 与生成独立推理链的
-ChainRL。阅读实验时，需要一起看基础模型、采样预算和答案验证方式。具体结果和设置见<a
-target="_blank" rel="noopener" href="https://arxiv.org/html/2506.11902v1#S4">第 4 节</a>。</p>
-<h2 id="从哪里读代码">从哪里读代码</h2>
+<p>这些反馈来自有限次尝试，是对后续表现的估计，不是对每一步推理正确性的证明。方法无需再训练一个专门给中间过程打分的模型，但仍需要核验最终答案。</p>
+<h2 id="on-policy">模型变了，就重新生成树</h2>
+<p>训练会改变模型的能力。之前很难的步骤，训练后可能已经容易了；原来几乎不会尝试的解法，也可能开始出现。如果一直用同一批旧树，树中的结果就越来越难反映当前模型。</p>
+<p>因此，TreeRL
+用当前正在训练的模型生成树，计算反馈、更新模型，再用更新后的模型生成下一批。这就是标题中
+on-policy 的含义：探索和学习跟着当前模型一起变化。</p>
+<h2 id="results">实验带来了多少提升</h2>
+<p>论文比较了 TreeRL 和生成独立解法的
+ChainRL。下图展示三个基础模型在六项数学、代码评测上的平均准确率。</p>
+<figure class="research-note-figure research-explainer">
+<a class="research-note-image" href="/img/research/notes/treerl-results-zh.svg" target="_blank" rel="noopener noreferrer">
+<picture>
+<source media="(max-width: 600px)" srcset="/img/research/notes/treerl-results-zh-mobile.svg" width="400" height="680">
+<img src="/img/research/notes/treerl-results-zh.svg" alt="六项评测平均准确率：GLM4-9B 的 ChainRL 和 TreeRL 分别为 27.2% 与 29.3%；Qwen2.5-14B 为 41.6% 与 44.5%；R1-Distill-7B 为 64.5% 与 65.8%。" width="760" height="530" loading="lazy" decoding="async">
+</picture> </a>
+<figcaption>
+图 3 · 根据<a target="_blank" rel="noopener" href="https://arxiv.org/html/2506.11902v1#S4.T1">论文表
+1</a>重绘，展示六项评测的平均准确率。第三组基础模型为
+R1-Distilled-Qwen-2.5-7B。
+</figcaption>
+</figure>
+<p>三个模型的平均分都有提高，但各个任务的变化并不一致。比较成本时也要分清：实验控制的是相近的生成
+token 预算。TreeRL 每题得到 30 条训练解法，ChainRL 为 16 条，因此 TreeRL
+的后续训练计算更多，不能把结果理解为总计算量相同。</p>
+<p>这项工作的收益来自两个相连的设计：通过分支得到更多可比较的后续，再利用共享关系，为中间步骤提供更细的反馈。</p>
+<h2 id="code-and-data">从哪里开始读代码</h2>
 <ul>
 <li><a
-target="_blank" rel="noopener" href="https://github.com/THUDM/TreeRL">项目说明</a>：训练方法、实验结果和整体使用入口。</li>
+target="_blank" rel="noopener" href="https://github.com/THUDM/TreeRL">项目说明</a>：整体流程与实验入口。</li>
 <li><a
 target="_blank" rel="noopener" href="https://github.com/THUDM/TreeRL/blob/main/openrlhf/trainer/ppo_utils/entropy_chain_local_manager.py">EPTree
-采样实现</a>：从这里看树的生成和分支管理。</li>
+采样实现</a>：选择分支位置、保留前缀和生成后续。</li>
 <li><a
-target="_blank" rel="noopener" href="https://github.com/THUDM/TreeRL/tree/main/scripts">训练启动脚本</a>：查看具体训练配置，再结合
-<code>openrlhf</code> 中的实现阅读。</li>
+target="_blank" rel="noopener" href="https://github.com/THUDM/TreeRL/tree/main/scripts">训练脚本</a>：对照采样参数和训练设置阅读。</li>
 </ul>
-<p>这篇文章依据公开论文与代码撰写。更多关于搜索智能体和大模型后训练的工作见<a
-href="/#research">我的主页</a>。如果你关心如何训练模型连续搜索、阅读网页，可以接着看
-<a
-href="/notes/deepdive/">DeepDive</a>；如果你关心如何从交互示范开始训练，可以看
+<p>我是<a href="/">鲁睿</a>，TreeRL
+的共同第一作者。把学习过程从数学推理扩展到多轮网页搜索，可以接着看 <a
+href="/notes/deepdive/">DeepDive</a>；如何先用交互示范教会模型操作，可以看
 <a href="/notes/agenttuning/">AgentTuning</a>。</p>
 
               
@@ -318,9 +337,9 @@ href="/notes/deepdive/">DeepDive</a>；如果你关心如何从交互示范开�
   <div class="reading-next-grid">
     
     
-      <a class="reading-next-card" href="/notes/deepdive/"><small>2025.09</small><strong>DeepDive：让模型学会搜索和查证</strong><p>DeepDive 从训练题目和搜索过程入手，让模型学习搜索、阅读网页和查证线索，并减少重复查询。</p><span aria-hidden="true">↗</span></a>
+      <a class="reading-next-card" href="/notes/deepdive/"><small>论文 · 2025.09</small><strong>DeepDive：让模型沿着线索搜索和查证</strong><p>题目只给了间接线索，模型该从哪里查起？从训练题目到搜索过程，解释 DeepDive 的设计。</p><span aria-hidden="true">↗</span></a>
     
-      <a class="reading-next-card" href="/notes/agenttuning/"><small>2026.12</small><strong>AgentTuning：用交互记录训练大模型的智能体能力</strong><p>从经过筛选的任务交互记录出发，结合通用对话数据，让模型学习选择操作、读取反馈并继续完成任务。</p><span aria-hidden="true">↗</span></a>
+      <a class="reading-next-card" href="/notes/agenttuning/"><small>论文 · 2023.10</small><strong>AgentTuning：让模型学会操作，也学会看反馈</strong><p>页面反馈和预想不一样，下一步该怎么办？AgentTuning 从操作与反馈的示范出发，训练能继续完成任务的模型。</p><span aria-hidden="true">↗</span></a>
     
   </div>
 </nav>
@@ -393,7 +412,7 @@ href="/notes/deepdive/">DeepDive</a>；如果你关心如何从交互示范开�
     
     <div class="license-title">
       
-      <a href="https://learningrate1.com/notes/treerl/">TreeRL：树搜索如何帮助大模型强化学习</a>
+      <a href="https://learningrate1.com/notes/treerl/">TreeRL：怎样从最终答案学到中间步骤</a>
       
     </div>
     
@@ -432,9 +451,9 @@ href="/notes/deepdive/">DeepDive</a>；如果你关心如何从交互示范开�
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/notes/agenttuning/" title="AgentTuning：用交互记录训练大模型的智能体能力">
+                      <a href="/notes/agenttuning/" title="AgentTuning：让模型学会操作，也学会看反馈">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">AgentTuning：用交互记录训练大模型的智能体能力</span>
+                        <span class="hidden-mobile">AgentTuning：让模型学会操作，也学会看反馈</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -442,8 +461,8 @@ href="/notes/deepdive/">DeepDive</a>；如果你关心如何从交互示范开�
                   <article class="post-next col-6">
                     
                     
-                      <a href="/notes/deepdive/" title="DeepDive：让模型学会搜索和查证">
-                        <span class="hidden-mobile">DeepDive：让模型学会搜索和查证</span>
+                      <a href="/notes/deepdive/" title="DeepDive：让模型沿着线索搜索和查证">
+                        <span class="hidden-mobile">DeepDive：让模型沿着线索搜索和查证</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>
@@ -490,9 +509,6 @@ href="/notes/deepdive/">DeepDive</a>；如果你关心如何从交互示范开�
 
   
 
-
-
-  
 
 
 
@@ -790,14 +806,6 @@ href="/notes/deepdive/">DeepDive</a>；如果你关心如何从交互示范开�
       window.anchors.options.class = 'anchorjs-link-left';
     }
     window.anchors.add(res.join(', '));
-  });
-</script>
-
-
-  
-<script>
-  Fluid.utils.createScript('/lib/fancybox/jquery.fancybox.min.js', function() {
-    Fluid.plugins.fancyBox();
   });
 </script>
 
