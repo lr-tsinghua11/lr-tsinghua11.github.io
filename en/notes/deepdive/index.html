@@ -1,0 +1,824 @@
+
+
+<!DOCTYPE html>
+<html lang="en" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/profile/apple-touch-icon.png">
+  <link rel="icon" href="/img/profile/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="鲁睿 Rui Lu">
+  <meta name="keywords" content="鲁睿,Rui Lu,KEG,GLM,Deep Search,Agentic RL,多智能体">
+  <meta name="description" content="Rui Lu explains how DeepDive builds knowledge-graph questions, trains search agents with multi-turn RL, and evaluates them on BrowseComp. Includes paper, code and data.">
+  <meta name="robots" content="max-image-preview:large">
+  
+  
+  
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="DeepDive: Training Search Agents with Multi-Turn RL | Rui Lu">
+    <meta property="og:description" content="Rui Lu explains how DeepDive builds knowledge-graph questions, trains search agents with multi-turn RL, and evaluates them on BrowseComp. Includes paper, code and data.">
+    <meta property="og:url" content="https://learningrate1.com/en/notes/deepdive/">
+    <meta property="og:site_name" content="鲁睿 Rui Lu · Learning_rate">
+    <meta property="og:locale" content="en_US">
+    
+      <meta property="og:image" content="https://learningrate1.com/img/social/f6575e5cfc2240188392.png">
+      <meta property="og:image:alt" content="DeepDive: Training Search Agents with Multi-Turn RL">
+      
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+      
+      <meta property="og:image:type" content="image/png">
+    
+    <meta property="article:published_time" content="2026-12-06T11:20:46.000Z">
+    <meta property="article:modified_time" content="2026-12-06T11:20:46.000Z">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:creator" content="@lru43402768">
+    <meta name="twitter:title" content="DeepDive: Training Search Agents with Multi-Turn RL | Rui Lu">
+    <meta name="twitter:description" content="Rui Lu explains how DeepDive builds knowledge-graph questions, trains search agents with multi-turn RL, and evaluates them on BrowseComp. Includes paper, code and data.">
+    
+      <meta name="twitter:image" content="https://learningrate1.com/img/social/f6575e5cfc2240188392.png">
+      <meta name="twitter:image:alt" content="DeepDive: Training Search Agents with Multi-Turn RL">
+    
+  
+  
+  <link rel="canonical" href="https://learningrate1.com/en/notes/deepdive/">
+  <link rel="alternate" type="application/atom+xml" title="鲁睿 Rui Lu · Learning_rate" href="/atom.xml">
+  <link rel="alternate" hreflang="zh-CN" href="https://learningrate1.com/notes/deepdive/"><link rel="alternate" hreflang="en" href="https://learningrate1.com/en/notes/deepdive/"><link rel="alternate" hreflang="x-default" href="https://learningrate1.com/notes/deepdive/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://learningrate1.com/#rui-lu","name":"Rui Lu","givenName":"Rui","familyName":"Lu","alternateName":["鲁睿","Rui Lu (鲁睿)","Learning_rate"],"url":"https://learningrate1.com/","image":"https://learningrate1.com/img/profile/avatar.webp","email":"lu-r21@mails.tsinghua.edu.cn","mainEntityOfPage":[{"@id":"https://learningrate1.com/#page"},{"@id":"https://learningrate1.com/en/#page"}],"sameAs":["https://scholar.google.com/citations?user=-MGuqDcAAAAJ","https://github.com/lr-tsinghua11","https://twitter.com/lru43402768","https://www.zhihu.com/people/er-ji-yi-4"],"jobTitle":"Ph.D. student in Computer Science","affiliation":[{"@type":"CollegeOrUniversity","name":"Tsinghua University","url":"https://www.tsinghua.edu.cn/"},{"@type":"Organization","name":"Knowledge Engineering Group (KEG), Tsinghua University","url":"https://keg.cs.tsinghua.edu.cn/"}],"alumniOf":{"@type":"CollegeOrUniversity","name":"Tsinghua University"},"hasCredential":{"@type":"EducationalOccupationalCredential","name":"Bachelor of Science in Mathematics and Physics; Bachelor of Engineering in Software Engineering","credentialCategory":"Bachelor's degree","recognizedBy":{"@type":"CollegeOrUniversity","name":"Tsinghua University"}},"knowsAbout":["LLM post-training","Deep Search","Multi-turn agentic reinforcement learning","Multi-agent collaboration","Terminal agents","AI for Science"],"description":"I am Rui Lu (鲁睿), a second-year Ph.D. student in the Knowledge Engineering Group (KEG), Department of Computer Science and Technology, Tsinghua University, advised by Prof. Yuxiao Dong. I have worked on LLM training at Z.ai since 2023. As a core contributor to GLM-4.5 / GLM-5, I work on LLM post-training to improve the models' deep-search capabilities. I study multi-turn agentic reinforcement learning and multi-agent collaboration. I am currently studying terminal agents and am also interested in applying LLMs to scientific research (AI for Science). Feel free to get in touch on WeChat (ID: learning_rate)!"},{"@type":"WebSite","@id":"https://learningrate1.com/#website","url":"https://learningrate1.com/","name":"鲁睿 Rui Lu · Learning_rate","alternateName":"Learning_rate","inLanguage":["zh-CN","en"],"author":{"@id":"https://learningrate1.com/#rui-lu"}},{"@type":"BreadcrumbList","@id":"https://learningrate1.com/en/notes/deepdive/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Profile","item":"https://learningrate1.com/en/"},{"@type":"ListItem","position":2,"name":"Notes","item":"https://learningrate1.com/en/notes/"},{"@type":"ListItem","position":3,"name":"Research Notes","item":"https://learningrate1.com/en/notes/#research"}]},{"@type":"BlogPosting","@id":"https://learningrate1.com/en/notes/deepdive/#article","url":"https://learningrate1.com/en/notes/deepdive/","mainEntityOfPage":{"@id":"https://learningrate1.com/en/notes/deepdive/#page"},"headline":"DeepDive: Training Search Agents with Multi-Turn RL","description":"Rui Lu explains how DeepDive builds knowledge-graph questions, trains search agents with multi-turn RL, and evaluates them on BrowseComp. Includes paper, code and data.","image":"https://learningrate1.com/img/social/f6575e5cfc2240188392.png","inLanguage":"en","author":{"@id":"https://learningrate1.com/#rui-lu"},"articleSection":"研究笔记","citation":{"@type":"ScholarlyArticle","name":"DeepDive: Advancing Deep Search Agents with Knowledge Graphs and Multi-Turn RL","url":"https://arxiv.org/abs/2509.10446"},"datePublished":"2026-12-06T11:20:46.000Z","dateModified":"2026-12-06T11:20:46.000Z","isPartOf":{"@id":"https://learningrate1.com/#website"}},{"@type":"WebPage","@id":"https://learningrate1.com/en/notes/deepdive/#page","url":"https://learningrate1.com/en/notes/deepdive/","name":"DeepDive: Training Search Agents with Multi-Turn RL | Rui Lu","description":"Rui Lu explains how DeepDive builds knowledge-graph questions, trains search agents with multi-turn RL, and evaluates them on BrowseComp. Includes paper, code and data.","inLanguage":"en","dateModified":"2026-12-06T11:20:46.000Z","isPartOf":{"@id":"https://learningrate1.com/#website"},"breadcrumb":{"@id":"https://learningrate1.com/en/notes/deepdive/#breadcrumb"},"mainEntity":{"@id":"https://learningrate1.com/en/notes/deepdive/#article"}}]}</script>
+  <title>DeepDive: Training Search Agents with Multi-Turn RL | Rui Lu</title>
+
+  
+  <link  rel="stylesheet" href="/lib/bootstrap/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="/lib/github-markdown-css/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="/lib/hint/hint.min.css" />
+
+  <link  rel="stylesheet" href="/lib/fancybox/jquery.fancybox.min.css" />
+
+
+
+<!-- Keep Fluid's icon classes, with the original fonts served locally. -->
+
+<link rel="stylesheet" href="/lib/iconfont/core.css">
+
+
+
+<link rel="stylesheet" href="/lib/iconfont/extra.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+  <link  rel="stylesheet" href="/css/site.a5654df968fa.css" />
+  
+
+
+  
+  
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    var CONFIG = {"hostname":"learningrate1.com","root":"/","version":"1.8.14","typing":{"enable":false,"typeSpeed":80,"cursorChar":".","loop":true,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":2,"color":"#718dcc","options":{"showSpinner":false,"trickleSpeed":180,"minimum":0.08}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":true,"offset_factor":2},"web_analytics":{"enable":true,"baidu":"2d5b78dfbf046ab610d306e42da0ed37","google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml"};
+  </script>
+  
+  <script  src="/js/utils.js?v=2f3a1d7976b0" ></script>
+  <script  src="/js/color-schema.js?v=d84df1451ba8" ></script>
+
+  
+<meta name="generator" content="Hexo 5.4.1"></head>
+
+
+<body class="academic-site reading-site" data-topic="research">
+  <a class="skip-to-content" href="#main-content"><span data-edit-field="interface:skip.en">Skip to content</span></a>
+  
+
+  <header>
+    
+
+
+<div class="academic-header">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand identity-motion" href="/en/">
+      <svg xmlns="http://www.w3.org/2000/svg" class="learning-rate-mark" viewBox="0 0 46 38" width="46" height="38" fill="none" color="currentColor" aria-hidden="true" focusable="false">
+<path class="learning-rate-axis" d="M5 5v27h35" stroke="currentColor" stroke-opacity=".34" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="learning-rate-curve" d="M9 27L17 8C26 8 26 27 39 27" pathLength="1" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle class="learning-rate-end" cx="39" cy="27" r="2.2" fill="currentColor"/>
+</svg>
+      <strong>Learning_rate</strong>
+    </a>
+
+    <a class="mobile-language d-lg-none" data-language-switch href="/notes/deepdive/" lang="zh-CN" aria-label="切换到中文">中文</a>
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Navigation menu">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/en/">
+                
+                <span data-edit-field="interface:profile.en">Profile</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/en/notes/" aria-current="location">
+                
+                <span data-edit-field="interface:notes.en">Notes</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/links/">
+                
+                <span data-edit-field="interface:friends.en">Friends</span>
+              </a>
+            </li>
+          
+        
+        <li class="nav-item language-item"><a class="nav-link language-switch" data-language-switch href="/notes/deepdive/" lang="zh-CN" hreflang="zh-CN" aria-label="切换到中文"><span class="language-mark" aria-hidden="true">文</span>中文</a></li>
+        
+          <li class="nav-item" id="search-btn">
+            <button class="nav-link nav-action" type="button" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              &nbsp;<i class="iconfont icon-search" aria-hidden="true"></i>&nbsp;
+            </button>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <button class="nav-link nav-action" type="button" aria-label="Switch color theme"><i
+                class="iconfont icon-dark" id="color-toggle-icon" aria-hidden="true"></i></button>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+</div>
+
+
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    
+      
+
+<header class="reading-masthead" data-topic="research">
+  <nav class="reading-breadcrumbs" aria-label="Article location">
+    <ol><li><a href="/en/">Profile</a></li><li><a href="/en/notes/">Notes</a></li><li><a href="/en/notes/#research">Research Notes</a></li></ol>
+  </nav>
+  <h1>DeepDive: Training Search Agents with Multi-Turn RL</h1>
+  
+  
+  <p><time datetime="2026-12-06">2026.12.06</time><span aria-hidden="true"> · </span>
+<span class="reading-byline"><a class="reading-author" href="/en/" rel="author" lang="en" hreflang="en" title="Rui Lu’s English profile">Rui Lu</a> <a class="reading-author" href="/" rel="author" lang="zh-CN" hreflang="zh-CN" title="鲁睿的中文主页">鲁睿</a></span>
+<span class="reading-views" id="busuanzi_container_page_pv"><span aria-hidden="true"> · </span><span id="busuanzi_value_page_pv">—</span> <span data-edit-field="interface:article_views.en">reads</span></span></p>
+  
+</header>
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            
+            
+            <details class="reading-toc-mobile" data-reading-toc>
+              <summary><span data-edit-field="interface:article_toc.en">On this page</span></summary>
+              <nav aria-label="On this page"><ol class="reading-toc"><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#training-questions"><span class="reading-toc-text">Training questions</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#multi-turn-rl"><span class="reading-toc-text">Multi-turn RL</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#browsecomp-results"><span class="reading-toc-text">BrowseComp results</span></a></li><li class="reading-toc-item reading-toc-level-2"><a class="reading-toc-link" href="#code-and-data"><span class="reading-toc-text">Code and data</span></a></li></ol></nav>
+            </details>
+            
+            <div class="markdown-body">
+              
+              <p>DeepDive is work I co-authored on training models to answer questions
+through web search. A useful search agent needs to find sources, read
+pages, follow new clues, and decide when it has enough evidence to
+answer.</p>
+<p>We work on two parts of this problem: <strong>building questions that
+require several searches, and training models to carry out those
+searches.</strong> During reinforcement learning, we also penalize
+similar queries within the same attempt to discourage repeated
+searches.</p>
+<p><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2509.10446">Paper</a> · <a
+target="_blank" rel="noopener" href="https://github.com/THUDM/DeepDive">Code</a> · <a
+target="_blank" rel="noopener" href="https://huggingface.co/datasets/zai-org/DeepDive">Dataset</a> · <a
+href="/notes/deepdive/">中文版</a></p>
+<h2 id="training-questions">Training questions</h2>
+<p>A knowledge graph connects facts about entities such as people,
+works, and awards. DeepDive selects a path through these connections,
+rewrites some names and dates as indirect descriptions, and turns the
+path into a question. The answer comes from known information at the end
+of the path.</p>
+<p>For example, a question can describe a work indirectly, use that work
+to identify a person, and then ask for a fact about that person. A model
+must resolve each clue before it can look up the next one. When
+constructing paths, we filter candidate entities by their connectivity
+and use a model to judge whether the next step fits the clues already
+selected.</p>
+<figure class="research-note-figure">
+<a class="research-note-image" href="/img/research/deepdive.svg" target="_blank" rel="noopener noreferrer"><img src="/img/research/deepdive.svg" alt="DeepDive selects connected facts from a knowledge graph, rewrites clues, and generates training questions and answers" width="878" height="266" loading="lazy" decoding="async" data-article-image=""></a>
+<figcaption>
+Question construction from knowledge graphs.
+<a target="_blank" rel="noopener" href="https://arxiv.org/html/2509.10446v2#S2.F3">Figure 3 of the
+paper</a>.
+</figcaption>
+</figure>
+<p>We then let a search-capable model attempt each question four times
+and retain questions it fails on all four attempts. This selects
+questions that remain difficult for that model.</p>
+<p>The experimental setup in <a
+target="_blank" rel="noopener" href="https://arxiv.org/html/2509.10446v2#S3.SS1">Section 3.1</a>
+reports <strong>3,250 questions</strong> from KILT and AMiner: 1,016 for
+preparing supervised fine-tuning data and 2,234 for reinforcement
+learning. Sampling and filtering solutions to the supervised split
+produces 858 demonstration trajectories. Here, a trajectory is a record
+of the model's searches, page reads, and answer.</p>
+<h2 id="multi-turn-rl">Multi-turn RL</h2>
+<p>The model can search for keywords, click a search result, and open a
+URL. It reads the returned information and decides what to do next.</p>
+<p>Training starts with supervised fine-tuning on demonstration
+trajectories so that the model learns how to use these tools. Multi-turn
+GRPO then samples several attempts at the same question, compares their
+rewards, and uses that feedback to update the model. Correctness rewards
+require valid tool use and an accepted final answer.</p>
+<p>We also compare the words in the queries made during an attempt. For
+each pair of queries, Jaccard similarity measures the overlap between
+their word sets. We average these pairwise similarities and subtract a
+corresponding penalty from the reward. <strong>More similar queries
+receive a larger penalty.</strong> This encourages the model to change
+its searches as it follows new evidence.</p>
+<h2 id="browsecomp-results">BrowseComp results</h2>
+<p><a target="_blank" rel="noopener" href="https://openai.com/index/browsecomp/">BrowseComp</a>
+contains 1,266 questions designed to require substantial web research.
+The following numbers come from <a
+target="_blank" rel="noopener" href="https://arxiv.org/html/2509.10446v2#S3.T1">Table 1 of arXiv
+v2</a>:</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">BrowseComp accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DeepDive-32B after supervised fine-tuning</td>
+<td style="text-align: right;">9.5%</td>
+</tr>
+<tr>
+<td>DeepDive-32B after multi-turn reinforcement learning</td>
+<td style="text-align: right;"><strong>15.3%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The increase is <strong>5.8 percentage points</strong>. These results
+use all 1,266 questions, allow up to 128 interaction turns, and average
+two evaluation runs.</p>
+<figure class="research-note-figure">
+<a class="research-note-image" href="/img/research/deepdive-results.svg" target="_blank" rel="noopener noreferrer"><img src="/img/research/deepdive-results.svg" alt="DeepDive results comparing tool use during training, larger interaction budgets, and accuracy before and after reinforcement learning" width="399" height="126" loading="lazy" decoding="async" data-article-image=""></a>
+<figcaption>
+Figure 1 of the paper. Evaluation settings are described in
+<a target="_blank" rel="noopener" href="https://arxiv.org/html/2509.10446v2#S3">Section 3</a>.
+</figcaption>
+</figure>
+<p>The paper also studies larger tool-call budgets and multiple
+independent attempts at a question. Some training curves, ablations, and
+parallel-sampling experiments use <strong>BrowseComp-266</strong>, a
+266-question subset. Those results should be read with their particular
+evaluation settings.</p>
+<p><a target="_blank" rel="noopener" href="https://arxiv.org/html/2509.10446v2#S4">Section 4</a>
+describes an additional data-construction approach in which people and
+models help create questions and check answers. Both kinds of data are
+used in GLM-4.5 post-training.</p>
+<h2 id="code-and-data">Code and data</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://github.com/THUDM/DeepDive">DeepDive repository</a>:
+question construction and model training. Start with the <a
+target="_blank" rel="noopener" href="https://github.com/THUDM/DeepDive/blob/main/training/README.md">training
+guide</a> for the training workflow.</li>
+<li><a target="_blank" rel="noopener" href="https://huggingface.co/datasets/zai-org/DeepDive">DeepDive
+dataset</a>: training questions and demonstrations of searching, reading
+pages, and answering.</li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/html/2509.10446v2">Full paper, arXiv
+v2</a>: algorithm details, evaluation settings, and additional
+experiments.</li>
+</ul>
+<p>This is the English version of <a href="/notes/deepdive/">my Chinese
+research note</a>. I am <a href="/en/">Rui Lu (鲁睿)</a>, a Ph.D.
+student at Tsinghua University's KEG Lab working on LLM post-training
+and search agents. More of my work is on <a href="/en/#research">my
+research page</a>.</p>
+
+              
+            </div>
+            
+
+<nav class="reading-next" aria-labelledby="reading-next-title">
+  <div class="reading-next-heading"><h2 id="reading-next-title">Further reading</h2><a href="/en/notes/">All notes <span aria-hidden="true">↗</span></a></div>
+  <div class="reading-next-grid">
+    
+    
+      <a class="reading-next-card" href="/en/notes/treerl/"><small>2026.12</small><strong>TreeRL: On-Policy Tree Search for LLM Training</strong><p>Explore alternative reasoning paths at uncertain steps, then use their outcomes to pr</p><span aria-hidden="true">↗</span></a>
+    
+      <a class="reading-next-card" href="/en/notes/agenttuning/"><small>2026.12</small><strong>AgentTuning: AgentInstruct Data and AgentLM Models</strong><p>Learn from verified interaction trajectories alongside general conversations, then ev</p><span aria-hidden="true">↗</span></a>
+    
+  </div>
+</nav>
+
+
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3 identity-license">
+    
+<a class="identity-signature identity-motion" href="/en/" rel="author">
+  <img class="identity-avatar" src="/img/previews/avatar-144.b30874473b.webp" srcset="/img/previews/avatar-144.b30874473b.webp 1x, /img/previews/avatar-288.acdcbfc92e.webp 2x, /img/previews/avatar-432.b5acce3b71.webp 3x" width="56" height="56" alt="" loading="lazy" decoding="async">
+  <span class="identity-copy">
+    <span class="identity-name"><svg xmlns="http://www.w3.org/2000/svg" class="learning-rate-mark" viewBox="0 0 46 38" width="46" height="38" fill="none" color="currentColor" aria-hidden="true" focusable="false">
+<path class="learning-rate-axis" d="M5 5v27h35" stroke="currentColor" stroke-opacity=".34" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="learning-rate-curve" d="M9 27L17 8C26 8 26 27 39 27" pathLength="1" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle class="learning-rate-end" cx="39" cy="27" r="2.2" fill="currentColor"/>
+</svg><span>Learning_rate</span></span>
+    <span class="identity-owner">鲁睿 Rui Lu</span>
+  </span>
+</a>
+
+    
+    <div class="license-title">
+      
+      <a href="https://learningrate1.com/en/notes/deepdive/index.html">DeepDive: Training Search Agents with Multi-Turn RL</a>
+      
+    </div>
+    
+    <div class="license-meta">
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>Posted on</div>
+          <div>December 6, 2026</div>
+        </div>
+      
+      
+      <div class="license-meta-item">
+        <div>Licensed under</div>
+        <div>
+          
+            
+            
+              <a target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+              <span class="hint--top hint--rounded" aria-label="BY - Attribution">
+                <i class="iconfont icon-by"></i>
+              </span>
+              </a>
+            
+          
+        </div>
+      </div>
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header"><i class="iconfont icon-list"></i>&nbsp;Table of Contents</p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+
+    
+
+    
+      <button id="scroll-top-button" type="button" aria-label="Back to top" title="Back to top" hidden>
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </button>
+    
+
+    
+      
+<div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="ModalLabel" class="modal-title">Search</h2>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close search">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="site-search-field">
+        <label class="sr-only" for="local-search-input">Search papers and articles</label>
+        <input type="search" id="local-search-input" class="form-control" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200"
+          aria-controls="local-search-result" aria-describedby="local-search-status" placeholder="Papers, articles, keywords">
+      </div>
+      <div class="modal-body site-search-body">
+        <p id="local-search-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        <button id="local-search-retry" type="button" hidden>Try again</button>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+      <p class="site-search-help">↑ ↓ to select · Enter to open · Esc to close</p>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    
+<div class="footer-inner">
+  <div class="footer-content">
+    <span class="footer-copyright">© 2026 <span data-edit-field="profile:name_en">Rui Lu</span></span>
+    <a href="/atom.xml" type="application/atom+xml" title="Subscribe to posts with an RSS reader"><span data-edit-field="interface:subscribe_articles.en">Subscribe via RSS</span></a>
+  </div>
+  
+<div class="statistics" data-site-statistics data-statistics-src="https://busuanzi.ibruce.info/busuanzi/2.3//busuanzi.pure.mini.js" title="Last recorded · 2026-12-02">
+  <span class="statistic" id="busuanzi_container_site_pv">
+    <span class="statistic-value" id="busuanzi_value_site_pv" data-statistic-value>35,086</span>
+    <span class="statistic-label"><span data-edit-field="interface:views.en">page views</span></span>
+  </span>
+  <span class="statistic" id="busuanzi_container_site_uv">
+    <span class="statistic-value" id="busuanzi_value_site_uv" data-statistic-value>25,194</span>
+    <span class="statistic-label"><span data-edit-field="interface:visitors.en">visitors</span></span>
+  </span>
+  <span data-preview-statistics hidden><span data-edit-field="interface:preview_stats.en">Local previews do not count as visits</span></span>
+  <span data-snapshot-statistics hidden><span data-edit-field="interface:stats_snapshot.en">Last recorded</span> · <time datetime="2026-12-02">2026.12.02</time></span>
+</div>
+
+  
+</div>
+
+  </footer>
+
+  <script type="application/json" id="profile-layout">{"groups":{"home":["opening","benchmarks","education","research","honors","citations","notes"]},"styles":{}}</script>
+  <!-- Scripts -->
+  
+
+
+  <script  src="/lib/nprogress/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="/lib/nprogress/nprogress.min.css" />
+
+  <script>
+    (() => {
+      NProgress.configure({"showSpinner":false,"trickleSpeed":180,"minimum":0.08});
+      let finished = false;
+      // Fast pages need no flash; background resources do not hold this open.
+      const showTimer = setTimeout(() => {
+        if (!finished && document.readyState === 'loading') NProgress.start();
+      }, 150);
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        clearTimeout(showTimer);
+        NProgress.done();
+      };
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', finish, { once: true });
+      } else {
+        finish();
+      }
+      window.addEventListener('pagehide', finish, { once: true });
+      window.addEventListener('pageshow', event => {
+        if (event.persisted) { finish(); NProgress.remove(); }
+      });
+    })();
+  </script>
+
+
+<script  src="/lib/jquery/jquery.min.js" ></script>
+<script  src="/lib/bootstrap/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js?v=73597b08f5bb" ></script>
+<script  src="/js/plugins.js?v=c0ee3416a87f" ></script>
+
+
+
+  
+    
+      <script  src="/js/img-lazyload.js" ></script>
+    
+  
+
+
+
+
+
+
+  
+    <!-- Baidu Analytics -->
+    <script>
+      var _hmt = _hmt || [];
+      (function () {
+        function loadAnalytics() {
+          var host = location.hostname;
+          var preview = document.getElementById('review-bootstrap') ||
+            ['localhost', '127.0.0.1', '[::1]'].includes(host) ||
+            /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host);
+          if (preview) return;
+          var hm = document.createElement('script');
+          hm.async = true;
+          hm.src = 'https://hm.baidu.com/hm.js?2d5b78dfbf046ab610d306e42da0ed37';
+          document.head.appendChild(hm);
+        }
+        // Statistics load after the readable page, and only on the public site.
+        if (document.readyState === 'complete') loadAnalytics();
+        else window.addEventListener('load', loadAnalytics, { once: true });
+      })();
+    </script>
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+  
+<script>
+  var tocDesktop = matchMedia('(min-width:992px)');
+  var tocLoaded = false;
+  function loadDesktopToc() {
+    if (!tocDesktop.matches || tocLoaded) return;
+    tocLoaded = true;
+    Fluid.utils.createScript('/lib/tocbot/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      headingSelector : CONFIG.toc.headingSelector || 'h1,h2,h3,h4,h5,h6',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      collapseDepth   : CONFIG.toc.collapseDepth || 0,
+      scrollSmooth    : !matchMedia('(prefers-reduced-motion: reduce)').matches,
+      scrollSmoothOffset: -96,
+      headingsOffset  : -boardTop
+    });
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    });
+  }
+  if (tocDesktop.addEventListener) tocDesktop.addEventListener('change', loadDesktopToc);
+  else tocDesktop.addListener(loadDesktopToc);
+  loadDesktopToc();
+</script>
+
+
+  <script>
+  (function() {
+    var enableLang = CONFIG.code_language.enable && CONFIG.code_language.default;
+    var enableCopy = CONFIG.copy_btn;
+    if (!enableLang && !enableCopy) {
+      return;
+    }
+
+    function getBgClass(ele) {
+      return Fluid.utils.getBackgroundLightness(ele) >= 0 ? 'code-widget-light' : 'code-widget-dark';
+    }
+
+    var copyTmpl = '';
+    copyTmpl += '<div class="code-widget">';
+    copyTmpl += 'LANG';
+    copyTmpl += '</div>';
+    jQuery('.markdown-body pre').each(function() {
+      var $pre = jQuery(this);
+      if ($pre.find('code.mermaid').length > 0) {
+        return;
+      }
+      if ($pre.find('span.line').length > 0) {
+        return;
+      }
+
+      var lang = '';
+
+      if (enableLang) {
+        lang = CONFIG.code_language.default;
+        if ($pre[0].children.length > 0 && $pre[0].children[0].classList.length >= 2 && $pre.children().hasClass('hljs')) {
+          lang = $pre[0].children[0].classList[1];
+        } else if ($pre[0].getAttribute('data-language')) {
+          lang = $pre[0].getAttribute('data-language');
+        } else if ($pre.parent().hasClass('sourceCode') && $pre[0].children.length > 0 && $pre[0].children[0].classList.length >= 2) {
+          lang = $pre[0].children[0].classList[1];
+          $pre.parent().addClass('code-wrapper');
+        } else if ($pre.parent().hasClass('markdown-body') && $pre[0].classList.length === 0) {
+          $pre.wrap('<div class="code-wrapper"></div>');
+        }
+        lang = lang.toUpperCase().replace('NONE', CONFIG.code_language.default);
+      }
+      $pre.append(copyTmpl.replace('LANG', lang).replace('code-widget">',
+        getBgClass($pre[0]) + (enableCopy ? ' code-widget copy-btn" data-clipboard-snippet><i class="iconfont icon-copy"></i>' : ' code-widget">')));
+
+      if (enableCopy) {
+        Fluid.utils.createScript('/lib/clipboard/clipboard.min.js', function() {
+          var clipboard = new window.ClipboardJS('.copy-btn', {
+            target: function(trigger) {
+              var nodes = trigger.parentNode.childNodes;
+              for (var i = 0; i < nodes.length; i++) {
+                if (nodes[i].tagName === 'CODE') {
+                  return nodes[i];
+                }
+              }
+            }
+          });
+          clipboard.on('success', function(e) {
+            e.clearSelection();
+            e.trigger.innerHTML = e.trigger.innerHTML.replace('icon-copy', 'icon-success');
+            setTimeout(function() {
+              e.trigger.innerHTML = e.trigger.innerHTML.replace('icon-success', 'icon-copy');
+            }, 2000);
+          });
+        });
+      }
+    });
+  })();
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/lib/anchor-js/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/lib/fancybox/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/reading-navigation.js?v=3f48828cfe35" ></script>
+
+  <script  src="/js/local-search.js?v=d574eb753fcf" ></script>
+
+
+
+
+  <script  src="/js/academic.js?v=e5a18d4ce4b6" ></script>
+
+
+
+
+<script defer src="/js/visitor-map.js?v=5b91f4024f2c" data-visitor-tracker data-map-domain="learningrate1.com" data-map-endpoint="https://livetrafficfeed.com/static/pulse-maps/jquery.js"></script>
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">Blog works best with JavaScript enabled</div>
+  </noscript>
+</body>
+</html>

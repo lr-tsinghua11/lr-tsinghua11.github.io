@@ -49,7 +49,7 @@
   
   <link rel="canonical" href="https://learningrate1.com/notes/deepdive/">
   <link rel="alternate" type="application/atom+xml" title="鲁睿 Rui Lu · Learning_rate" href="/atom.xml">
-  
+  <link rel="alternate" hreflang="zh-CN" href="https://learningrate1.com/notes/deepdive/"><link rel="alternate" hreflang="en" href="https://learningrate1.com/en/notes/deepdive/"><link rel="alternate" hreflang="x-default" href="https://learningrate1.com/notes/deepdive/">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://learningrate1.com/#rui-lu","name":"Rui Lu","givenName":"Rui","familyName":"Lu","alternateName":["鲁睿","Rui Lu (鲁睿)","Learning_rate"],"url":"https://learningrate1.com/","image":"https://learningrate1.com/img/profile/avatar.webp","email":"lu-r21@mails.tsinghua.edu.cn","mainEntityOfPage":[{"@id":"https://learningrate1.com/#page"},{"@id":"https://learningrate1.com/en/#page"}],"sameAs":["https://scholar.google.com/citations?user=-MGuqDcAAAAJ","https://github.com/lr-tsinghua11","https://twitter.com/lru43402768","https://www.zhihu.com/people/er-ji-yi-4"],"jobTitle":"Ph.D. student in Computer Science","affiliation":[{"@type":"CollegeOrUniversity","name":"Tsinghua University","url":"https://www.tsinghua.edu.cn/"},{"@type":"Organization","name":"Knowledge Engineering Group (KEG), Tsinghua University","url":"https://keg.cs.tsinghua.edu.cn/"}],"alumniOf":{"@type":"CollegeOrUniversity","name":"Tsinghua University"},"hasCredential":{"@type":"EducationalOccupationalCredential","name":"Bachelor of Science in Mathematics and Physics; Bachelor of Engineering in Software Engineering","credentialCategory":"Bachelor's degree","recognizedBy":{"@type":"CollegeOrUniversity","name":"Tsinghua University"}},"knowsAbout":["LLM post-training","Deep Search","Multi-turn agentic reinforcement learning","Multi-agent collaboration","Terminal agents","AI for Science"],"description":"我是清华大学计算机系 KEG 实验室的直博二年级学生，自 2023 年起在智谱从事大模型训练工作。作为 GLM-4.5 / GLM-5 的核心贡献者，我负责优化基座模型的深度搜索（Deep Search）能力。我主要研究多轮强化学习与多智能体协作（Multi-turn Agentic RL & Multi-Agent Collaboration），近期在研究终端智能体（Terminal Agent），对大模型在科学研究中的应用（AI for Science）也很感兴趣。欢迎添加微信（微信号：learning_rate）和我交流！"},{"@type":"WebSite","@id":"https://learningrate1.com/#website","url":"https://learningrate1.com/","name":"鲁睿 Rui Lu · Learning_rate","alternateName":"Learning_rate","inLanguage":["zh-CN","en"],"author":{"@id":"https://learningrate1.com/#rui-lu"}},{"@type":"BreadcrumbList","@id":"https://learningrate1.com/notes/deepdive/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"个人简介","item":"https://learningrate1.com/"},{"@type":"ListItem","position":2,"name":"文章","item":"https://learningrate1.com/notes/"},{"@type":"ListItem","position":3,"name":"研究笔记","item":"https://learningrate1.com/notes/#research"}]},{"@type":"BlogPosting","@id":"https://learningrate1.com/notes/deepdive/#article","url":"https://learningrate1.com/notes/deepdive/","mainEntityOfPage":{"@id":"https://learningrate1.com/notes/deepdive/#page"},"headline":"DeepDive：让模型学会搜索和查证","description":"DeepDive 如何从知识图谱构建训练题目，再用多轮强化学习，让模型学会搜索、阅读网页和查证线索。介绍方法、BrowseComp 实验结果，以及开源代码和数据。","image":"https://learningrate1.com/img/social/a2e2e378a7da955a6743.png","inLanguage":"zh-CN","author":{"@id":"https://learningrate1.com/#rui-lu"},"articleSection":"研究笔记","citation":{"@type":"ScholarlyArticle","name":"DeepDive: Advancing Deep Search Agents with Knowledge Graphs and Multi-Turn RL","url":"https://arxiv.org/abs/2509.10446"},"datePublished":"2025-09-14T16:00:00.000Z","dateModified":"2026-11-27T16:00:00.000Z","isPartOf":{"@id":"https://learningrate1.com/#website"}},{"@type":"WebPage","@id":"https://learningrate1.com/notes/deepdive/#page","url":"https://learningrate1.com/notes/deepdive/","name":"DeepDive：让模型学会搜索和查证 | 鲁睿 Rui Lu","description":"DeepDive 如何从知识图谱构建训练题目，再用多轮强化学习，让模型学会搜索、阅读网页和查证线索。介绍方法、BrowseComp 实验结果，以及开源代码和数据。","inLanguage":"zh-CN","dateModified":"2026-11-27T16:00:00.000Z","isPartOf":{"@id":"https://learningrate1.com/#website"},"breadcrumb":{"@id":"https://learningrate1.com/notes/deepdive/#breadcrumb"},"mainEntity":{"@id":"https://learningrate1.com/notes/deepdive/#article"}}]}</script>
   <title>DeepDive：让模型学会搜索和查证 | 鲁睿 Rui Lu</title>
 
@@ -127,7 +127,7 @@
       <strong>Learning_rate</strong>
     </a>
 
-    <a class="mobile-language d-lg-none" data-language-switch href="/en/notes/" lang="en" aria-label="Switch to English">EN</a>
+    <a class="mobile-language d-lg-none" data-language-switch href="/en/notes/deepdive/" lang="en" aria-label="Switch to English">EN</a>
     <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
             data-target="#navbarSupportedContent"
             aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="导航菜单">
@@ -174,7 +174,7 @@
             </li>
           
         
-        <li class="nav-item language-item"><a class="nav-link language-switch" data-language-switch href="/en/notes/" lang="en" hreflang="en" aria-label="Switch to English"><span class="language-mark" aria-hidden="true">文</span>EN</a></li>
+        <li class="nav-item language-item"><a class="nav-link language-switch" data-language-switch href="/en/notes/deepdive/" lang="en" hreflang="en" aria-label="Switch to English"><span class="language-mark" aria-hidden="true">文</span>EN</a></li>
         
           <li class="nav-item" id="search-btn">
             <button class="nav-link nav-action" type="button" data-toggle="modal" data-target="#modalSearch" aria-label="搜索">
@@ -342,9 +342,11 @@ href="/#research">我的个人主页</a>查看。</p>
   <div class="reading-next-grid">
     
     
-      <a class="reading-next-card" href="/notes/llm-reasoning/"><small>2025.07</small><strong>大模型推理论文笔记：强化学习、熵与推理时计算</strong><p>大模型推理论文阅读笔记，记录强化学习中的熵变化、PPO 与 GRPO、过程奖励，以及推理时计算和工具使用。按阅读月份整理方法、公式与原论文图表。</p><span aria-hidden="true">↗</span></a>
+      <a class="reading-next-card" href="/notes/treerl/"><small>2026.12</small><strong>TreeRL：树搜索如何帮助大模型强化学习</strong><p>在不确定的位置尝试不同的推理路径，再用这些路径的结果，为强化学习提供更细的反馈。</p><span aria-hidden="true">↗</span></a>
     
-      <a class="reading-next-card" href="/2024/02/01/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%A7%91%E5%AD%A6/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/"><small>2024.02</small><strong>强化学习笔记：从 MDP、Q-learning 到 PPO</strong><p>从多臂老虎机、MDP 和 Bellman 方程，到 Q-learning、DQN、策略梯度、TRPO 与 PPO 的学习笔记。</p><span aria-hidden="true">↗</span></a>
+      <a class="reading-next-card" href="/notes/agenttuning/"><small>2026.12</small><strong>AgentTuning：用交互记录训练大模型的智能体能力</strong><p>从经过筛选的任务交互记录出发，结合通用对话数据，让模型学习选择操作、读取反馈并继续完成任务。</p><span aria-hidden="true">↗</span></a>
+    
+      <a class="reading-next-card" href="/notes/llm-reasoning/"><small>2025.07</small><strong>大模型推理论文笔记：强化学习、熵与推理时计算</strong><p>大模型推理论文阅读笔记，记录强化学习中的熵变化、PPO 与 GRPO、过程奖励，以及推理时计算和工具使用。按阅读月份整理方法、公式与原论文图表。</p><span aria-hidden="true">↗</span></a>
     
   </div>
 </nav>
@@ -455,6 +457,12 @@ href="/#research">我的个人主页</a>查看。</p>
                 <div class="post-prevnext my-3">
                   <article class="post-prev col-6">
                     
+                    
+                      <a href="/notes/treerl/" title="TreeRL：树搜索如何帮助大模型强化学习">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">TreeRL：树搜索如何帮助大模型强化学习</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
                     
                   </article>
                   <article class="post-next col-6">
