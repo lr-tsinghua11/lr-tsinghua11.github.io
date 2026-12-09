@@ -8,9 +8,9 @@
 - [Detailed profile](https://learningrate1.com/en/about/): full publications and experience.
 - [Notes](https://learningrate1.com/notes/): original articles, mostly in Chinese.
 
-我是清华大学计算机系 KEG 实验室的直博二年级学生，自 2023 年起在智谱从事大模型训练工作。作为 GLM-4.5 / GLM-5 的核心贡献者，我负责优化基座模型的深度搜索（Deep Search）能力。我主要研究多轮强化学习与多智能体协作（Multi-turn Agentic RL & Multi-Agent Collaboration），近期在研究终端智能体（Terminal Agent），对大模型在科学研究中的应用（AI for Science）也很感兴趣。欢迎添加微信（微信号：learning_rate）和我交流！
+我是清华大学计算机系 KEG 实验室的直博二年级学生，自 2023 年起在智谱从事大模型训练工作。作为 GLM-4.5 / GLM-5 的核心贡献者，我负责优化基座模型的深度搜索（Deep Search）能力。我主要研究智能体强化学习与多智能体（Agentic RL & Multi-Agent），近期在研究终端智能体（Terminal Agent），对大模型在科学研究中的应用（AI for Science）也很感兴趣。欢迎添加微信（微信号：learning_rate）和我交流！
 
-I am Rui Lu (鲁睿), a second-year Ph.D. student in the Knowledge Engineering Group (KEG), Department of Computer Science and Technology, Tsinghua University, advised by Prof. Yuxiao Dong. I have worked on LLM training at Z.ai since 2023. As a core contributor to GLM-4.5 / GLM-5, I work on LLM post-training to improve the models' deep-search capabilities. I study multi-turn agentic reinforcement learning and multi-agent collaboration. I am currently studying terminal agents and am also interested in applying LLMs to scientific research (AI for Science). Feel free to get in touch on WeChat (ID: learning_rate)!
+I am Rui Lu (鲁睿), a second-year Ph.D. student in the Knowledge Engineering Group (KEG), Department of Computer Science and Technology, Tsinghua University, advised by Prof. Yuxiao Dong. I have worked on LLM training at Z.ai since 2023. As a core contributor to GLM-4.5 / GLM-5, I work on LLM post-training to improve the models' deep-search capabilities. I mainly study agentic reinforcement learning and multi-agent systems. I am currently studying terminal agents and am also interested in applying LLMs to scientific research (AI for Science). Feel free to get in touch on WeChat (ID: learning_rate)!
 
 ## Education
 - Tsinghua University: Ph.D.; Advised by [Yuxiao Dong](https://keg.cs.tsinghua.edu.cn/yuxiao/); Department of Computer Science and Technology · KEG Lab; 2025 — 2030 (expected).
