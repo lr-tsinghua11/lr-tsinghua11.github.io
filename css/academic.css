@@ -805,10 +805,15 @@ body:has(.profile-wechat[open]) .review-launcher { visibility:hidden; }
 .education-list > .education-entry:last-child::after { bottom:calc(100% - var(--timeline-node-y)); }
 .education-list > .education-entry:only-child::after { content:none; }
 .education-label .education-period { margin:0; font-family:var(--ui-font); line-height:1.8; white-space:nowrap; }
+.education-graduation-note { display:block; font-size:calc(14px * var(--type-scale,1)); line-height:1.5; }
 .education-description { display:flex; align-items:center; gap:var(--education-mark-gap); min-width:0; }
 .education-copy { flex:1; min-width:0; }
 .education-entry .education-institution { margin-bottom:6px; }
 .education-description .education-program { display:grid; grid-template-columns:minmax(0,var(--education-degree-width)) minmax(0,1fr); align-items:baseline; gap:2px 14px; }
+.education-description .education-program--advised { grid-template-columns:minmax(0,1fr); }
+.education-advisor { display:inline-block; color:var(--profile-text); white-space:nowrap; }
+.education-advisor [data-edit-field] { white-space:inherit; }
+.education-advisor a { color:var(--profile-iris); text-decoration:underline; text-underline-offset:.18em; }
 .education-department { min-width:0; text-wrap:pretty; }
 .education-term { display:inline-block; max-width:100%; vertical-align:baseline; }
 .education-program .education-degree { min-width:0; font-family:var(--ui-font); font-size:calc(17px * var(--type-scale,1)); }
@@ -928,6 +933,7 @@ html[data-user-color-scheme="dark"] .publication-authors strong { color:#bed0ff;
   .education-list { --timeline-gap:30px; --timeline-node-y:calc(13.5px * var(--type-scale,1)); --education-mark-size:52px; --education-mark-gap:10px; }
   .education-entry { grid-template-columns:minmax(0,1fr); gap:10px; }
   .education-label .education-period { margin-top:0; }
+  .education-graduation-note { display:inline-block; margin-inline-start:6px; }
   .education-program .education-department { font-size:calc(17px * var(--type-scale,1)); }
   .publication h3 { font-size:calc(22px * var(--type-scale,1)); }
   .publication-summary, .biography, html[lang="en"] .biography, .interest p, .experience-entry p, .honors-list li, .service-list ul { font-size:calc(18px * var(--type-scale,1)); }
