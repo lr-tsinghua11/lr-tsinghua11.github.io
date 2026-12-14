@@ -4,7 +4,7 @@
   const modal = document.getElementById('modalSearch');
   const input = document.getElementById('local-search-input');
   const results = document.getElementById('local-search-result');
-  if (!modal || !input || !results) return;
+  if (!modal || !input || !results || modal.dataset.searchReady === 'true') return;
   const nativeModal = modal.tagName === 'DIALOG';
   const onModal = (name, callback, once = false) => {
     if (nativeModal) modal.addEventListener(name, callback, {once});
@@ -12,7 +12,6 @@
   };
   const hideModal = () => nativeModal ? window.LRSiteUI.closeSearch() : window.jQuery(modal).modal('hide');
   const showModal = () => nativeModal ? window.LRSiteUI.openSearch() : window.jQuery(modal).modal('show');
-  modal.dataset.searchReady = 'true';
   const en = document.documentElement.lang === 'en';
   const words = en ? {
     title: 'Search', idle: 'Search papers and articles by keyword.', loading: 'Loading search…',
@@ -249,4 +248,6 @@
     loadIndex();
     input.focus({preventScroll:true});
   }
+  modal.dataset.searchReady = 'true';
+  modal.dispatchEvent(new CustomEvent('lr:search-ready'));
 })();
