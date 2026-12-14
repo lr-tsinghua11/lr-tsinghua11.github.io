@@ -166,7 +166,7 @@
 })();
 
 
-/* Rolling benchmark digits, followed by one short highlight, once per visible panel. */
+/* Each benchmark digit turns once, with a brief highlight when it lands. */
 (() => {
   'use strict';
   const nodes = [...document.querySelectorAll('[data-benchmark-count]')];
@@ -181,13 +181,13 @@
     const target = Number(node.dataset.benchmarkCount);
     const value = node.querySelector('.benchmark-count-value');
     if (!value || !Number.isFinite(target) || target < 0 || target > 100) return;
-    counters.set(node, {node, value, target, units:Math.round(target * 10), done:false,
-      start:null, previous:null, delay:0, reels:null, wheels:[], settleAt:null, landedAt:null});
+    counters.set(node, {node, value, target, done:false,
+      start:null, delay:0, reels:null, wheels:[], landedAt:null});
   });
   if (!counters.size) return;
   const running = new Set();
-  const duration = 1800;
-  const shineDuration = 520;
+  const duration = 480;
+  const shineDuration = 200;
   let frame = 0;
 
   function prepareReels(counter) {
@@ -208,35 +208,30 @@
       digit.className = 'benchmark-digit';
       const strip = document.createElement('span');
       strip.className = 'benchmark-digit-strip';
-      // The repeated zero makes the wrap from nine to zero seamless.
-      for (let value = 0; value <= 10; value++) {
+      // Move directly from zero to the final digit, without cycling through 0–9.
+      const moves = character !== '0';
+      for (const value of moves ? ['0', character] : ['0']) {
         const cell = document.createElement('span');
-        cell.textContent = String(value % 10);
+        cell.textContent = value;
         strip.append(cell);
       }
       const leading = index < digitCount - 2;
       if (leading) digit.style.opacity = '0';
       digit.append(strip);
       reels.append(digit);
-      counter.wheels.push({digit, strip, leading, divisor:10 ** (digitCount - index - 1),
-        position:0, from:0, settleDuration:210 + index * 80, response:65 + index * 15});
+      counter.wheels.push({digit, strip, leading, moves, delay:index * 25,
+        duration:duration - (digitCount - 1) * 25});
       index++;
     }
     counter.reels = reels;
     counter.node.append(reels);
   }
 
-  function drawWheel(wheel, position, delta) {
-    const speed = Math.abs(position - wheel.position) / Math.max(1, delta);
-    wheel.position = position;
-    wheel.strip.style.transform = `translate3d(0, -${(position % 10).toFixed(5)}em, 0)`;
-    wheel.strip.style.setProperty('--reel-blur', Math.min(.7, speed * 2.2).toFixed(3) + 'px');
-    if (wheel.leading) wheel.digit.style.opacity = String(Math.min(1, position * 3));
-  }
-
-  function aura(counter, opacity, scale) {
-    counter.node.style.setProperty('--count-aura', opacity.toFixed(3));
-    counter.node.style.setProperty('--count-aura-scale', scale.toFixed(3));
+  function drawWheel(wheel, elapsed) {
+    const progress = Math.max(0, Math.min(1, (elapsed - wheel.delay) / wheel.duration));
+    const position = wheel.moves ? 1 - (1 - progress) ** 3 : 0;
+    wheel.strip.style.transform = `translate3d(0, -${position.toFixed(5)}em, 0)`;
+    if (wheel.leading) wheel.digit.style.opacity = String(Math.min(1, progress * 5));
   }
 
   function finish(counter) {
@@ -244,8 +239,7 @@
     counter.reels?.remove();
     counter.reels = null;
     counter.wheels = [];
-    ['--count-aura', '--count-aura-scale', '--count-shine-x', '--count-land-scale', '--count-land-glow']
-      .forEach(property => counter.node.style.removeProperty(property));
+    counter.node.style.removeProperty('--count-shine-x');
     counter.node.dataset.countState = 'complete';
     counter.done = true;
     running.delete(counter);
@@ -263,55 +257,24 @@
     frame = 0;
     running.forEach(counter => {
       // Start on a rendered frame so a busy initial paint cannot skip the count-in.
-      if (counter.start === null) {
-        counter.start = now + counter.delay;
-        counter.previous = now;
-      }
-      const delta = Math.max(0, now - counter.previous);
-      counter.previous = now;
+      if (counter.start === null) counter.start = now + counter.delay;
       if (now < counter.start) return;
       if (counter.landedAt !== null) {
         const progress = Math.min(1, (now - counter.landedAt) / shineDuration);
-        const pulse = Math.sin(Math.PI * progress);
         counter.node.style.setProperty('--count-shine-x', ((1 - progress) * 100).toFixed(2) + '%');
-        counter.node.style.setProperty('--count-land-scale', (1 + .04 * pulse).toFixed(4));
-        counter.node.style.setProperty('--count-land-glow', (.16 * pulse).toFixed(3) + 'em');
-        aura(counter, .65 * (1 - progress), 1 + .25 * progress);
         if (progress === 1) finish(counter);
         return;
       }
-      if (counter.settleAt !== null) {
-        let settled = true;
-        counter.wheels.forEach(wheel => {
-          const progress = Math.min(1, (now - counter.settleAt) / wheel.settleDuration);
-          const target = Math.floor(counter.units / wheel.divisor);
-          drawWheel(wheel, wheel.from + (target - wheel.from) * (1 - (1 - progress) ** 3), delta);
-          if (progress < 1) settled = false;
-        });
-        if (settled) {
-          counter.landedAt = now;
-          counter.reels.remove();
-          counter.reels = null;
-          counter.wheels = [];
-          counter.node.dataset.countState = 'landed';
-        }
-        return;
-      }
       if (counter.node.dataset.countState !== 'running') counter.node.dataset.countState = 'running';
-      const progress = Math.min(1, (now - counter.start) / duration);
-      const eased = progress ** 3 * (progress * (progress * 6 - 15) + 10);
-      const units = Math.round(counter.units * eased);
-      const text = (units / 10).toFixed(1);
-      if (counter.value.textContent !== text) counter.value.textContent = text;
-      counter.wheels.forEach(wheel => {
-        const target = Math.floor(units / wheel.divisor);
-        drawWheel(wheel, wheel.position + (target - wheel.position) * (1 - Math.exp(-delta / wheel.response)), delta);
-      });
-      aura(counter, .2 + .45 * Math.sin(Math.PI * progress), .8 + .2 * eased);
-      if (progress === 1) {
-        counter.settleAt = now;
-        counter.wheels.forEach(wheel => { wheel.from = wheel.position; });
-        counter.node.dataset.countState = 'settling';
+      const elapsed = now - counter.start;
+      counter.wheels.forEach(wheel => drawWheel(wheel, elapsed));
+      if (elapsed >= duration) {
+        counter.value.textContent = counter.target.toFixed(1);
+        counter.landedAt = now;
+        counter.reels.remove();
+        counter.reels = null;
+        counter.wheels = [];
+        counter.node.dataset.countState = 'landed';
       }
     });
     if (running.size) frame = requestAnimationFrame(tick);
@@ -325,7 +288,7 @@
       .forEach((entry, index) => {
         const counter = counters.get(entry.target);
         if (!counter || counter.done || running.has(counter)) return;
-        counter.delay = 100 + index * 140;
+        counter.delay = index * 35;
         prepareReels(counter);
         counter.node.dataset.countState = 'queued';
         running.add(counter);
