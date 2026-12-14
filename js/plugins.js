@@ -96,21 +96,24 @@ Fluid.plugins = {
   imageCaption: function(selector) {
     if (!CONFIG.image_caption.enable) { return; }
 
-    jQuery(selector || `.markdown-body > p > img, .markdown-body > figure > img,
-      .markdown-body > p > a.fancybox, .markdown-body > figure > a.fancybox`).each(function() {
-      var $target = jQuery(this);
-      var $captionImage = $target.is('img') ? $target : $target.find('img').first();
+    document.querySelectorAll(selector || `.markdown-body > p > img, .markdown-body > figure > img,
+      .markdown-body > p > a.fancybox, .markdown-body > figure > a.fancybox`).forEach(function(target) {
+      var captionImage = target.matches('img') ? target : target.querySelector('img');
       // Accessible descriptions should not add duplicate visible captions to older articles.
-      if ($captionImage.is('[data-reviewed-alt]')) { return; }
-      var $figcaption = $target.next('figcaption');
-      if ($figcaption.length !== 0) {
-        $figcaption.addClass('image-caption');
+      if (captionImage && captionImage.hasAttribute('data-reviewed-alt')) { return; }
+      var figcaption = target.nextElementSibling;
+      if (figcaption && figcaption.matches('figcaption')) {
+        figcaption.classList.add('image-caption');
       } else {
-        var imageTitle = $target.attr('title') || $target.attr('alt');
+        var imageTitle = target.getAttribute('title') || target.getAttribute('alt');
         var generatedName = /^(?:image|img|图片|图像|截图)[\s_\-\d.]*(?:png|jpe?g|webp)?$/i.test(imageTitle || '') ||
           /^imgdb_[\da-f]+(?:\.[a-z]+)?$/i.test(imageTitle || '');
         if (imageTitle && !generatedName) {
-          $target.after(`<figcaption aria-hidden="true" class="image-caption">${imageTitle}</figcaption>`);
+          figcaption = document.createElement('figcaption');
+          figcaption.setAttribute('aria-hidden', 'true');
+          figcaption.className = 'image-caption';
+          figcaption.textContent = imageTitle;
+          target.after(figcaption);
         }
       }
     });

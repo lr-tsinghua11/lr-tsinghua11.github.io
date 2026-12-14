@@ -62,8 +62,6 @@
 
   <link  rel="stylesheet" href="/lib/hint/hint.min.css" />
 
-  <link  rel="stylesheet" href="/lib/fancybox/jquery.fancybox.min.css" />
-
   <link  rel="stylesheet" href="/lib/katex/katex.min.css" />
 
 
@@ -88,7 +86,7 @@
 
 
   
-  <link  rel="stylesheet" href="/css/site.bedb9397b39a.css" />
+  <link  rel="stylesheet" href="/css/site.40ea704b9b89.css" />
   
 
 
@@ -101,8 +99,21 @@
     var CONFIG = {"hostname":"learningrate1.com","root":"/","version":"1.8.14","typing":{"enable":false,"typeSpeed":80,"cursorChar":".","loop":true,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":2,"color":"#718dcc","options":{"showSpinner":false,"trickleSpeed":180,"minimum":0.08}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":true,"offset_factor":2},"web_analytics":{"enable":true,"baidu":"2d5b78dfbf046ab610d306e42da0ed37","google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml"};
   </script>
   
-  <script  src="/js/utils.js?v=2f3a1d7976b0" ></script>
-  <script  src="/js/color-schema.js?v=d84df1451ba8" ></script>
+  <script>
+    (() => {
+      const root=document.documentElement;
+      let scheme;
+      try { scheme=localStorage.getItem('Fluid_Color_Scheme'); } catch (_) {}
+      if (scheme!=='dark' && scheme!=='light') {
+        const preferred=root.getAttribute('data-default-color-scheme');
+        scheme=preferred==='dark' || preferred==='light' ? preferred : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      root.setAttribute('data-user-color-scheme',scheme);
+    })();
+  </script>
+  
+  <script defer src="/js/utils.js?v=2f3a1d7976b0" ></script>
+  <script defer src="/js/color-schema.js?v=d84df1451ba8" ></script>
 
   
 <meta name="generator" content="Hexo 5.4.1"></head>
@@ -128,7 +139,7 @@
       <strong>Learning_rate</strong>
     </a>
 
-    <a class="mobile-language d-lg-none" data-language-switch href="/en/notes/" lang="en" aria-label="Switch to English">EN</a>
+    <a class="mobile-language d-lg-none" data-language-switch href="/en/notes/" lang="en" aria-label="Switch to English (EN)">EN</a>
     <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
             data-target="#navbarSupportedContent"
             aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="导航菜单">
@@ -175,7 +186,7 @@
             </li>
           
         
-        <li class="nav-item language-item"><a class="nav-link language-switch" data-language-switch href="/en/notes/" lang="en" hreflang="en" aria-label="Switch to English"><span class="language-mark" aria-hidden="true">文</span>EN</a></li>
+        <li class="nav-item language-item"><a class="nav-link language-switch" data-language-switch href="/en/notes/" lang="en" hreflang="en" aria-label="Switch to English (EN)"><span class="language-mark" aria-hidden="true">文</span>EN</a></li>
         
           <li class="nav-item" id="search-btn">
             <button class="nav-link nav-action" type="button" data-toggle="modal" data-target="#modalSearch" aria-label="搜索">
@@ -413,11 +424,6 @@ class="math inline">\(\mathbf{BANAN\ \ ABAND}\)</span></p>
 
 
 
-  
-
-
-
-  
 
 
   
@@ -444,7 +450,7 @@ class="math inline">\(\mathbf{BANAN\ \ ABAND}\)</span></p>
 
     
       
-<div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="ModalLabel"
+<dialog class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="ModalLabel"
      aria-hidden="true">
   <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
     <div class="modal-content">
@@ -467,7 +473,7 @@ class="math inline">\(\mathbf{BANAN\ \ ABAND}\)</span></p>
       <p class="site-search-help">↑ ↓ 选择 · Enter 打开 · Esc 关闭</p>
     </div>
   </div>
-</div>
+</dialog>
 
     
 
@@ -504,48 +510,17 @@ class="math inline">\(\mathbf{BANAN\ \ ABAND}\)</span></p>
   <!-- Scripts -->
   
 
+<script defer src="/js/site-shell.js?v=31f7698e804d" ></script>
 
-  <script  src="/lib/nprogress/nprogress.min.js" ></script>
-  <link  rel="stylesheet" href="/lib/nprogress/nprogress.min.css" />
+<script defer src="/lib/jquery/jquery.min.js" ></script>
+<script defer src="/js/plugins.js?v=4b8241635414" ></script>
 
-  <script>
-    (() => {
-      NProgress.configure({"showSpinner":false,"trickleSpeed":180,"minimum":0.08});
-      let finished = false;
-      // Fast pages need no flash; background resources do not hold this open.
-      const showTimer = setTimeout(() => {
-        if (!finished && document.readyState === 'loading') NProgress.start();
-      }, 150);
-      const finish = () => {
-        if (finished) return;
-        finished = true;
-        clearTimeout(showTimer);
-        NProgress.done();
-      };
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', finish, { once: true });
-      } else {
-        finish();
-      }
-      window.addEventListener('pagehide', finish, { once: true });
-      window.addEventListener('pageshow', event => {
-        if (event.persisted) { finish(); NProgress.remove(); }
-      });
-    })();
-  </script>
-
-
-<script  src="/lib/jquery/jquery.min.js" ></script>
-<script  src="/lib/bootstrap/js/bootstrap.min.js" ></script>
-<script  src="/js/events.js?v=73597b08f5bb" ></script>
-<script  src="/js/plugins.js?v=ae9abbc15b91" ></script>
 
 
 
   
     
   
-
 
 
 
@@ -592,16 +567,18 @@ class="math inline">\(\mathbf{BANAN\ \ ABAND}\)</span></p>
 
   
 <script>
+document.addEventListener("DOMContentLoaded", function() {
+
   var tocDesktop = matchMedia('(min-width:992px)');
   var tocLoaded = false;
   function loadDesktopToc() {
     if (!tocDesktop.matches || tocLoaded) return;
     tocLoaded = true;
     Fluid.utils.createScript('/lib/tocbot/tocbot.min.js', function() {
-    var toc = jQuery('#toc');
-    if (toc.length === 0 || !window.tocbot) { return; }
-    var boardCtn = jQuery('#board-ctn');
-    var boardTop = boardCtn.offset().top;
+    var toc = document.getElementById('toc');
+    var boardCtn = document.getElementById('board-ctn');
+    if (!toc || !boardCtn || !window.tocbot) { return; }
+    var boardTop = boardCtn.getBoundingClientRect().top + window.scrollY;
 
     window.tocbot.init({
       tocSelector     : '#toc-body',
@@ -636,18 +613,22 @@ class="math inline">\(\mathbf{BANAN\ \ ABAND}\)</span></p>
       scrollSmoothOffset: -96,
       headingsOffset  : -boardTop
     });
-    if (toc.find('.toc-list-item').length > 0) {
-      toc.css('visibility', 'visible');
+    if (toc.querySelector('.toc-list-item')) {
+      toc.style.visibility = 'visible';
     }
     });
   }
   if (tocDesktop.addEventListener) tocDesktop.addEventListener('change', loadDesktopToc);
   else tocDesktop.addListener(loadDesktopToc);
   loadDesktopToc();
+
+}, {once:true});
 </script>
 
 
   <script>
+document.addEventListener("DOMContentLoaded", function() {
+
   (function() {
     var enableLang = CONFIG.code_language.enable && CONFIG.code_language.default;
     var enableCopy = CONFIG.copy_btn;
@@ -691,34 +672,40 @@ class="math inline">\(\mathbf{BANAN\ \ ABAND}\)</span></p>
       $pre.append(copyTmpl.replace('LANG', lang).replace('code-widget">',
         getBgClass($pre[0]) + (enableCopy ? ' code-widget copy-btn" data-clipboard-snippet><i class="iconfont icon-copy"></i>' : ' code-widget">')));
 
-      if (enableCopy) {
-        Fluid.utils.createScript('/lib/clipboard/clipboard.min.js', function() {
-          var clipboard = new window.ClipboardJS('.copy-btn', {
-            target: function(trigger) {
-              var nodes = trigger.parentNode.childNodes;
-              for (var i = 0; i < nodes.length; i++) {
-                if (nodes[i].tagName === 'CODE') {
-                  return nodes[i];
-                }
+    });
+
+    // One delegated clipboard handler covers every code block in this article.
+    if (enableCopy && document.querySelector('.markdown-body .copy-btn')) {
+      Fluid.utils.createScript('/lib/clipboard/clipboard.min.js', function() {
+        var clipboard = new window.ClipboardJS('.copy-btn', {
+          target: function(trigger) {
+            var nodes = trigger.parentNode.childNodes;
+            for (var i = 0; i < nodes.length; i++) {
+              if (nodes[i].tagName === 'CODE') {
+                return nodes[i];
               }
             }
-          });
-          clipboard.on('success', function(e) {
-            e.clearSelection();
-            e.trigger.innerHTML = e.trigger.innerHTML.replace('icon-copy', 'icon-success');
-            setTimeout(function() {
-              e.trigger.innerHTML = e.trigger.innerHTML.replace('icon-success', 'icon-copy');
-            }, 2000);
-          });
+          }
         });
-      }
-    });
+        clipboard.on('success', function(e) {
+          e.clearSelection();
+          e.trigger.innerHTML = e.trigger.innerHTML.replace('icon-copy', 'icon-success');
+          setTimeout(function() {
+            e.trigger.innerHTML = e.trigger.innerHTML.replace('icon-success', 'icon-copy');
+          }, 2000);
+        });
+      });
+    }
   })();
+
+}, {once:true});
 </script>
 
 
   
 <script>
+document.addEventListener("DOMContentLoaded", function() {
+
   Fluid.utils.createScript('/lib/anchor-js/anchor.min.js', function() {
     window.anchors.options = {
       placement: CONFIG.anchorjs.placement,
@@ -737,25 +724,19 @@ class="math inline">\(\mathbf{BANAN\ \ ABAND}\)</span></p>
     }
     window.anchors.add(res.join(', '));
   });
+
+}, {once:true});
 </script>
 
 
-  
-<script>
-  Fluid.utils.createScript('/lib/fancybox/jquery.fancybox.min.js', function() {
-    Fluid.plugins.fancyBox();
-  });
-</script>
+  <script defer  src="/lib/katex/katex.min.js" ></script>
 
-
-  <script>Fluid.plugins.imageCaption();</script>
-
-  <script  src="/lib/katex/katex.min.js" ></script>
-
-  <script  src="/lib/katex/auto-render.min.js" ></script>
+  <script defer  src="/lib/katex/auto-render.min.js" ></script>
 
   
       <script>
+document.addEventListener("DOMContentLoaded", function() {
+
         (function () {
           function typeset() {
             renderMathInElement(document.body, {
@@ -773,8 +754,14 @@ class="math inline">\(\mathbf{BANAN\ \ ABAND}\)</span></p>
             var queued = false;
             function markScrollableMath() {
               queued = false;
-              formulas.forEach(function(formula) {
-                var scrollable = formula.scrollWidth > formula.clientWidth + 2;
+              // Read all widths before changing any styles; long formula lists
+              // otherwise force a new document layout for each item.
+              var measurements = Array.from(formulas, function(formula) {
+                return {formula:formula, scrollable:formula.scrollWidth > formula.clientWidth + 2};
+              });
+              measurements.forEach(function(item) {
+                var formula = item.formula, scrollable = item.scrollable;
+                if (formula.classList.contains('math-scrollable') === scrollable) return;
                 formula.classList.toggle('math-scrollable', scrollable);
                 if (scrollable) {
                   formula.setAttribute('tabindex', '0');
@@ -815,15 +802,17 @@ class="math inline">\(\mathbf{BANAN\ \ ABAND}\)</span></p>
             typeset();
           }
         })();
-      </script>
+      
+}, {once:true});
+</script>
     
 
-  <script  src="/js/local-search.js?v=d574eb753fcf" ></script>
+  <script defer  src="/js/local-search.js?v=d574eb753fcf" ></script>
 
 
 
 
-  <script  src="/js/academic.js?v=e5a18d4ce4b6" ></script>
+  <script defer src="/js/site-common.js?v=7d48687cbcf9" ></script>
 
 
 
@@ -833,7 +822,7 @@ class="math inline">\(\mathbf{BANAN\ \ ABAND}\)</span></p>
 
 <!-- 主题的启动项，将它保持在最底部 -->
 <!-- the boot of the theme, keep it at the bottom -->
-<script  src="/js/boot.js" ></script>
+
 
 
   

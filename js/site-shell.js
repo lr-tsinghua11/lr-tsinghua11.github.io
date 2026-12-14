@@ -1,4 +1,4 @@
-/* Immediate navigation for profile pages; article plugins keep their own loader. */
+/* Lightweight navigation and search for profile and article pages. */
 (() => {
   'use strict';
   const navbar = document.getElementById('navbar');
