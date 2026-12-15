@@ -166,7 +166,7 @@
 })();
 
 
-/* Each benchmark digit turns once, with a brief highlight when it lands. */
+/* Six short steps from zero to each benchmark score, then a brief highlight. */
 (() => {
   'use strict';
   const nodes = [...document.querySelectorAll('[data-benchmark-count]')];
@@ -186,7 +186,8 @@
   });
   if (!counters.size) return;
   const running = new Set();
-  const duration = 480;
+  const rollSteps = 6;
+  const duration = 1000;
   const shineDuration = 200;
   let frame = 0;
 
@@ -195,8 +196,10 @@
     reels.className = 'benchmark-reels';
     const text = counter.target.toFixed(1);
     const digitCount = text.replace('.', '').length;
+    const values = Array.from({length:rollSteps + 1}, (_, step) =>
+      (counter.target * step / rollSteps).toFixed(1).padStart(text.length, ' '));
     let index = 0;
-    for (const character of text) {
+    for (const [column, character] of [...text].entries()) {
       if (character === '.') {
         const point = document.createElement('span');
         point.className = 'benchmark-reel-point';
@@ -208,18 +211,15 @@
       digit.className = 'benchmark-digit';
       const strip = document.createElement('span');
       strip.className = 'benchmark-digit-strip';
-      // Move directly from zero to the final digit, without cycling through 0–9.
-      const moves = character !== '0';
-      for (const value of moves ? ['0', character] : ['0']) {
+      // Intermediate rows count upward together, without long decimal-wheel spins.
+      for (const value of values) {
         const cell = document.createElement('span');
-        cell.textContent = value;
+        cell.textContent = value[column];
         strip.append(cell);
       }
-      const leading = index < digitCount - 2;
-      if (leading) digit.style.opacity = '0';
       digit.append(strip);
       reels.append(digit);
-      counter.wheels.push({digit, strip, leading, moves, delay:index * 25,
+      counter.wheels.push({strip, delay:index * 25,
         duration:duration - (digitCount - 1) * 25});
       index++;
     }
@@ -229,9 +229,8 @@
 
   function drawWheel(wheel, elapsed) {
     const progress = Math.max(0, Math.min(1, (elapsed - wheel.delay) / wheel.duration));
-    const position = wheel.moves ? 1 - (1 - progress) ** 3 : 0;
+    const position = rollSteps * progress * progress * (3 - 2 * progress);
     wheel.strip.style.transform = `translate3d(0, -${position.toFixed(5)}em, 0)`;
-    if (wheel.leading) wheel.digit.style.opacity = String(Math.min(1, progress * 5));
   }
 
   function finish(counter) {
