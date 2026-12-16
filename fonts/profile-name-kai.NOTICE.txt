@@ -1,0 +1,10 @@
+LR Profile Kai
+
+Modified for Learning_rate on 2026-12-16: subset to U+777F and U+9C81, converted to WOFF2 and renamed LR Profile Kai. Original glyph outlines are unchanged. Derived from AR PL KaitiM GB; distributed under the ARPHIC Public License.
+
+Original font: AR PL KaitiM GB, Copyright (C) 1999 Arphic Technology Co., Ltd.
+Source: https://deb.debian.org/debian/pool/main/f/fonts-arphic-gkai00mp/fonts-arphic-gkai00mp_2.11-16_all.deb
+Font file in the source package: usr/share/fonts/truetype/arphic-gkai00mp/gkai00mp.ttf
+License: ARPHIC Public License, reproduced unmodified in ARPHICPL.TXT.
+
+The two-character subset is publicly available alongside this notice.
