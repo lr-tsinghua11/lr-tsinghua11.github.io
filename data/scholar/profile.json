@@ -1,21 +1,21 @@
 {
-  "d": "2026-12-07",
-  "observed_at": "2026-12-06T17:04:10.434329+00:00",
+  "d": "2026-12-16",
+  "observed_at": "2026-12-16T11:25:07+00:00",
   "timezone": "Asia/Shanghai",
   "source": "Google Scholar",
   "user": "-MGuqDcAAAAJ",
   "schema_version": 2,
-  "total": 4767,
+  "total": 4854,
   "h": 15,
   "i10": 15,
   "publications": [
     {
       "id": "Y0pCki6q_DkC",
       "title": "Chatglm: A family of large language models from glm-130b to glm-4 all tools",
-      "citations": 2614,
+      "citations": 2636,
       "year": 2024,
       "detail_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=-MGuqDcAAAAJ&pagesize=100&citation_for_view=-MGuqDcAAAAJ:Y0pCki6q_DkC",
-      "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=4170589385724289791,16671586441719760512,1073136919011250402,208960135706614600,2480890771585586544,523742422643222926,11319046379176218073,4106406653058779008,18064231650032235782,9054603313586337720,16523118717059652219,5549886536514172668,7473581987403060477,13438260833220098388,1680403237598179155,6653022487915760326,14710690314562720104,8079987124679232739,11797016933576927941,14537154498736031017,12423837261941332501,1989757366100910078,6359971337759445845,1608537900748503866,4901967118065198197,18341330906028250113,13044035223315772081,12009073988415800943,11506310660317028231,8970568539241186410",
+      "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=4170589385724289791,16671586441719760512,1073136919011250402,208960135706614600,2480890771585586544,523742422643222926,11319046379176218073,4106406653058779008,18064231650032235782,9054603313586337720,16523118717059652219,5549886536514172668,7473581987403060477,13438260833220098388,1680403237598179155,6653022487915760326,14710690314562720104,8079987124679232739,11797016933576927941,14537154498736031017,12423837261941332501,1989757366100910078,6359971337759445845,1608537900748503866,4901967118065198197,18341330906028250113,12009073988415800943,11506310660317028231,8970568539241186410",
       "authors": "T Glm, A Zeng, B Xu, B Wang, C Zhang, D Yin, D Zhang, D Rojas, G Feng, ...",
       "venue": "arXiv preprint arXiv:2406.12793 , 2024",
       "scholar_asterisk": true
@@ -23,10 +23,10 @@
     {
       "id": "hqOjcs7Dif8C",
       "title": "Glm-4.5: Agentic, reasoning, and coding (arc) foundation models",
-      "citations": 615,
+      "citations": 623,
       "year": 2025,
       "detail_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=-MGuqDcAAAAJ&pagesize=100&citation_for_view=-MGuqDcAAAAJ:hqOjcs7Dif8C",
-      "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=13075345005836223032,11459439188782458810,2833915761554272102,3736124939344353301,11941488781340652042,949318056706710481,15589463598500605639,5489227152677283217,2144905847726430068,1933014609557635171,17931739997086110727,10430911175743522242,4594622188271385417,15220737629444006573,17904756796937095485,16733588818404948130,14215511101800747838",
+      "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=13075345005836223032,11459439188782458810,2833915761554272102,3736124939344353301,949318056706710481,11941488781340652042,15589463598500605639,5489227152677283217,2144905847726430068,1933014609557635171,17931739997086110727,10430911175743522242,4594622188271385417,15220737629444006573,17904756796937095485,16733588818404948130,14215511101800747838",
       "authors": "A Zeng, X Lv, Q Zheng, Z Hou, B Chen, C Xie, C Wang, D Yin, H Zeng, ...",
       "venue": "arXiv preprint arXiv:2508.06471 , 2025",
       "scholar_asterisk": true
@@ -34,7 +34,7 @@
     {
       "id": "kNdYIx-mwKoC",
       "title": "Agenttuning: Enabling generalized agent abilities for llms",
-      "citations": 533,
+      "citations": 549,
       "year": 2024,
       "detail_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=-MGuqDcAAAAJ&pagesize=100&citation_for_view=-MGuqDcAAAAJ:kNdYIx-mwKoC",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=1624007356987177412,13097411957510232780,3394635031328358595,14795048911719963598,13151936073799705001,4480292051538488265,11487994180210866615",
@@ -45,10 +45,10 @@
     {
       "id": "tS2w5q8j5-wC",
       "title": "Glm-5: from vibe coding to agentic engineering",
-      "citations": 455,
+      "citations": 480,
       "year": 2026,
       "detail_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=-MGuqDcAAAAJ&pagesize=100&citation_for_view=-MGuqDcAAAAJ:tS2w5q8j5-wC",
-      "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=11209117632319663078,195379621723624850,15414313668253224333,14859417231355264920,1385379161817058755,15547692436838362729,2180574332852976022,14678200753411887037,4756434435877841672,12346855533015285684,13036989848942134368,3142006897121182067,785646384139437133,15479614351450994186,2852788656515813718,15128927123513519698",
+      "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=11209117632319663078,195379621723624850,15414313668253224333,14859417231355264920,1385379161817058755,15547692436838362729,2180574332852976022,4756434435877841672,14678200753411887037,12346855533015285684,13036989848942134368,3142006897121182067,785646384139437133,15479614351450994186,6464193090098209884,2852788656515813718,15128927123513519698",
       "authors": "A Zeng, X Lv, Z Hou, Z Du, Q Zheng, B Chen, D Yin, C Ge, C Huang, ...",
       "venue": "arXiv preprint arXiv:2602.15763 , 2026",
       "scholar_asterisk": true
@@ -56,7 +56,7 @@
     {
       "id": "UebtZRa9Y70C",
       "title": "TreeRL: LLM Reinforcement Learning with On-Policy Tree Search",
-      "citations": 110,
+      "citations": 115,
       "year": 2025,
       "detail_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=-MGuqDcAAAAJ&pagesize=100&citation_for_view=-MGuqDcAAAAJ:UebtZRa9Y70C",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=1088353543323123763,824048268165843033",
@@ -78,7 +78,7 @@
     {
       "id": "BUYA1_V_uYcC",
       "title": "Deepdive: Advancing deep search agents with knowledge graphs and multi-turn rl",
-      "citations": 84,
+      "citations": 87,
       "year": 2025,
       "detail_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=-MGuqDcAAAAJ&pagesize=100&citation_for_view=-MGuqDcAAAAJ:BUYA1_V_uYcC",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=16475999210967624469,7434604977116441838",
@@ -89,7 +89,7 @@
     {
       "id": "MXK_kJrjxJIC",
       "title": "AgentRL: Scaling agentic reinforcement learning with a multi-turn, multi-task framework",
-      "citations": 73,
+      "citations": 76,
       "year": 2025,
       "detail_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=-MGuqDcAAAAJ&pagesize=100&citation_for_view=-MGuqDcAAAAJ:MXK_kJrjxJIC",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=8430416525293344713,15149288845517930858,14914972807362395176,12334264192108154117,9467401043684715785,11788812943159336199,14251623305262824317,10036206289655821239",
@@ -100,7 +100,7 @@
     {
       "id": "W5xh706n7nkC",
       "title": "GLM-5.2: Built for long-horizon tasks",
-      "citations": 32,
+      "citations": 34,
       "year": 2026,
       "detail_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=-MGuqDcAAAAJ&pagesize=100&citation_for_view=-MGuqDcAAAAJ:W5xh706n7nkC",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=11446055396483357054,5641245174993533388,4130223838995253628,16993926003342705770,1198150918132550552,15232613020640737981",
@@ -111,7 +111,7 @@
     {
       "id": "dQ2og3OwTAUC",
       "title": "Glm-5.1: Towards long-horizon tasks",
-      "citations": 32,
+      "citations": 33,
       "year": 2026,
       "detail_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=-MGuqDcAAAAJ&pagesize=100&citation_for_view=-MGuqDcAAAAJ:dQ2og3OwTAUC",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=10809031198707651941,4579571846350433420,5650835675843259005,1221381464220878219",
@@ -131,6 +131,17 @@
       "scholar_asterisk": true
     },
     {
+      "id": "N5tVd3kTz84C",
+      "title": "Glm-4.7: Advancing the coding capability",
+      "citations": 23,
+      "year": 2025,
+      "detail_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=-MGuqDcAAAAJ&pagesize=100&citation_for_view=-MGuqDcAAAAJ:N5tVd3kTz84C",
+      "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=9662561441890069942,17984488622603849390,13074808177529021083,14707490770747817344,14055917874146848612,11322791056443270502,8483674194116488189,6255425040760271895,8767036319138871230,6094440313416618446",
+      "authors": "AI Zhipu",
+      "venue": "",
+      "scholar_asterisk": true
+    },
+    {
       "id": "ye4kPcJQO24C",
       "title": "Glm-4.6: Advanced agentic, reasoning and coding capabilities",
       "citations": 22,
@@ -139,17 +150,6 @@
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=9008136239206952772,8662054591376929830,14830414974526584430,11252060297953733174,1258302808865803810,5551728285968282530",
       "authors": "AI Zhipu",
       "venue": "Accessed , 2026",
-      "scholar_asterisk": true
-    },
-    {
-      "id": "N5tVd3kTz84C",
-      "title": "Glm-4.7: Advancing the coding capability",
-      "citations": 22,
-      "year": 2025,
-      "detail_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=-MGuqDcAAAAJ&pagesize=100&citation_for_view=-MGuqDcAAAAJ:N5tVd3kTz84C",
-      "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=9662561441890069942,17984488622603849390,13074808177529021083,1302088077884747403,14707490770747817344,14055917874146848612,8483674194116488189,6255425040760271895,8767036319138871230,6094440313416618446",
-      "authors": "AI Zhipu",
-      "venue": "",
       "scholar_asterisk": true
     },
     {
@@ -177,7 +177,7 @@
     {
       "id": "2KloaMYe4IUC",
       "title": "Awm: Answerable working memory for long-document vqa agents",
-      "citations": 4,
+      "citations": 5,
       "year": 2026,
       "detail_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=-MGuqDcAAAAJ&pagesize=100&citation_for_view=-MGuqDcAAAAJ:2KloaMYe4IUC",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=14836226705699991940",
@@ -199,35 +199,34 @@
   ],
   "paper_count": 17,
   "reconciliation": {
-    "total": 4767,
+    "total": 4854,
     "h": 15,
     "i10": 15
   },
   "papers": {
-    "ChatGLM": 2646,
-    "GLM-4.5": 615,
-    "AgentTuning": 533,
-    "GLM-5": 455,
-    "TreeRL": 110,
+    "ChatGLM": 2668,
+    "GLM-4.5": 623,
+    "AgentTuning": 549,
+    "GLM-5": 480,
+    "TreeRL": 115,
     "T1": 101,
-    "DeepDive": 84,
-    "AgentRL": 73,
-    "GLM-5.2": 32,
-    "GLM-5.1": 32,
+    "DeepDive": 87,
+    "AgentRL": 76,
+    "GLM-5.2": 34,
+    "GLM-5.1": 33,
+    "GLM-4.7": 23,
     "GLM-4.6": 22,
-    "GLM-4.7": 22,
     "TeacherLM": 22,
     "GLM-5.3": 16,
-    "row:2KloaMYe4IUC": 4,
+    "row:2KloaMYe4IUC": 5,
     "MLE-RL": 0
   },
   "evidence": [
     {
-      "url": "https://scholar.google.com/citations?user=-MGuqDcAAAAJ&hl=en&pagesize=100&cstart=0",
-      "final_url": "https://scholar.google.com/citations?user=-MGuqDcAAAAJ&hl=en&pagesize=100&cstart=0",
-      "observed_at": "2026-12-06T17:04:10.434329+00:00",
-      "path": "profiles/2026-12-07/20261206T170410434329Z-1.html.gz",
-      "sha256": "2a22efc207d421f8ca94d007e034055ed3c03b36f85673c7d858983a3466c741"
+      "url": "https://scholar.google.com/citations?hl=en&user=-MGuqDcAAAAJ&pagesize=100",
+      "observed_at": "2026-12-16T11:25:07+00:00",
+      "path": "profiles/2026-12-16/20261216T112507000000Z-1.html.gz",
+      "sha256": "e7a4d1d7d36a5ca911816446269f679f1968e29c2961c3b1a2393b24166291e3"
     }
   ]
 }

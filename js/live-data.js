@@ -296,6 +296,9 @@
     };
     const checked = (date, latest) => {
       status.dataset.checkedDate=date;
+      const current=latest===today();
+      status.dataset.refreshState=current ? 'checked' : 'stale';
+      status.textContent=current ? (en ? 'Updated today' : '今日已更新') : (en ? 'Awaiting update' : '等待更新');
       status.title=en ? `Last checked ${date}; latest record: ${latest}.` : `上次检查：${date}；最新记录：${latest}。`;
     };
     accept(cached?.payload);
@@ -308,9 +311,9 @@
         if (!payload.snapshots.length) throw Error('No Scholar observations');
         cached={checkedAt:Date.now(),payload};writeCache(key,cached);accept(payload);
         checked(today(),pending.latest.date);
-        status.dataset.refreshState=pending.latest.date===today() ? 'checked' : 'stale';
       } catch (_) {
         status.dataset.refreshState='offline';
+        status.textContent=en ? 'Update unavailable' : '暂时无法更新';
         status.title=en ? 'Citations could not be updated. Showing the latest saved record.' : '引用数据暂时无法更新，当前显示最近保存的记录。';
       }
       busy=false;

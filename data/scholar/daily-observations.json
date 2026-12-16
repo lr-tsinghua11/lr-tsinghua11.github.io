@@ -729,6 +729,51 @@
       "date": "2026-12-07",
       "total": 4767,
       "h": 15
+    },
+    {
+      "date": "2026-12-08",
+      "total": 4773,
+      "h": 15
+    },
+    {
+      "date": "2026-12-09",
+      "total": 4783,
+      "h": 15
+    },
+    {
+      "date": "2026-12-10",
+      "total": 4785,
+      "h": 15
+    },
+    {
+      "date": "2026-12-11",
+      "total": null,
+      "h": null
+    },
+    {
+      "date": "2026-12-12",
+      "total": 4805,
+      "h": 15
+    },
+    {
+      "date": "2026-12-13",
+      "total": 4829,
+      "h": 15
+    },
+    {
+      "date": "2026-12-14",
+      "total": null,
+      "h": null
+    },
+    {
+      "date": "2026-12-15",
+      "total": null,
+      "h": null
+    },
+    {
+      "date": "2026-12-16",
+      "total": 4854,
+      "h": 15
     }
   ],
   "provenance": {
@@ -833,6 +878,84 @@
         "i10": 15
       },
       "sha256": "2a22efc207d421f8ca94d007e034055ed3c03b36f85673c7d858983a3466c741"
+    },
+    "2026-12-08": {
+      "source": "Google Scholar profile",
+      "url": "https://scholar.google.com/citations?user=-MGuqDcAAAAJ&hl=en&pagesize=100&cstart=0",
+      "retrieved_at": "2026-12-08T00:23:07.228738+00:00",
+      "timezone": "Asia/Shanghai",
+      "profile_entries": 17,
+      "reconciliation": {
+        "total": 4773,
+        "h": 15,
+        "i10": 15
+      },
+      "sha256": "aa963451ea5090cc59c07d91fb927c9f87cf6496b3c40f3277ea7dd4517238ae"
+    },
+    "2026-12-09": {
+      "source": "Google Scholar profile",
+      "url": "https://scholar.google.com/citations?user=-MGuqDcAAAAJ&hl=en&pagesize=100&cstart=0",
+      "retrieved_at": "2026-12-09T00:23:06.530758+00:00",
+      "timezone": "Asia/Shanghai",
+      "profile_entries": 17,
+      "reconciliation": {
+        "total": 4783,
+        "h": 15,
+        "i10": 15
+      },
+      "sha256": "0ca6a0622766cc4ad30c65cc2e244814690867d590cde9e6ffeb46594e605e64"
+    },
+    "2026-12-10": {
+      "source": "Google Scholar profile",
+      "url": "https://scholar.google.com/citations?user=-MGuqDcAAAAJ&hl=en&pagesize=100&cstart=0",
+      "retrieved_at": "2026-12-10T00:23:06.338887+00:00",
+      "timezone": "Asia/Shanghai",
+      "profile_entries": 17,
+      "reconciliation": {
+        "total": 4785,
+        "h": 15,
+        "i10": 15
+      },
+      "sha256": "071db13ccd78e098ef523a1d89aa8dac70b5804305f444e96e78b81456cd7c43"
+    },
+    "2026-12-12": {
+      "source": "Google Scholar profile",
+      "url": "https://scholar.google.com/citations?user=-MGuqDcAAAAJ&hl=en&pagesize=100&cstart=0",
+      "retrieved_at": "2026-12-12T14:56:39.425133+00:00",
+      "timezone": "Asia/Shanghai",
+      "profile_entries": 17,
+      "reconciliation": {
+        "total": 4805,
+        "h": 15,
+        "i10": 15
+      },
+      "sha256": "96e6dd68cfaae23496188eb89b124cb12ce7533e86135aa178a57bba3afc86c6"
+    },
+    "2026-12-13": {
+      "source": "Google Scholar profile",
+      "url": "https://scholar.google.com/citations?user=-MGuqDcAAAAJ&hl=en&pagesize=100&cstart=0",
+      "retrieved_at": "2026-12-13T13:38:11.969300+00:00",
+      "timezone": "Asia/Shanghai",
+      "profile_entries": 17,
+      "reconciliation": {
+        "total": 4829,
+        "h": 15,
+        "i10": 15
+      },
+      "sha256": "6a6d9909190b2790673b61b00123e95024fb7ecd22ed730d78b2589a62780539"
+    },
+    "2026-12-16": {
+      "source": "Google Scholar profile",
+      "url": "https://scholar.google.com/citations?hl=en&user=-MGuqDcAAAAJ&pagesize=100",
+      "retrieved_at": "2026-12-16T11:25:07+00:00",
+      "timezone": "Asia/Shanghai",
+      "profile_entries": 17,
+      "reconciliation": {
+        "total": 4854,
+        "h": 15,
+        "i10": 15
+      },
+      "sha256": "e7a4d1d7d36a5ca911816446269f679f1968e29c2961c3b1a2393b24166291e3"
     }
   }
 }
