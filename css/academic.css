@@ -704,6 +704,8 @@ html[data-user-color-scheme="dark"] .home-opening .contribution { background:non
 .profile-identity .profile-position { margin-top:12px; }
 .profile-hero h1, html[lang="en"] .profile-hero h1 { font-size:48px; font-weight:400; line-height:1.16; }
 .profile-hero h1 .profile-name-secondary, html[lang="en"] .profile-hero h1 .profile-name-secondary { font-family:var(--reading-font); font-size:37px; font-weight:450; }
+/* Use the platform's regular Kai face for the Chinese name, with a hosted fallback. */
+.profile-hero h1 [data-edit-field="profile:name"] { font-family:"Kaiti SC",STKaiti,KaiTi,"楷体","LR WenKai",serif; font-weight:400; font-synthesis:none; letter-spacing:normal; }
 .profile-eyebrow { margin-bottom:7px; font-size:15px; }
 .profile-position, html[lang="en"] .profile-position { font-size:calc(20px * var(--type-scale,1)); font-weight:400; line-height:1.6; }
 .profile-affiliation { font-size:calc(16px * var(--type-scale,1)); line-height:1.65; }
